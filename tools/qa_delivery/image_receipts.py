@@ -13,9 +13,12 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import tarfile
 import tempfile
+import threading
+import time
 import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
@@ -138,6 +141,66 @@ def validate_payload(p):
     return p
 
 
+def _check_runs(get, source):
+    """Bounded complete reads; equality is evidence, not an atomic API snapshot."""
+    budget = {"deadline": time.monotonic() + 30, "bytes": 0, "requests": 0}
+
+    def scan():
+        rows, total, compact_size = {}, None, 2  # enclosing JSON list brackets
+        for page in range(1, 21):
+            body = get(f"commits/{source}/check-runs?per_page=5&page={page}", budget=budget)
+            require(isinstance(body, dict))
+            count, checks = body["total_count"], body["check_runs"]
+            require(type(count) is int and 0 <= count <= 100)
+            require(total is None or total == count)
+            total = count
+            require(isinstance(checks, list) and len(checks) == min(5, total-len(rows)))
+            for check in checks:
+                require(isinstance(check, dict) and isinstance(check["app"], dict))
+                row = {key: check[key] for key in ("id", "name", "head_sha", "status", "conclusion")}
+                row["app"] = {"id": check["app"]["id"]}
+                require(type(row["id"]) is int and row["id"] > 0 and row["id"] not in rows)
+                require(type(row["app"]["id"]) is int and row["app"]["id"] > 0)
+                require(isinstance(row["name"], str) and bool(row["name"]))
+                require(isinstance(row["head_sha"], str)
+                        and re.fullmatch("[a-f0-9]{40}", row["head_sha"]))
+                require(row["status"] in ("queued", "in_progress", "completed", "waiting",
+                                           "requested", "pending"))
+                require(row["conclusion"] is None or row["conclusion"] in (
+                    "success", "failure", "neutral", "cancelled", "skipped", "timed_out",
+                    "action_required", "stale", "startup_failure"))
+                size = len(json.dumps(row, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
+                require(compact_size + size + bool(rows) <= MAX_RECEIPT)
+                compact_size += size + bool(rows)
+                rows[row["id"]] = row
+            require(time.monotonic() < budget["deadline"])
+            if len(rows) == total:
+                return rows
+        raise ValueError("qa_image_provenance_refused")
+
+    # HTTPX timeouts bound inactivity, not a whole trickling response. This
+    # synchronous acquisition tool requires an exclusive POSIX main-thread timer;
+    # refuse rather than silently lose the absolute deadline in other contexts.
+    require(hasattr(signal, "setitimer") and threading.current_thread() is threading.main_thread())
+    require(signal.getitimer(signal.ITIMER_REAL) == (0, 0))
+    previous = signal.getsignal(signal.SIGALRM)
+
+    def expired(*_):
+        raise ValueError("qa_image_provenance_refused")
+
+    signal.signal(signal.SIGALRM, expired)
+    try:
+        remaining = budget["deadline"] - time.monotonic()
+        require(remaining > 0)
+        signal.setitimer(signal.ITIMER_REAL, remaining)
+        first, second = scan(), scan()
+        require(first == second and time.monotonic() < budget["deadline"])
+        return list(first.values())
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
 def acquire_image_receipt(reference, client, token):
     """Only public metadata downloaded; request IDs are locators, not assertions."""
     try:
@@ -151,15 +214,26 @@ def acquire_image_receipt(reference, client, token):
             and re.fullmatch("[a-f0-9]{40}", reference["source_sha"])
         )
 
-        def get(path, binary=False):
+        def get(path, binary=False, *, budget=None):
+            timeout = 15
+            if budget is not None:
+                remaining = budget["deadline"] - time.monotonic()
+                require(remaining > 0 and budget["requests"] < 40)
+                budget["requests"] += 1
+                timeout = min(timeout, remaining)
             url = f"https://api.github.com/repos/{REPO}/{path}".rstrip("/")
+            headers = {"Authorization": f"Bearer {token}"}
+            if budget is not None:
+                headers["Accept-Encoding"] = "identity"
             with client.stream(
                 "GET",
                 url,
-                headers={"Authorization": f"Bearer {token}"},
-                timeout=15,
+                headers=headers,
+                timeout=timeout,
                 follow_redirects=False,
             ) as response:
+                if budget is not None:
+                    require(time.monotonic() < budget["deadline"])
                 # GitHub's signed artifact redirect is unauthenticated on a closed
                 # storage-host suffix. Never forward the bearer to storage.
                 if binary and response.status_code == 302:
@@ -184,11 +258,25 @@ def acquire_image_receipt(reference, client, token):
                             require(len(data) <= MAX_RECEIPT)
                         return bytes(data)
                 require(response.status_code == 200)
+                if budget is not None:
+                    require(response.headers.get("content-encoding", "identity").lower() == "identity")
                 data = bytearray()
-                for part in response.iter_bytes():
+                parts = response.iter_raw() if budget is not None else response.iter_bytes()
+                for part in parts:
+                    require(len(data) + len(part) <= MAX_RECEIPT)
+                    if budget is not None:
+                        require(time.monotonic() < budget["deadline"])
+                        require(budget["bytes"] + len(part) <= 256 * 1024)
+                        budget["bytes"] += len(part)
                     data.extend(part)
-                    require(len(data) <= MAX_RECEIPT)
-                return bytes(data) if binary else json.loads(data, object_pairs_hook=_pairs)
+                def invalid_constant(_):
+                    raise ValueError("qa_image_provenance_refused")
+
+                options = {"parse_constant": invalid_constant} if budget is not None else {}
+                result = bytes(data) if binary else json.loads(data, object_pairs_hook=_pairs, **options)
+                if budget is not None:
+                    require(time.monotonic() < budget["deadline"])
+                return result
 
         run_id, attempt, artifact_id = (reference[k] for k in ("run_id", "attempt", "artifact_id"))
         run = get(f"actions/runs/{run_id}")
@@ -245,7 +333,7 @@ def acquire_image_receipt(reference, client, token):
         required = (
             set(FLOOR) | set(protection["contexts"]) | {x["context"] for x in protection["checks"]}
         )
-        checks = get(f"commits/{run['head_sha']}/check-runs?per_page=100")["check_runs"]
+        checks = _check_runs(get, run["head_sha"])
         for name in required:
             found = [x for x in checks if x["name"] == name]
             require(
@@ -264,6 +352,7 @@ def acquire_image_receipt(reference, client, token):
         AttributeError,
         zipfile.BadZipFile,
         httpx.HTTPError,
+        RecursionError,
     ):
         raise ValueError("qa_image_provenance_refused") from None
 

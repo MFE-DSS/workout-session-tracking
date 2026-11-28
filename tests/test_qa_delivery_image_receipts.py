@@ -1,9 +1,12 @@
 """Independent image provenance; fixtures are external boundaries, never admissions."""
 
+import copy
+import gzip
 import hashlib
 import io
 import json
 import tarfile
+import time
 import zipfile
 
 import httpx
@@ -131,13 +134,14 @@ def image_fixture():
     from tools.qa_delivery.pipeline import FLOOR
 
     pages[f"commits/{SHA}/check-runs?per_page=100"]["check_runs"] = [
-        dict(name=n, head_sha=SHA, status="completed", conclusion="success", app={"id": 15368})
-        for n in FLOOR
+        dict(id=i, name=n, head_sha=SHA, status="completed", conclusion="success",
+             app={"id": 15368})
+        for i, n in enumerate(FLOOR, 1)
     ]
     return payload, blob, pages
 
 
-def acquire(pages, blob, reference=None, *, repository_status=200):
+def acquire(pages, blob, reference=None, *, repository_status=200, check_response=None):
     from tools.qa_delivery.image_receipts import acquire_image_receipt
 
     def serve(request):
@@ -150,6 +154,20 @@ def acquire(pages, blob, reference=None, *, repository_status=200):
         key = str(request.url).split(root + "/")[1]
         if key == "actions/artifacts/456/zip":
             return httpx.Response(200, content=blob)
+        if "/check-runs?" in key:
+            if check_response:
+                result = check_response(request)
+                if result.is_stream_consumed:
+                    result = httpx.Response(result.status_code, content=None,
+                        headers=result.headers, stream=httpx.ByteStream(result.content))
+                return result
+            # External API fixture preserves mutations made by the existing guards.
+            checks = pages[f"commits/{SHA}/check-runs?per_page=100"]["check_runs"]
+            if "per_page=5&" in key:
+                number = int(request.url.params["page"])
+                raw = json.dumps({"total_count": len(checks),
+                                  "check_runs": checks[(number-1)*5:number*5]}).encode()
+                return httpx.Response(200, stream=httpx.ByteStream(raw))
         return httpx.Response(200, json=pages[key])
 
     with httpx.Client(transport=httpx.MockTransport(serve)) as client:
@@ -364,3 +382,315 @@ def test_private_image_staging_is_bounded_authenticated_and_separate_from_db_cap
     with pytest.raises(ValueError):
         restore_image(encrypted, key, output, receipt)
     assert not output.exists()
+
+
+# Pagination witnesses operate on the external HTTP boundary, not an admission mock.
+def check_records(count=20, *, padding=0):
+    from tools.qa_delivery.pipeline import FLOOR
+
+    names = [f"optional-{i}" for i in range(count-len(FLOOR))] + sorted(FLOOR)
+    return [dict(id=i+1, name=name, head_sha=SHA, status="completed", conclusion="success",
+                 app={"id": 15368}, output={"text": "x"*padding})
+            for i, name in enumerate(names)]
+
+
+def check_pages(records, *, second=None, mutate=None, raw=None):
+    calls = []
+    scan = -1
+
+    def respond(request):
+        nonlocal scan
+        if request.url.params["per_page"] == "100":
+            return httpx.Response(200, json={"total_count": len(records), "check_runs": records})
+        assert request.url.params["per_page"] == "5"
+        page = int(request.url.params["page"])
+        if page == 1:
+            scan += 1
+        calls.append((scan, page, request.extensions.get("timeout")))
+        current = records if scan == 0 or second is None else second
+        body = {"total_count": len(current), "check_runs": copy.deepcopy(current[(page-1)*5:page*5])}
+        if mutate:
+            mutate(body, scan, page)
+        return raw(body, scan, page) if raw else httpx.Response(
+            200, stream=httpx.ByteStream(json.dumps(body).encode()))
+
+    return respond, calls
+
+
+def test_complete_twenty_checks_over_old_receipt_cap_with_required_on_last_page():
+    records = check_records(padding=3000)
+    # Preserve the exact historical response-size witness, without private metadata.
+    records[0]["output"]["text"] += "x" * (66278-len(json.dumps(
+        {"total_count": 20, "check_runs": records}).encode()))
+    assert len(json.dumps({"total_count": 20, "check_runs": records}).encode()) == 66278
+    response, calls = check_pages(records)
+    _, blob, pages = image_fixture()
+    assert acquire(pages, blob, check_response=response)["artifact_id"] == 456
+    assert [(s,p) for s,p,_ in calls] == [(s,p) for s in range(2) for p in range(1,5)]
+
+
+def test_two_scans_compare_identity_without_order_dependency():
+    records = check_records()
+    response, calls = check_pages(records, second=list(reversed(records)))
+    _, blob, pages = image_fixture()
+    assert acquire(pages, blob, check_response=response)["source_sha"] == SHA
+    assert len(calls) == 8
+
+
+@pytest.mark.parametrize("field,value", [
+    ("id", 900), ("name", "changed"), ("head_sha", "b"*40),
+    ("status", "queued"), ("conclusion", "failure"), ("app", {"id": 1}),
+])
+def test_any_core_field_change_even_nonrequired_refuses(field, value):
+    records = check_records()
+    other = copy.deepcopy(records)
+    other[0][field] = value
+    response, _ = check_pages(records, second=other)
+    _, blob, pages = image_fixture()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+
+
+@pytest.mark.parametrize("damage", [
+    "too_many", "empty_page", "short_page", "total_change", "missing_total", "bool_total",
+    "string_total", "missing_checks", "duplicate_id", "bool_id", "missing_id", "bad_app",
+    "duplicate_required", "head", "app", "pending", "failed", "cancelled", "second_total",
+])
+def test_incomplete_ambiguous_or_unauthorized_check_pages_refuse(damage):
+    records = check_records(101 if damage == "too_many" else 20)
+    if damage == "duplicate_id":
+        records[5]["id"] = records[0]["id"]
+    if damage == "bool_id":
+        records[0]["id"] = True
+    if damage == "missing_id":
+        del records[0]["id"]
+    if damage == "bad_app":
+        records[0]["app"] = {"id": True}
+    if damage == "duplicate_required":
+        records[0]["name"] = records[-1]["name"]
+    if damage == "head":
+        records[-1]["head_sha"] = "b"*40
+    if damage == "app":
+        records[-1]["app"]["id"] = 1
+    if damage == "pending":
+        records[-1]["status"], records[-1]["conclusion"] = "in_progress", None
+    if damage in {"failed", "cancelled"}:
+        records[-1]["conclusion"] = "failure" if damage == "failed" else "cancelled"
+
+    def mutate(body, scan, page):
+        if damage == "empty_page" and page == 2:
+            body["check_runs"] = []
+        if damage == "short_page" and page == 2:
+            body["check_runs"].pop()
+        if damage == "total_change" and page == 2 or damage == "second_total" and scan == 1:
+            body["total_count"] += 1
+        if damage == "missing_total":
+            del body["total_count"]
+        if damage in {"bool_total", "string_total"}:
+            body["total_count"] = True if damage == "bool_total" else "20"
+        if damage == "missing_checks":
+            del body["check_runs"]
+
+    response, calls = check_pages(records, mutate=mutate)
+    _, blob, pages = image_fixture()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+    assert len(calls) <= 40
+
+
+@pytest.mark.parametrize("budget", ["page", "compact", "aggregate"])
+def test_page_compact_and_aggregate_limits_are_independent(budget):
+    records = check_records(100 if budget == "compact" else 20,
+                            padding=6600 if budget == "aggregate" else 0)
+    if budget == "page":
+        records[0]["output"]["text"] = "x"*65536
+    if budget == "compact":
+        # Keep FLOOR names intact: only the projection cap can cause this refusal.
+        for row in records[:-4]:
+            row["name"] += "x"*600
+    response, calls = check_pages(records)
+    _, blob, pages = image_fixture()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+    if budget == "page":
+        assert len(calls) == 1
+    elif budget == "compact":
+        assert len(calls) <= 20
+    else:
+        assert len(calls) <= 8
+
+
+@pytest.mark.parametrize("at", ["headers", "body", "parse"])
+def test_monotonic_deadline_includes_headers_and_body(monkeypatch, at):
+    clock = [100.0]
+    monkeypatch.setattr("time.monotonic", lambda: clock[0])
+
+    class SlowBody(httpx.SyncByteStream):
+        def __iter__(self):
+            yield b" "*8192
+            clock[0] += 31
+            yield b" "*8192
+
+    def raw(body, scan, page):
+        if at == "headers":
+            clock[0] += 31
+            return httpx.Response(200, json=body)
+        if at == "body":
+            return httpx.Response(200, stream=SlowBody())
+        # valid body yielded only after deadline has expired
+        class LateBody(httpx.SyncByteStream):
+            def __iter__(self):
+                clock[0] += 31
+                yield json.dumps(body).encode()
+        return httpx.Response(200, stream=LateBody())
+
+    response, _ = check_pages(check_records(), raw=raw)
+    _, blob, pages = image_fixture()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+
+
+def test_each_request_timeout_is_bounded_by_remaining_deadline(monkeypatch):
+    clock = [100.0]
+    monkeypatch.setattr("time.monotonic", lambda: clock[0])
+
+    def raw(body, scan, page):
+        if scan == 0 and page == 1:
+            clock[0] += 25
+        return httpx.Response(200, json=body)
+
+    response, calls = check_pages(check_records(), raw=raw)
+    _, blob, pages = image_fixture()
+    assert acquire(pages, blob, check_response=response)["artifact_id"] == 456
+    for _, _, timeout in calls[1:]:
+        assert all(0 < value <= 5 for value in timeout.values())
+
+
+def test_maximum_twenty_pages_per_scan_and_forty_requests():
+    response, calls = check_pages(check_records(100))
+    _, blob, pages = image_fixture()
+    assert acquire(pages, blob, check_response=response)["artifact_id"] == 456
+    assert len(calls) == 40 and max(p for _,p,_ in calls) == 20
+
+
+@pytest.mark.parametrize("body", [b'{"total_count":20,"total_count":0,"check_runs":[]}',
+                                  b'{"total_count":20,"check_runs":[', b'[]', b'null'])
+def test_malformed_page_json_and_duplicate_keys_refuse(body):
+    response, _ = check_pages(check_records(), raw=lambda *_: httpx.Response(200, content=body))
+    _, blob, pages = image_fixture()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+
+
+def test_branch_protection_added_requirement_remains_mandatory():
+    _, blob, pages = image_fixture()
+    pages["branches/trunk/protection"]["required_status_checks"]["checks"] = [{"context":"extra"}]
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob)
+
+
+def test_empty_check_list_never_substitutes_parent_evidence():
+    response, calls = check_pages([])
+    _, blob, pages = image_fixture()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+    assert [(s,p) for s,p,_ in calls] == [(0,1), (1,1)]
+
+
+@pytest.mark.parametrize("token", [b"NaN", b"Infinity", b"-Infinity"])
+def test_non_json_constants_in_ignored_metadata_refuse(token):
+    def raw(body, *_):
+        value = json.dumps(body).encode()[:-1] + b',"ignored":' + token + b'}'
+        return httpx.Response(200, stream=httpx.ByteStream(value))
+    response, _ = check_pages(check_records(), raw=raw)
+    _, blob, pages = image_fixture()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+
+
+def test_excessive_json_nesting_normalizes_to_provenance_refusal():
+    content = b'{"ignored":' + b'['*2000 + b'0' + b']'*2000 + b'}'
+    response, _ = check_pages(check_records(), raw=lambda *_: httpx.Response(
+        200, stream=httpx.ByteStream(content)))
+    _, blob, pages = image_fixture()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+
+
+def test_compressed_check_body_refused_before_decoding():
+    def raw(body, *_):
+        return httpx.Response(200, headers={"content-encoding":"gzip"},
+            stream=httpx.ByteStream(gzip.compress(json.dumps(body).encode())))
+    response, _ = check_pages(check_records(), raw=raw)
+    _, blob, pages = image_fixture()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+
+
+@pytest.mark.parametrize("blocked", ["headers", "body"])
+def test_absolute_deadline_interrupts_blocked_network(monkeypatch, blocked):
+    import signal
+
+    actual_timer = signal.setitimer
+    def short_timer(which, seconds, interval=0):
+        return actual_timer(which, min(seconds, .03), interval)
+    monkeypatch.setattr(signal, "setitimer", short_timer)
+
+    class BlockedBody(httpx.SyncByteStream):
+        def __iter__(self):
+            time.sleep(.15)
+            yield b'{}'
+
+    def raw(body, *_):
+        if blocked == "headers":
+            time.sleep(.15)
+            return httpx.Response(200, stream=httpx.ByteStream(json.dumps(body).encode()))
+        return httpx.Response(200, stream=BlockedBody())
+    response, _ = check_pages(check_records(), raw=raw)
+    _, blob, pages = image_fixture()
+    started = time.monotonic()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+    assert time.monotonic()-started < .12
+    assert signal.getitimer(signal.ITIMER_REAL) == (0,0)
+
+
+def test_trickle_raw_reads_check_deadline_without_coalescing(monkeypatch):
+    clock = [100.0]
+    monkeypatch.setattr("time.monotonic", lambda: clock[0])
+    reads = []
+    class Trickle(httpx.SyncByteStream):
+        def __iter__(self):
+            for _ in range(100):
+                clock[0] += 10
+                reads.append(1)
+                yield b' '
+    response, _ = check_pages(check_records(), raw=lambda *_:httpx.Response(200,stream=Trickle()))
+    _, blob, pages = image_fixture()
+    with pytest.raises(ValueError, match="qa_image"):
+        acquire(pages, blob, check_response=response)
+    assert len(reads) <= 3
+
+
+def test_deadline_does_not_overwrite_an_existing_process_timer():
+    import signal
+
+    previous = signal.getsignal(signal.SIGALRM)
+    signal.setitimer(signal.ITIMER_REAL, 20)
+    try:
+        _, blob, pages = image_fixture()
+        with pytest.raises(ValueError, match="qa_image"):
+            acquire(pages, blob)
+        assert signal.getsignal(signal.SIGALRM) == previous
+        assert 0 < signal.getitimer(signal.ITIMER_REAL)[0] <= 20
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+
+
+def test_off_main_thread_refuses_instead_of_unbounded_acquisition():
+    from concurrent.futures import ThreadPoolExecutor
+
+    _, blob, pages = image_fixture()
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        with pytest.raises(ValueError, match="qa_image"):
+            executor.submit(acquire, pages, blob).result(timeout=2)
