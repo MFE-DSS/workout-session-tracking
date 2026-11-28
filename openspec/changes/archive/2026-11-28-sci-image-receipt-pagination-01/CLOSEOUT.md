@@ -1,0 +1,28 @@
+# SCI-IMAGE-RECEIPT-PAGINATION-01 — code delivered / archive prepared
+Date: 28 novembre2026. Parentd2d2613d424f62610b5ffac3e66bb829ff9e72e6.
+
+PR #462 HEAD0b9e2b68f4c650f6e31b2ce8aef01d0025a80333 merged by merge commit624d4bd02ddd61c1d2aa53212a2c93e7a6967261 under GOV-MERGE-01. Entire tested/merged tree identical. No bypass, force push or source substitution.
+
+PR CI46163039918: 9,125 backend PASS, three skips; 1,610 mobile + TypeScript PASS; 77 visual PASS; four required checks app15368 exact HEAD success. Canonical CI46164941277 completed SUCCESS on624d4bd; all required checks success. Its Sonar gate remains advisoryERROR (coverage92.1%; project new-code period since10April2026); exact conditions are preserved separately and no global security claim is made. Local89 targeted,513 scoped QA; Ruff/budget/spec/OpenSpec/Gitleaks/Bandit-ll pass. No local full sweep (ISOLATED).
+
+Independent whole-diff review findings fixed RED→GREEN. Sonar PR quality gate ERROR is advisory under GOV-SONAR-01: two test CODE_SMELL (S9073 composite assertion, S5778 future/result exception assertion), zero new bugs/vulnerabilities. Both style findings retained without changing gates. The author accepted an exclusive POSIX main-thread timer for this synchronous verifier; unsupported or occupied timer contexts refuse rather than lose the deadline.
+
+Actual resumed acquisition: source513e16cb0ad4e74b4f5723a2a9df784c38152732, run46157379592 attempt1 artifact15267879452. Twenty checks; the first metered admission reads2×4 pages/132,754 bytes, both scans equal and the original exact-source required-check predicate passes. The unchanged private restorer subsequently revalidates the same receipt independently; that second validation is not included in the first-pass byte counter. No new image dispatch. Verifier source624d4bd remains distinct from image source513e16cb.
+
+Image/configsha256:b1733ba260e23ebc3f641c724e5b442318031460bf8f14f6e973c4b75e1e51ba; archive75,556,864 bytes SHA2566feab2f2e9409764b925cb4e123320eab9d72fed556d522af706fac634807a98. Strict SSH custody and portable config/rootfs identity verified. Embedded1699 sources match; no product overlay or SET/FINISH replay. Debian13.3/Linuxamd64, Python3.11.14/SQLite3.46.1;1CPU,2GiB,UID/GID10001,networknone,rootfsRO,capdropALL,pids128,tmpfs64MiB.
+
+Native campaign: Legacy5/5, Legacy1002/2, completedV3(14facts)5/5, mixed1003/3. All fifteen nominal reads admitted with PARTIAL preserved, CPU1.423389–1.830470s. StructuralV3100 is NON NOMINAL,2/2 admitted,3918 SQL; this is not a new supported performance guarantee. V3282 SQL; mixed557; Legacy100904. Nominal CPU margins are finite observed evidence, not load/SLO certification. Worker CPU2/3s,AS512MiB,wall3s,SQL4096,VM2M/output1MiB unchanged. Observed timeout kill/reap wall3.002438s is retained, not rounded to a hard3.000s guarantee.
+
+Thirty-two response digests independently checked. Adversarial500/501 each0/2 SIGXCPU; missing effective bundle2/2 refused. Missing V3 authority remains UNKNOWN; old prefix remains UNKNOWN/truncated (no zero coverage claim). HTTP A/B/EMPTY isolated,401/422 enforced; concurrent200/503; GET database unchanged; workers and HTTP process reaped, slots released. Snapshot stable9 while concurrent writer changes next snapshot88, read-only write refused. All14 frozen fixture hashes unchanged after campaign.
+
+Controlled path trust PASS:21 host path/parent checks (11 distinct paths),14 container configurations, root-owned single-link profiles, readonly mounts, permissions/ACL/link checks and actual UID10001 substitution refusals. Future live QA mounts NOT certified; root/Docker admin outside model. S8707 remains OPEN, formally unclosed. Initial runtime probe prints HOLD before the full campaign by design; it is preserved separately from this combined final controlled-copy assessment.
+
+29 lock pins match installed versions. Extras measured: Dockerfile-pinnedhttpx0.28.1/httpcore1.0.9/certifi2026.2.25; basepip24/setuptools79/wheel0.45.1; transitivegreenlet3.5.6 absent from lock. Pipcheck passes; future rebuild reproducibility is not inferred from this immutable image.
+
+Setup incidents preserved: chmod-after-chown failed under CHOWN-only stage; corrected to the original safe ordering, no extra cap/budget. Docker inspect canonical CAP_CHOWN versus CLI CHOWN caused an initial validator refusal, corrected by exact canonical naming. Mount-array ordering caused an initial service-comparison refusal; full mount records compare equal independent of order. None is hidden or counted as a reader success.
+
+Cleanup: failed-stage1container/3volumes and final14containers/3volumes removed by exact owned IDs/labels without force. Original10containers and21volumes preserved, including IDs/images/start/finish/restart and mount records. Qualified image retained privately. No live QA replacement, flags, DNS/TLS, DATA, APK or OTA.
+
+Five verdicts: CATALOGUE/SCI PASS; EXACT IMAGE PASS; CONTROLLED PATH TRUST PASS; CONTROLLED TARGET RUNTIME PASS; READY_FOR_QA_ACTIVATION NO. Actual bootstrap still filters the three SCI parameters. SCI-ACTIVATE-01 is prepared separately, GO BUILD PENDING; its future image/activation require distinct authority. No silent promotion of the TEST_FIXTURE profile into a QA profile.
+
+Proof root: /Users/martinfeldmann/auren-review/sci-ops-requalify-02-evidence-20261128 ; code proof root: /Users/martinfeldmann/auren-review/sci-image-receipt-pagination-01-evidence-20261128. Raw refusals and controlled-copy exports are retained privately. Archive publication/CI and Git cleanup are completed after this document is merged; their actual SHA/results are recorded in the external final receipt, not claimed in advance here.
