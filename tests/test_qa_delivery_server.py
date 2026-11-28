@@ -886,3 +886,420 @@ def test_ops02_initialization_uses_empty_migration_and_never_overwrites_state(tm
     second = subprocess.run(args, cwd=tmp_path, env=env, capture_output=True, text=True, timeout=10)
     assert second.returncode != 0 and "refused" in second.stderr
     assert auth.read_text() not in first.stdout + first.stderr + second.stdout + second.stderr
+
+
+@pytest.fixture
+def sci_boundary(tmp_path, monkeypatch):
+    """Real files/openat/bytes; root, RO mount and Linux identity are OS witnesses.
+
+    This is a synthetic trust-boundary test, never an operational profile.
+    The canonical profile/source validator itself is not mocked.
+    """
+    import hashlib
+    import os
+    from dataclasses import asdict
+    from types import SimpleNamespace
+
+    from app.services.muscle_observed_load import supervisor as runtime
+    from app.services.muscle_observed_load.limits import ReadLimits
+    from tools.qa_delivery import server
+
+    trusted = tmp_path / "trusted-root"
+    leaf = trusted / "etc/auren-sci/runtime-profile.json"
+    leaf.parent.mkdir(parents=True)
+    monkeypatch.setattr(
+        runtime, "sys", SimpleNamespace(platform="linux", executable=sys.executable)
+    )
+    source = server._source_sha()
+    monkeypatch.setattr(server, "_source_sha", lambda: source)
+    raw = dict(
+        qualification_state="QUALIFIED",
+        qualification_ref="SCI-OPS-QUALIFY-EXACT-20261128",
+        qualification_proof_sha256=hashlib.sha256(b"synthetic trust boundary only").hexdigest(),
+        fingerprint=runtime.fingerprint(),
+        limits=asdict(ReadLimits()),
+        source_pins={
+            name: hashlib.sha256((runtime.ROOT / name).read_bytes()).hexdigest()
+            for name in runtime._REQUIRED
+        },
+        http_processes=1,
+        container_memory_bytes=2147483648,
+        source_sha=source,
+    )
+    leaf.write_text(json.dumps(raw))
+    leaf.chmod(0o440)
+    nodes = {
+        (p.stat().st_dev, p.stat().st_ino) for p in [trusted, trusted / "etc", leaf.parent, leaf]
+    }
+    state = {"root": True, "ro": True, "acl": False, "replace_on_validate": False}
+    original_open, original_stat, original_vfs = os.open, os.fstat, os.fstatvfs
+    original_attrs = getattr(os, "listxattr", lambda fd: [])
+
+    def opened(path, flags, mode=0o777, *, dir_fd=None):
+        if str(path) == "/" and dir_fd is None:
+            path = trusted
+        elif str(path) == "/etc/auren-sci/runtime-profile.json" and dir_fd is None:
+            path = leaf
+        return original_open(path, flags, mode, dir_fd=dir_fd)
+
+    def metadata(fd):
+        info = original_stat(fd)
+        if (info.st_dev, info.st_ino) in nodes:
+            attrs = {name: getattr(info, name) for name in dir(info) if name.startswith("st_")}
+            attrs["st_uid"] = 0 if state["root"] else 12345
+            return SimpleNamespace(**attrs)
+        return info
+
+    def attrs(fd, *a, **kw):
+        if isinstance(fd, int) and state["acl"]:
+            return ["system.posix_acl_access"]
+        return original_attrs(fd, *a, **kw)
+
+    def vfs(fd):
+        info = original_stat(fd)
+        if (info.st_dev, info.st_ino) in nodes:
+            return SimpleNamespace(f_flag=os.ST_RDONLY if state["ro"] else 0)
+        return original_vfs(fd)
+
+    monkeypatch.setattr(os, "open", opened)
+    monkeypatch.setattr(os, "fstat", metadata)
+    monkeypatch.setattr(os, "fstatvfs", vfs)
+    monkeypatch.setattr(os, "listxattr", attrs, raising=False)
+
+    def write(profile=None):
+        leaf.chmod(0o600)
+        leaf.write_text(json.dumps(profile if profile is not None else raw))
+        leaf.chmod(0o440)
+        return {
+            "profile_file": "/etc/auren-sci/runtime-profile.json",
+            "profile_sha256": hashlib.sha256(leaf.read_bytes()).hexdigest(),
+        }
+
+    return SimpleNamespace(
+        profile=raw,
+        leaf=leaf,
+        state=state,
+        descriptor=write(),
+        write=write,
+        source=source,
+        runtime=runtime,
+    )
+
+
+def sci_configuration(qa_database, bundle, tmp_path, source, descriptor=None):
+    from tools.qa_delivery.ownership import anchor_digest, capture_anchor
+
+    folder = tmp_path / "control"
+    folder.mkdir(mode=0o700)
+    secret = folder / "secret"
+    secret.write_text("synthetic-control-only-" + "x" * 40)
+    secret.chmod(0o600)
+    access = folder / "access.json"
+    access.write_text('{"signup_users":[],"login_users":[]}')
+    access.chmod(0o600)
+    anchor = capture_anchor(qa_database, "qa-rel03-isolated")
+    p = folder / "anchor.json"
+    p.write_text(json.dumps(anchor))
+    p.chmod(0o600)
+    raw = {
+        "db_path": str(qa_database),
+        "bundle_root": str(bundle),
+        "environment_id": "qa-rel03-isolated",
+        "source_sha": source,
+        "ownership_anchor_file": str(p),
+        "ownership_anchor_sha256": anchor_digest(anchor),
+        "secret_file": str(secret),
+        "access_file": str(access),
+        "data_scope": "SYNTHETIC_ONLY",
+    }
+    if descriptor is not None:
+        raw["muscle_observed_load_runtime"] = descriptor
+    path = folder / "config.json"
+    path.write_text(json.dumps(raw))
+    path.chmod(0o600)
+    return path, raw
+
+
+def test_explicit_sci_descriptor_admits_real_profile_and_only_backend_env(
+    qa_database, bundle, tmp_path, sci_boundary, monkeypatch
+):
+    import os
+
+    from tools.qa_delivery import server
+
+    path, raw = sci_configuration(
+        qa_database, bundle, tmp_path, sci_boundary.source, sci_boundary.descriptor
+    )
+    before = qa_database.read_bytes()
+    cfg, secret = server._load_config(path)
+    env = server._child_environment(cfg, secret)
+    expected = {
+        "MUSCLE_OBSERVED_LOAD_ENABLED": "true",
+        "MUSCLE_OBSERVED_LOAD_PROFILE_PATH": sci_boundary.descriptor["profile_file"],
+        "MUSCLE_OBSERVED_LOAD_PROFILE_SHA256": sci_boundary.descriptor["profile_sha256"],
+    }
+    assert {k: v for k, v in env.items() if k.startswith("MUSCLE_OBSERVED_LOAD_")} == expected
+    assert not any(k.startswith("MUSCLE_OBSERVED_LOAD_") for k in server._facade_environment())
+    assert cfg.feature_profiles == {}
+    assert qa_database.read_bytes() == before
+    for key in expected:
+        monkeypatch.setenv(key, "untrusted-ambient")
+    assert {
+        k: v for k, v in server._child_environment(cfg, secret).items() if k in expected
+    } == expected
+    del raw["muscle_observed_load_runtime"]
+    path.write_text(json.dumps(raw))
+    withdrawn, _ = server._load_config(path)
+    assert not any(
+        k.startswith("MUSCLE_OBSERVED_LOAD_") for k in server._child_environment(withdrawn, secret)
+    )
+    assert all(os.environ[key] == "untrusted-ambient" for key in expected)
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "unknown",
+        "missing",
+        "empty",
+        "none",
+        "relative",
+        "other_path",
+        "digest",
+        "source",
+        "nonqualified",
+        "test",
+        "fixture",
+        "badproof",
+        "policy",
+        "pins",
+        "fingerprint",
+        "permissions",
+        "parent_write",
+        "owner",
+        "acl",
+        "rw_mount",
+        "hardlink",
+        "symlink",
+        "parent_link",
+    ],
+)
+def test_sci_descriptor_refuses_untrusted_or_unqualified_profile(sci_boundary, damage):
+    from tools.qa_delivery import server
+
+    f = sci_boundary
+    d = dict(f.descriptor)
+    p = dict(f.profile)
+    if damage == "unknown":
+        d["enabled"] = True
+    if damage == "missing":
+        del d["profile_sha256"]
+    if damage == "empty":
+        d = {}
+    if damage == "none":
+        d = None
+    if damage == "relative":
+        d["profile_file"] = "runtime-profile.json"
+    if damage == "other_path":
+        d["profile_file"] = "/tmp/runtime-profile.json"
+    if damage == "digest":
+        d["profile_sha256"] = "0" * 64
+    if damage == "source":
+        p["source_sha"] = "b" * 40
+    if damage == "nonqualified":
+        p["qualification_state"] = "HOLD"
+    if damage == "test":
+        p["qualification_ref"] = "TEST_ONLY_NOT_OPERATIONAL"
+    if damage == "fixture":
+        p["qualification_ref"] = "SCI_FIXTURE"
+    if damage == "badproof":
+        p["qualification_proof_sha256"] = "not-attested"
+    if damage == "policy":
+        p["limits"] = {**p["limits"], "cpu_soft": 3}
+    if damage == "pins":
+        p["source_pins"] = {}
+    if damage == "fingerprint":
+        p["fingerprint"] = {**p["fingerprint"], "python": "0.0.0"}
+    if damage in {
+        "source",
+        "nonqualified",
+        "test",
+        "fixture",
+        "badproof",
+        "policy",
+        "pins",
+        "fingerprint",
+    }:
+        d = f.write(p)
+    if damage == "permissions":
+        f.leaf.chmod(0o640)
+    if damage == "parent_write":
+        f.leaf.parent.chmod(0o777)
+    if damage == "owner":
+        f.state["root"] = False
+    if damage == "acl":
+        f.state["acl"] = True
+    if damage == "rw_mount":
+        f.state["ro"] = False
+    if damage == "hardlink":
+        (f.leaf.parent / "extra-link").hardlink_to(f.leaf)
+    if damage == "symlink":
+        data = f.leaf.read_bytes()
+        f.leaf.unlink()
+        other = f.leaf.parent / "other"
+        other.write_bytes(data)
+        f.leaf.symlink_to(other)
+    if damage == "parent_link":
+        original = f.leaf.parent
+        other = original.with_name("elsewhere")
+        original.rename(other)
+        original.symlink_to(other, target_is_directory=True)
+    with pytest.raises(ValueError, match="qa_sci_runtime_configuration_refused"):
+        server._sci_runtime_environment(d, f.source)
+
+
+def test_sci_env_cannot_be_injected_through_feature_environment(tmp_path, monkeypatch):
+    from tools.qa_delivery.server import QAConfig, _child_environment
+
+    monkeypatch.setenv("MUSCLE_OBSERVED_LOAD_ENABLED", "true")
+    cfg = QAConfig(
+        tmp_path / "db",
+        tmp_path / "science",
+        "qa-test",
+        "a" * 40,
+        feature_environment={
+            "MUSCLE_OBSERVED_LOAD_ENABLED": "true",
+            "muscle_observed_load_profile_path": "/tmp/forged",
+            "BODY_ASSESSMENT_ENABLED": "true",
+        },
+    )
+    env = _child_environment(cfg, "synthetic-secret")
+    assert not any(k.upper().startswith("MUSCLE_OBSERVED_LOAD_") for k in env)
+    assert env["BODY_ASSESSMENT_ENABLED"] == "true"
+
+
+@pytest.mark.parametrize("change", ["profile_bytes", "source_sha", "mount", "permissions"])
+def test_sci_authority_is_readmitted_before_backend_launch(
+    qa_database, bundle, tmp_path, sci_boundary, monkeypatch, change
+):
+    from tools.qa_delivery import server
+
+    f = sci_boundary
+    path, _ = sci_configuration(qa_database, bundle, tmp_path, f.source, f.descriptor)
+    config, secret = server._load_config(path)
+    if change == "profile_bytes":
+        f.write({**f.profile, "qualification_ref": "DIFFERENT-AUTHORITY"})
+    elif change == "source_sha":
+        monkeypatch.setattr(server, "_source_sha", lambda: "f" * 40)
+    elif change == "mount":
+        f.state["ro"] = False
+    else:
+        f.leaf.chmod(0o640)
+    with pytest.raises(ValueError, match="qa_sci_runtime_configuration_refused"):
+        server._child_environment(config, secret)
+
+
+def test_profile_replacement_during_admission_is_refused(sci_boundary, monkeypatch):
+    from tools.qa_delivery import server
+
+    f = sci_boundary
+    original = f.runtime.load_runtime_profile
+
+    def replaced(*args, **kwargs):
+        result = original(*args, **kwargs)
+        new = f.leaf.with_name("replacement")
+        new.write_bytes(f.leaf.read_bytes())
+        new.chmod(0o440)
+        new.replace(f.leaf)
+        return result
+
+    monkeypatch.setattr(f.runtime, "load_runtime_profile", replaced)
+    with pytest.raises(ValueError, match="qa_sci_runtime_configuration_refused"):
+        server._sci_runtime_environment(f.descriptor, f.source)
+
+
+@pytest.mark.parametrize("damage", ["public_file", "public_parent", "symlink", "none", "empty"])
+def test_sci_digest_requires_private_explicit_config(
+    qa_database, bundle, tmp_path, sci_boundary, damage
+):
+    from tools.qa_delivery import server
+
+    path, raw = sci_configuration(
+        qa_database, bundle, tmp_path, sci_boundary.source, sci_boundary.descriptor
+    )
+    if damage == "public_file":
+        path.chmod(0o644)
+    elif damage == "public_parent":
+        path.parent.chmod(0o755)
+    elif damage == "symlink":
+        alias = path.with_name("alias.json")
+        alias.symlink_to(path)
+        path = alias
+    else:
+        raw["muscle_observed_load_runtime"] = None if damage == "none" else {}
+        path.write_text(json.dumps(raw))
+    with pytest.raises(ValueError, match="qa_sci_runtime_configuration_refused"):
+        server._load_config(path)
+
+
+def test_sci_and_four_existing_feature_profiles_coexist(
+    qa_database, bundle, tmp_path, sci_boundary
+):
+    from tools.qa_delivery import server
+    from tools.qa_delivery.releases import FEATURE_PROFILES
+
+    path, raw = sci_configuration(
+        qa_database, bundle, tmp_path, sci_boundary.source, sci_boundary.descriptor
+    )
+    signatures = {}
+    for family in ("NUT", "LIBRARY", "BUILDER"):
+        key = path.parent / (family + ".key")
+        key.write_text("synthetic-" + family + "-" * 40)
+        key.chmod(0o600)
+        signatures[family] = {
+            "identity": "qa-rel03-" + family.lower(),
+            "signing_key_file": str(key),
+        }
+    features = path.parent / "features.json"
+    features.write_text(
+        json.dumps(
+            {
+                "schema_version": "qa-feature-config/1.0.0",
+                "included_features": ["BODY", "NUT", "LIBRARY", "BUILDER"],
+                "signatures": signatures,
+            }
+        )
+    )
+    features.chmod(0o600)
+    raw["feature_config_file"] = str(features)
+    path.write_text(json.dumps(raw))
+    cfg, secret = server._load_config(path)
+    env = server._child_environment(cfg, secret)
+    assert cfg.feature_profiles == FEATURE_PROFILES
+    assert env["BODY_ASSESSMENT_ENABLED"] == "true"
+    for flag in ("NUTRITION_MANUAL", "LIBRARY", "PROGRAM_BUILDER"):
+        assert env[flag + "_CONTROLLED_TEST_ENABLED"] == "true"
+    assert env["MUSCLE_OBSERVED_LOAD_ENABLED"] == "true"
+    assert sci_boundary.descriptor["profile_sha256"] not in repr(cfg)
+
+
+def test_sci_validate_only_never_launches_and_errors_are_redacted(
+    qa_database, bundle, tmp_path, sci_boundary, monkeypatch, capsys
+):
+    from tools.qa_delivery import server
+
+    path, raw = sci_configuration(
+        qa_database, bundle, tmp_path, sci_boundary.source, sci_boundary.descriptor
+    )
+    monkeypatch.setattr(sys, "argv", ["qa-launcher", "--config", str(path), "--validate-only"])
+    monkeypatch.setattr(server, "supervise", lambda *a, **kw: pytest.fail("unexpected launch"))
+    server.main()
+    assert capsys.readouterr().out.strip() == "QA_CONFIG_VALIDATED_NO_SERVICE_STARTED"
+    raw["muscle_observed_load_runtime"]["profile_file"] = "/private/never-disclose"
+    path.write_text(json.dumps(raw))
+    with pytest.raises(SystemExit) as exc:
+        server.main()
+    assert exc.value.code == 1
+    output = capsys.readouterr()
+    assert output.err == "qa_unsafe_environment_or_configuration_refused\n"
+    assert not output.out
