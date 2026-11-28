@@ -1,0 +1,18 @@
+{
+  "status": "GO_BUILD_AUTHORIZED",
+  "date": "2026-11-28",
+  "operator_act": "oui j\u2019autorise GO BUILD",
+  "reference": "conversation following final receipt2291d7e4 and linked02_PROCHAIN_GO_BUILD_SCI_ACTIVATE_01.md",
+  "scope_sha256": "290b99db5818eef01a275297e2278d89af16828e1d6f0f20e7446b8da2cf40f2",
+  "canonical_parent": "2291d7e4cd665e4ae658419461bf84b68f42960f",
+  "product_files": [
+    "tools/qa_delivery/server.py",
+    "tests/test_qa_delivery_server.py"
+  ],
+  "QA_ACTIVATION": false,
+  "DATA": false,
+  "PREPARE_IMAGE": false,
+  "APK": false,
+  "OTA": false,
+  "merge": "standing GOV-MERGE-01 after all required gates"
+}

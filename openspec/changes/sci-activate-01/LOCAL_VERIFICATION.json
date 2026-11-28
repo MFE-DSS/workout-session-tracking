@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-28",
+  "canonical_parent": "2291d7e4cd665e4ae658419461bf84b68f42960f",
+  "scope_tier": "isolated",
+  "product_files": [
+    "tools/qa_delivery/server.py",
+    "tests/test_qa_delivery_server.py"
+  ],
+  "red": "new explicit descriptor rejected with qa_config_invalid before implementation",
+  "targeted": {
+    "passed": 74,
+    "seconds": 64.94
+  },
+  "broad": {
+    "passed": 486,
+    "skipped": 4,
+    "seconds": 154.92,
+    "files": [
+      "test_qa_delivery_server",
+      "test_qa_delivery_bootstrap",
+      "test_qa_delivery_database",
+      "test_qa_delivery_pipeline",
+      "test_qa_delivery_proofs",
+      "test_qa_delivery_releases",
+      "test_qa_delivery_shared_host",
+      "test_release_qa_gateway",
+      "test_mobile_muscle_observed_load",
+      "test_muscle_observed_load_worker"
+    ]
+  },
+  "ruff": 0,
+  "ruff_budget": {
+    "actual": 260,
+    "baseline": 548
+  },
+  "bandit_app_medium_high": 0,
+  "bandit_tools": {
+    "new": 0,
+    "inherited": [
+      "B104 public facade bind, unchanged from parent"
+    ]
+  },
+  "gitleaks_diff_spec": "PASS",
+  "gitleaks_directory_historical": "unchanged docs/SONAR_AUDIT_01_REPORT.md:197, no value copied, no ignore extension",
+  "openspec_all": {
+    "passed": 34,
+    "failed": 0
+  },
+  "spec_protocol": "PASS",
+  "review": {
+    "critical": 0,
+    "important": 0,
+    "minor_deferred": [
+      "qualification_ref substring TEST also refuses ATTESTATION"
+    ]
+  },
+  "operational_trust": "NOT_QUALIFIED_BY_SIMULATED_OS_TESTS",
+  "new_image": false,
+  "activation": false,
+  "DATA": false,
+  "APK": false,
+  "OTA": false
+}

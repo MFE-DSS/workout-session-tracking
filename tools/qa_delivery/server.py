@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from contextlib import asynccontextmanager, closing
+from contextlib import ExitStack, asynccontextmanager, closing
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -45,6 +45,7 @@ class QAConfig:
     ownership_anchor_sha256: str = ""
     feature_environment: dict = field(default_factory=dict, repr=False)
     feature_profiles: dict = field(default_factory=dict)
+    muscle_observed_load_runtime: dict | None = field(default=None, repr=False)
 
 
 async def _liveness_only(request, call_next):
@@ -277,6 +278,111 @@ def load_feature_config(path):
         raise ValueError("qa_feature_configuration_refused") from None
 
 
+SCI_PROFILE_PATH = "/etc/auren-sci/runtime-profile.json"
+SCI_PREFIX = "MUSCLE_OBSERVED_LOAD_"
+
+
+def _sci_trusted_metadata(fd, *, profile=False):
+    """Linux FD-based trust boundary; privileged host administrators stay trusted."""
+    info = os.fstat(fd)
+    if info.st_uid != 0 or info.st_mode & 0o022:
+        raise ValueError
+    if any("acl" in name.lower() for name in os.listxattr(fd)):
+        raise ValueError
+    if profile:
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or stat.S_IMODE(info.st_mode) != 0o440
+            or info.st_nlink != 1
+            or not os.fstatvfs(fd).f_flag & os.ST_RDONLY
+        ):
+            raise ValueError
+    elif not stat.S_ISDIR(info.st_mode):
+        raise ValueError
+    return tuple(
+        getattr(info, name)
+        for name in (
+            "st_dev",
+            "st_ino",
+            "st_size",
+            "st_mtime_ns",
+            "st_ctime_ns",
+            "st_uid",
+            "st_gid",
+            "st_mode",
+            "st_nlink",
+        )
+    )
+
+
+def _sci_runtime_environment(descriptor, source_sha):
+    """Admit a private pinned authority before launch, never from HTTP or ambient env."""
+    from app.services.muscle_observed_load.supervisor import PROFILE_BYTES, load_runtime_profile
+    from tools.muscle_observed_load_qualification import inspect_relative
+
+    try:
+        if (
+            not isinstance(descriptor, dict)
+            or set(descriptor) != {"profile_file", "profile_sha256"}
+            or descriptor["profile_file"] != SCI_PROFILE_PATH
+            or not isinstance(descriptor["profile_sha256"], str)
+            or not re.fullmatch("[0-9a-f]{64}", descriptor["profile_sha256"])
+            or descriptor["profile_sha256"] == "0" * 64
+            or source_sha != _source_sha()
+        ):
+            raise ValueError
+        with ExitStack() as resources:
+            parents = []
+            parent = None
+            for part in ("/", "etc", "auren-sci"):
+                parent = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+                resources.callback(os.close, parent)
+                parents.append((parent, _sci_trusted_metadata(parent)))
+            leaf = os.open(
+                "runtime-profile.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent
+            )
+            resources.callback(os.close, leaf)
+            before = _sci_trusted_metadata(leaf, profile=True)
+            inspect_relative(
+                parent, "runtime-profile.json", descriptor["profile_sha256"], cap=PROFILE_BYTES
+            )
+            profile = load_runtime_profile(SCI_PROFILE_PATH, descriptor["profile_sha256"])
+            reference = profile["qualification_ref"]
+            proof = profile["qualification_proof_sha256"]
+            if (
+                profile["source_sha"] != source_sha
+                or not isinstance(reference, str)
+                or not reference.strip()
+                or any(word in reference.upper() for word in ("TEST", "FIXTURE", "NOT_OPERATIONAL"))
+                or not isinstance(proof, str)
+                or not re.fullmatch("[0-9a-f]{64}", proof)
+                or proof == "0" * 64
+                or type(profile["http_processes"]) is not int
+                or profile["http_processes"] != 1
+                or type(profile["container_memory_bytes"]) is not int
+                or profile["container_memory_bytes"] != 2147483648
+            ):
+                raise ValueError
+            # Recheck the anchored authority after the existing validator's read.
+            if any(_sci_trusted_metadata(fd) != metadata for fd, metadata in parents):
+                raise ValueError
+            current = os.open(
+                "runtime-profile.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent
+            )
+            resources.callback(os.close, current)
+            if before != _sci_trusted_metadata(current, profile=True):
+                raise ValueError
+            if before != _sci_trusted_metadata(leaf, profile=True):
+                raise ValueError
+        return {
+            SCI_PREFIX + "ENABLED": "true",
+            SCI_PREFIX + "PROFILE_PATH": SCI_PROFILE_PATH,
+            SCI_PREFIX + "PROFILE_SHA256": descriptor["profile_sha256"],
+        }
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError):
+        raise ValueError("qa_sci_runtime_configuration_refused") from None
+
+
 def _facade_environment():
     return {
         "PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
@@ -301,10 +407,21 @@ def _load_config(path):
         "ownership_anchor_sha256",
     }
     if (
-        set(raw) not in (expected, expected | {"feature_config_file"})
+        not expected <= set(raw)
+        or not set(raw) <= expected | {"feature_config_file", "muscle_observed_load_runtime"}
         or raw["data_scope"] != "SYNTHETIC_ONLY"
     ):
         raise ValueError("qa_config_invalid")
+    sci_descriptor = None
+    if "muscle_observed_load_runtime" in raw:
+        try:
+            private = json.loads(_private_feature_text(path), object_pairs_hook=_closed_pairs)
+            if private != raw:
+                raise ValueError
+            sci_descriptor = raw["muscle_observed_load_runtime"]
+            _sci_runtime_environment(sci_descriptor, raw["source_sha"])
+        except (OSError, ValueError, TypeError, KeyError):
+            raise ValueError("qa_sci_runtime_configuration_refused") from None
     paths = {
         key: Path(raw[key])
         for key in ("db_path", "bundle_root", "access_file", "secret_file", "ownership_anchor_file")
@@ -333,6 +450,7 @@ def _load_config(path):
         access=json.loads(paths["access_file"].read_text()),
         feature_environment=feature_env,
         feature_profiles=profiles,
+        muscle_observed_load_runtime=dict(sci_descriptor) if sci_descriptor is not None else None,
         ownership_anchor=load_anchor(
             paths["ownership_anchor_file"],
             environment_id=raw["environment_id"],
@@ -367,7 +485,16 @@ def _child_environment(config, secret):
     }
     for key in ("CONTROLLED_TEST", "ACQUISITION", "EVALUATION", "CREATION", "GUIDANCE"):
         env[f"PLAN_V3_{key}_ENABLED"] = "true"
-    env.update(config.feature_environment)
+    env.update(
+        {
+            key: value
+            for key, value in config.feature_environment.items()
+            if not key.upper().startswith(SCI_PREFIX)
+        }
+    )
+    descriptor = getattr(config, "muscle_observed_load_runtime", None)
+    if descriptor is not None:
+        env.update(_sci_runtime_environment(descriptor, config.source_sha))
     return env
 
 
@@ -483,7 +610,7 @@ def main():
             or int(args.port) == 8140
         ):
             raise ValueError("qa_port_invalid")
-        config, secret = _load_config(args.config.resolve())
+        config, secret = _load_config(args.config.absolute())
         if args.validate_only:
             print("QA_CONFIG_VALIDATED_NO_SERVICE_STARTED")
             return
@@ -503,7 +630,7 @@ def main():
                 log_level="critical",
             )
         else:
-            raise SystemExit(supervise(config, secret, args.config.resolve(), int(args.port)))
+            raise SystemExit(supervise(config, secret, args.config.absolute(), int(args.port)))
     except (OSError, ValueError, TypeError, KeyError):
         parser.exit(1, "qa_unsafe_environment_or_configuration_refused\n")
 
