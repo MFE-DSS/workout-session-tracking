@@ -13,3 +13,6 @@
 - No new image, deployment, activation, DATA or mobile action performed.
 
 Broad sweep complete486 PASS/4 skipped in154.92s; independent reviewCritical0/Important0/Minor1 deferred. OpenSpec all34/34. No source/operational extension.
+
+Code merged8739329 under standing GOV-MERGE-01 after exact-HEAD run46174014891 SUCCESS, required4checks and no blocking reviews/threads.9162backend PASS/3 skipped,1610mobile+TS,77visual,SonarOK.
+Archive uses the official OpenSpec archive command after code merge and installs release/sci-qa-launcher spec. Product diff against8739329 is empty. Scope classifier ISOLATED because archived JSON metadata remains under openspec; local targeted/broad101 governance tests PASS, budget260≤548, spec/OpenSpec34 PASS. Canonical run46197220766 and archive CI must pass before archive merge.
