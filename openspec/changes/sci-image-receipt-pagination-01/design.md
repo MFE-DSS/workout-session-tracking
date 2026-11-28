@@ -1,0 +1,6 @@
+# Brainstorming / Options / Risques / Choix retenu
+Increasing MAX_RECEIPT weakens the admitted boundary; filtering could hide duplicate checks. Retain the cap and read all checks in pages of five. Two complete scans detect observed changes but do not supply an atomic GitHub snapshot. Conservative refusal is intentional.
+
+Limits: 100 checks, 20 pages/scan, two scans, 40 requests, 256 KiB aggregate HTTP JSON, 65,536-byte compact projection per scan, monotonic 30s including response reads. Each request timeout is at most remaining time. Validate page and budget before incorporating records/bytes. Compare id/name/head_sha/status/conclusion/app.id independent of order. Preserve required FLOOR plus branch checks, unique exact successful HEAD from app15368.
+
+Review refinement: checks request identity encoding, reject compressed responses before raw iteration, and never coalesce transport chunks before deadline/size checks. An exclusive POSIX main-thread interval timer interrupts blocked header/body reads; unsupported contexts or an existing timer conservatively refuse, preserving prior handler/timer. Strict JSON constants and nesting refusal remain bounded. This changes no image-source authority.
