@@ -8,7 +8,7 @@ L’exploration préparatoire a retenu une seule fenêtre BodyMap pilotée par u
 
 ## Croquis validé
 
-G1 artistique du25novembre :`openspec/changes/da-readiness-01-instrument/G1_ACCEPTANCE_20261125.json`. Le croquis original, ses empreintes et sa licence restent dans`docs/design/da-readiness-01/`, sans réécriture. Le GO natif du29novembre est dans NATIVE_AUTHORIZATION.md. Le jugement final reçu :« ACCEPT — Native UI pixels, scoped. » Les six planches acceptées, comparées au parent4abe, sont conservées dans`docs/design/da-readiness-01/native/decision-20261129/`. Elles ne sont pas de nouvelles baselines LOCKED.
+G1 artistique du25novembre :`openspec/changes/da-readiness-01-instrument/G1_ACCEPTANCE_20261125.json`. Le croquis original, ses empreintes et sa licence restent dans`docs/design/da-readiness-01/`, sans réécriture. Le GO natif du29novembre est dans NATIVE_AUTHORIZATION.md. Le jugement final reçu :« ACCEPT — Native UI pixels, scoped. » Les six planches acceptées, comparées au parent4abe, sont conservées hors Git ; leurs empreintes et sources sont dans`docs/design/da-readiness-01/native/decision-20261129/`. La garde privée et les sept PNG sont inventoriés dans`docs/design/da-readiness-01/EVIDENCE_CUSTODY_20261129.json`. Elles ne sont pas de nouvelles baselines LOCKED.
 
 ```text
 MISSION préparée → Travail documenté
@@ -46,7 +46,7 @@ Le fait sélectionné remplace la piste détaillée ; les champs techniques sont
 
 - Demande :« J'accepte les pixels des six planches soumises pour DA-READINESS-01, comparés au parent canonique `4abe0c1c25536b0557e6933d70488f4f2935821c`. »
 - Changement : un consommateur exploratoire read-only, lié au propriétaire et au backend, accessible depuis MISSION.
-- Avant/après :`01_MISSION_AVANT_APRES.png` ; instrument et parcours dans les cinq autres planches du même dossier. Les captures serveur distinctes sont identifiées ; aucune capture factice ne devient une réponse QA.
+- Avant/après :`01_MISSION_AVANT_APRES.png` ; instrument et parcours dans les cinq autres planches de la garde privée et du paquet Downloads, inventoriées dans EVIDENCE_CUSTODY_20261129.json. Les captures serveur distinctes sont identifiées ; aucune capture factice ne devient une réponse QA.
 
 ## Relecture des décisions — CLAUDE5.2
 
@@ -89,3 +89,7 @@ Les20empreintes sont celles du manifeste accepté f9c22bb0fc815b7b7b27fc1ad3408e
 ## Verdict
 
 IMPLEMENTED + PIXELS_ACCEPTED_SCOPED, sources inchangées. Contrôles locaux applicables exécutés ; publication et CI protégée du HEAD final encore requises avant merge. Réserves TalkBack/D4/physique conservées ; aucune autorisation release.
+
+## Correction documentaire du gate binaire —29novembre2026
+
+CI PR466/run46288576976 : shard1, test_no_raw_binary_source_in_git_docs, refuse les sept PNG ajoutés sous docs. Reproduction locale RED :1échec exact. Cause : placement de sorties de revue dans un arbre interdisant les binaires ; aucun défaut de consommateur natif démontré par ce refus. Correction minimale : copies privées vérifiées par SHA256 avant retrait des seuls sept candidats Git. SVG éditable, manifestes, sources, décisions et paquets Downloads conservés ;20sources produit inchangées. Aucune extension de l’exception UIV3, de baseline, de test ou de politique. Nouvelle CI du HEAD corrigé obligatoire ; le rouge original reste préservé.

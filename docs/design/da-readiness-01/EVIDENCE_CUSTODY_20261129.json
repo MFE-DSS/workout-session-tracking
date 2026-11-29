@@ -1,0 +1,48 @@
+{
+  "reason": "Existing test_no_raw_binary_source_in_git_docs prohibits PNG under docs; no exception, baseline or gate changed. Accepted pixels and hashes unchanged.",
+  "storage": "private evidence custody; native six boards also in operator Downloads review ZIP",
+  "files": [
+    {
+      "original_git_path": "docs/design/da-readiness-01/G1_UNIQUE.png",
+      "sha256": "fd700af1774bdff14b2bf8d970aa7c6c579ccffd8626b516a4bd422030c15278",
+      "bytes": 134533,
+      "private_preserved_path": "/Users/martinfeldmann/auren-review/da-readiness-01-native-evidence-20261129/accepted-png-custody/G1_UNIQUE.png"
+    },
+    {
+      "original_git_path": "docs/design/da-readiness-01/native/decision-20261129/01_MISSION_AVANT_APRES.png",
+      "sha256": "199c80a87eaad292786b730fecac096b6106e80cd219f25ab96a28cee5bdaf03",
+      "bytes": 298741,
+      "private_preserved_path": "/Users/martinfeldmann/auren-review/da-readiness-01-native-evidence-20261129/accepted-png-custody/native/decision-20261129/01_MISSION_AVANT_APRES.png"
+    },
+    {
+      "original_git_path": "docs/design/da-readiness-01/native/decision-20261129/02_INSTRUMENT_SELECTION.png",
+      "sha256": "55655d046ee347ed7f54f5fdd247e2acaa8d3bd9fb0d3268961e8a7b5199e40d",
+      "bytes": 242190,
+      "private_preserved_path": "/Users/martinfeldmann/auren-review/da-readiness-01-native-evidence-20261129/accepted-png-custody/native/decision-20261129/02_INSTRUMENT_SELECTION.png"
+    },
+    {
+      "original_git_path": "docs/design/da-readiness-01/native/decision-20261129/03_PISTE_DES_FAITS.png",
+      "sha256": "8339195ff08e7c93236fae336b1ddf046c86201fd9b0e7a55ad2cb114fd8868a",
+      "bytes": 368880,
+      "private_preserved_path": "/Users/martinfeldmann/auren-review/da-readiness-01-native-evidence-20261129/accepted-png-custody/native/decision-20261129/03_PISTE_DES_FAITS.png"
+    },
+    {
+      "original_git_path": "docs/design/da-readiness-01/native/decision-20261129/04_IDENTITE_RESEAU_EMPTY.png",
+      "sha256": "97a969eb78fb02fdd2e26efbff52a4db9b895a8108dcc21ededb9cb18e3cee61",
+      "bytes": 710430,
+      "private_preserved_path": "/Users/martinfeldmann/auren-review/da-readiness-01-native-evidence-20261129/accepted-png-custody/native/decision-20261129/04_IDENTITE_RESEAU_EMPTY.png"
+    },
+    {
+      "original_git_path": "docs/design/da-readiness-01/native/decision-20261129/05_REFLOW_GRANDE_FONTE.png",
+      "sha256": "7ca550cc1b41e34cf948a9149cbfa346725b6e09e312fbffbffe899ebacd6ffc",
+      "bytes": 338018,
+      "private_preserved_path": "/Users/martinfeldmann/auren-review/da-readiness-01-native-evidence-20261129/accepted-png-custody/native/decision-20261129/05_REFLOW_GRANDE_FONTE.png"
+    },
+    {
+      "original_git_path": "docs/design/da-readiness-01/native/decision-20261129/06_TALKBACK_ET_RETOUR.png",
+      "sha256": "7ffd5f97db9b1ffe57cf341a3bb53aae3467560ea743851ad0a02f5de8a214cf",
+      "bytes": 281677,
+      "private_preserved_path": "/Users/martinfeldmann/auren-review/da-readiness-01-native-evidence-20261129/accepted-png-custody/native/decision-20261129/06_TALKBACK_ET_RETOUR.png"
+    }
+  ]
+}
