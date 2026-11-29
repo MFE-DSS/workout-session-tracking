@@ -1,0 +1,10 @@
+{
+  "clients/mobile/src/ui/instrument/frameGeometry.ts": "950f750be7664d306ebde05ef3ec0a93c2d55368071b8f2336f9931b9f21f88f",
+  "clients/mobile/src/ui/instrument/recessedWindowGeometry.ts": "165e4e84f231d82b43f51e8d8ffd92527d7e6b65bc63b09084b63ebd10ac9c5d",
+  "clients/mobile/src/ui/bodymap/bodyGeometry.ts": "ce6e063ec96418d0c1f1c8fe2a5324f5ca868459793bb84df03a5cbe125e6596",
+  "clients/mobile/src/ui/bodymap/viewPresets.ts": "d648cfe67d1428d9b40b7cafbfcd425987b7c6a0c4d6fd8c84298d8b59535b30",
+  "clients/mobile/src/ui/bodymap/BodyMapView.tsx": "64e6d7fc3d0e1bb52b3e004b9bb71f34a083c54e102dde61413fcbdc782db71a",
+  "clients/mobile/src/ui/theme.ts": "01076056d877718b3fb05b2c1090e7727e747a024ef65524b5e8a229d98e8efe",
+  "clients/mobile/src/ui/calibration/layout.ts": "7aef440e22b694655d210441e408750ea17af80284b3778d82051f0e58cda097",
+  "clients/mobile/src/ui/calibration/geometry.ts": "8ed1bfef0f2bcea69fbadf34ec7cc480e93db3bba95ee793ff278c3d1ca6d1f0"
+}

@@ -1,0 +1,198 @@
+{
+  "scope": "da-readiness-01-instrument",
+  "phase": "NATIVE_SCOPE_PROPOSAL_ONLY",
+  "canonical_sha": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+  "observed_at": "2026-11-29T15:35:08.926739+01:00",
+  "operator_mandate_sha256": "85baa529c9c4add234008f207d106eedc51d4b8924ae4d0c47edc944f7a96fd0",
+  "native_go_build": false,
+  "native_pixels": false,
+  "canonical_sources": {
+    "CLAUDE.md": {
+      "sha256": "0a355d0624fb7579cb9c733f5a973daed09a8415fa5015d1841090fa0b290df6",
+      "bytes": 17453
+    },
+    "docs/strategy/STANDING_MERGE_AUTHORIZATION.md": {
+      "sha256": "d94483866c4aba88768579d08dcb63a4bea1434211d33a11a9ed4e521f2e46ee",
+      "bytes": 3196
+    },
+    "docs/strategy/AUREN_MANIFESTO_V1.md": {
+      "sha256": "dc735ecb97f647d118c920648d4502e30c21275b1fbcbca508e924614a3d37a0",
+      "bytes": 37989
+    },
+    "docs/strategy/AUREN_VISUAL_CONTRACT.md": {
+      "sha256": "1ee34d06d9dfdcb53596ac67fc752c9007bb26af883cf77fab8a4db1da35ce81",
+      "bytes": 64447
+    },
+    "docs/strategy/AUREN_VISUAL_BACKBONE.md": {
+      "sha256": "0f86defb2fb538328a2609f8ace870b70d35cd209ffb04f34a8cb70e78fc1810",
+      "bytes": 33556
+    },
+    "docs/strategy/AUREN_UI_ITERATION_PROTOCOL.md": {
+      "sha256": "e24bbe821d4429a3f22695917ad11f3bd86a20365bcb20f498dd817b14a711f3",
+      "bytes": 5553
+    },
+    "docs/science/sci-readiness-01/ADMISSION.md": {
+      "sha256": "4c994d2b7354771395a8296f304b8adb0ae93040a1fef9b1990a28165acf3953",
+      "bytes": 1438
+    },
+    "data/sci/readiness_bodymap_projection.v1.json": {
+      "sha256": "72ae2e2411169653c0f496628ff2c0b31192c2f7f20fd5a27f5a09e9fce4ef8b",
+      "bytes": 2652
+    },
+    "data/sci/exposure_credit_policy.json": {
+      "sha256": "9f6b686a980e41707e9f14ce61abe9f7f09115238dc325d75deef6a3932de51a",
+      "bytes": 668
+    },
+    "app/routers/mobile_muscle_observed_load.py": {
+      "sha256": "1bc3256188dcbdbcd3e1799b7cf52319ca1326ca822f779b6911831d8f6b5665",
+      "bytes": 3385
+    },
+    "app/services/muscle_observed_load/contracts.py": {
+      "sha256": "3272a4aaa39d08174eeb1a325441b93b286072dd0b4d41d4e056e4162222f0f4",
+      "bytes": 44128
+    },
+    "app/services/muscle_observed_load/projection.py": {
+      "sha256": "62ef8bc91db84ef0a2810da5a169951224aafa4c9a85afbab044bb342de7bace",
+      "bytes": 16885
+    },
+    "app/services/muscle_observed_load/provenance.py": {
+      "sha256": "a6e17d7e3fb27a85f6713bf52e348df1ac45845a2ddeb5f1ff72fceb731d7785",
+      "bytes": 29400
+    },
+    "app/services/muscle_observed_load/limits.py": {
+      "sha256": "2123c8a1227f1d740a8d9c4ef793f80e9e1926406bd03b44a3d662192ac2becd",
+      "bytes": 2064
+    },
+    "clients/mobile/ConnectedApp.tsx": {
+      "sha256": "ca8408dcee3426bf416f5ac66367a42590f839cc4bba3c4578dfd0ae19f60388",
+      "bytes": 76496
+    },
+    "clients/mobile/src/ui/mission/MissionActionHost.tsx": {
+      "sha256": "a034d8b66c5990447c3710dbad30ad44697e1ed779518bc7251c811a52ac9933",
+      "bytes": 7042
+    },
+    "clients/mobile/src/ui/mission/MissionCockpitScreen.tsx": {
+      "sha256": "8342b7ca6d898e0fa17ea9c83be58f4f827419a45df05e48c0c4735a7326ff1a",
+      "bytes": 6967
+    },
+    "clients/mobile/src/ui/mission/MissionActionHost.test.ts": {
+      "sha256": "2ca6e46df576477aa3e1fff79e7d2ac28c456e0271635160b42114b0d5f61df7",
+      "bytes": 6950
+    },
+    "clients/mobile/src/ui/mission/MissionCockpitScreen.test.ts": {
+      "sha256": "f2b288a449bb20d8c15c74835bc81fcd691e05595d0212051d2f6fafcf817c62",
+      "bytes": 8183
+    },
+    "clients/mobile/src/ui/history/TrainingHistoryHost.tsx": {
+      "sha256": "9e148fa7a2f5b3f57c38512a6138a04fca6e4ec7d72efb611db6c5dc5f673fa4",
+      "bytes": 4633
+    },
+    "clients/mobile/src/api/missionAction.ts": {
+      "sha256": "d35c79d80cadd154066b77553e8b78e3e4550007735d8675e094d13108e83c06",
+      "bytes": 11133
+    },
+    "clients/mobile/src/api/trainingHistoryResource.ts": {
+      "sha256": "723060959faa84c05035dcc25f2f50d0b20d77f1fbd5e9509de8a584c840c682",
+      "bytes": 11780
+    },
+    "clients/mobile/src/api/weightHistoryResource.ts": {
+      "sha256": "8b1539dcc71a705e0c8700c7f2a93a0e84bee52339a4d5be8dd85a41cb668f10",
+      "bytes": 2789
+    },
+    "clients/mobile/src/api/http.ts": {
+      "sha256": "eb929355b43adc24bb16dd3269fb6d18b8c5505653789bba0ab77689628a75ed",
+      "bytes": 2437
+    },
+    "clients/mobile/src/api/firstPlanV3.ts": {
+      "sha256": "608793b9ab6b9ca29895326c3bcf40680193f4069a7a5f6e67e45cc11f872d54",
+      "bytes": 18924
+    },
+    "clients/mobile/src/auth/authSession.ts": {
+      "sha256": "471a0832e487d8b2f9402d62fd6d196235efae1db1999b5a1f94500ae365da57",
+      "bytes": 9279
+    },
+    "clients/mobile/src/shell/ShellContext.tsx": {
+      "sha256": "f2ab13a0741803aa591cdfa7f588de6df22fd2e177b9d98c52117177ac29d35f",
+      "bytes": 1364
+    },
+    "clients/mobile/src/shell/routeContext.ts": {
+      "sha256": "03cb278212bde3bb329c00781b6dafec16ef965f56b6a13a44afa257312d3fda",
+      "bytes": 201
+    },
+    "clients/mobile/src/ui/instrument/NumericReadout.tsx": {
+      "sha256": "66e3bd622ec6450e53780432cbbe00963f07c8b5783779a6021bebabe0f5f67e",
+      "bytes": 3142
+    },
+    "clients/mobile/package.json": {
+      "sha256": "0260f60f370de73f006865e647ebf8ba98d3fce0f0e668cb818aecf451ca4729",
+      "bytes": 1649
+    },
+    "design/auren/source/bodymap/auren_bodymap_master.svg": {
+      "sha256": "dbb57db333863434442b476277170017db442d83e2eced6e7191266ee9ecfa73",
+      "bytes": 59620
+    },
+    "design/auren/source/bodymap/auren_bodymap_mapping.yaml": {
+      "sha256": "07a7c2683999d3cc836b2188c37fa9b8e92902873343e1cdd0c0a16854ac4bba",
+      "bytes": 12391
+    },
+    "clients/mobile/src/ui/instrument/frameGeometry.ts": {
+      "sha256": "950f750be7664d306ebde05ef3ec0a93c2d55368071b8f2336f9931b9f21f88f",
+      "bytes": 7112
+    },
+    "clients/mobile/src/ui/instrument/recessedWindowGeometry.ts": {
+      "sha256": "165e4e84f231d82b43f51e8d8ffd92527d7e6b65bc63b09084b63ebd10ac9c5d",
+      "bytes": 3123
+    },
+    "clients/mobile/src/ui/bodymap/bodyGeometry.ts": {
+      "sha256": "ce6e063ec96418d0c1f1c8fe2a5324f5ca868459793bb84df03a5cbe125e6596",
+      "bytes": 44704
+    },
+    "clients/mobile/src/ui/bodymap/viewPresets.ts": {
+      "sha256": "d648cfe67d1428d9b40b7cafbfcd425987b7c6a0c4d6fd8c84298d8b59535b30",
+      "bytes": 4752
+    },
+    "clients/mobile/src/ui/bodymap/BodyMapView.tsx": {
+      "sha256": "64e6d7fc3d0e1bb52b3e004b9bb71f34a083c54e102dde61413fcbdc782db71a",
+      "bytes": 2781
+    },
+    "clients/mobile/src/ui/theme.ts": {
+      "sha256": "01076056d877718b3fb05b2c1090e7727e747a024ef65524b5e8a229d98e8efe",
+      "bytes": 3388
+    },
+    "clients/mobile/src/ui/calibration/layout.ts": {
+      "sha256": "7aef440e22b694655d210441e408750ea17af80284b3778d82051f0e58cda097",
+      "bytes": 11375
+    },
+    "clients/mobile/src/ui/calibration/geometry.ts": {
+      "sha256": "8ed1bfef0f2bcea69fbadf34ec7cc480e93db3bba95ee793ff278c3d1ca6d1f0",
+      "bytes": 2714
+    }
+  },
+  "literal_wire_schema_sha256": "7b31f028f8af8d78bc3832729f5b01b145cace7945be1c0ea8ce8ab16fa2ce11",
+  "G1": {
+    "status": "G1_ARTISTIC_ACCEPTED_ONLY",
+    "date": "2026-11-25",
+    "operator_decision": "Valider le G1 artistique uniquement",
+    "scope": "organisation BodyMap + faits enregistrés/provenance, prescription distincte, absence explicite",
+    "preview_png_sha256": "fd700af1774bdff14b2bf8d970aa7c6c579ccffd8626b516a4bd422030c15278",
+    "editable_svg_sha256": "9c9ab6a34295f096346448ce58a55eba5a7207ccef3dae2e2a17f5f53a51e94a",
+    "go_build": false,
+    "science_admission": false,
+    "native_pixels": false,
+    "physical_acceptance": false,
+    "release": false,
+    "previous_packet_preserved": true,
+    "question_id": "call_610df5b3c96040b1a7a092c32d297adc",
+    "question_item": 0
+  },
+  "locked_geometry_parity": "8/8",
+  "QA_source": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+  "QA_image": "sha256:30ce094fa174c02e3c7b032c05d919198f91e81f94b59743366c570f847c9ad7",
+  "native_preflight": {
+    "adb_available": true,
+    "adb_devices": 0,
+    "package_reference_historical_only": "dev.auren.da09.review",
+    "new_binary_authorized": false
+  },
+  "lease_status": "DOCUMENTATION_ONLY; PRODUCT_FILES_PENDING_GO_AND_RECONCILIATION"
+}

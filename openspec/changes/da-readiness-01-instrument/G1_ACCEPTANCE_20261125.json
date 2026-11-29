@@ -1,0 +1,16 @@
+{
+  "status": "G1_ARTISTIC_ACCEPTED_ONLY",
+  "date": "2026-11-25",
+  "operator_decision": "Valider le G1 artistique uniquement",
+  "scope": "organisation BodyMap + faits enregistrés/provenance, prescription distincte, absence explicite",
+  "preview_png_sha256": "fd700af1774bdff14b2bf8d970aa7c6c579ccffd8626b516a4bd422030c15278",
+  "editable_svg_sha256": "9c9ab6a34295f096346448ce58a55eba5a7207ccef3dae2e2a17f5f53a51e94a",
+  "go_build": false,
+  "science_admission": false,
+  "native_pixels": false,
+  "physical_acceptance": false,
+  "release": false,
+  "previous_packet_preserved": true,
+  "question_id": "call_610df5b3c96040b1a7a092c32d297adc",
+  "question_item": 0
+}

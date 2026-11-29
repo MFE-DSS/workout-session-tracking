@@ -1,3 +1,5 @@
+import {MuscleObservedLoadClient,createMuscleObservedLoadTransport} from './src/api/muscleObservedLoad';
+import {MuscleWorkHost} from './src/ui/muscleWork/MuscleWorkHost';
 /**
  * AUREN — D9 REAL BACKEND BRIDGE (`Sb_VNEXT_MOBILE_D9_01`).
  *
@@ -163,6 +165,9 @@ export default function ConnectedApp() {
   const [libraryPorts,setLibraryPorts]=useState<(LibraryOpeningPorts&{present:()=>void})|null>(null);
   const [libraryAtToday,setLibraryAtToday]=useState(false);
   const [missionMenu,setMissionMenu]=useState(false);
+  const [muscleWorkOwner,setMuscleWorkOwner]=useState<number|null>(null);
+  const [muscleWorkFocus,setMuscleWorkFocus]=useState(0);
+  const [muscleWorkSnapshot,setMuscleWorkSnapshot]=useState<{read:ReturnType<()=>typeof missionResource.state>;mission:ServerMission|null;revision:number}|null>(null);
   const [missionRefusal,setMissionRefusal]=useState<string|null>(null);
   const [,setPlanV3Revision] = useState(0);
   const [state, setState] = useState<WorkoutState>(initialState);
@@ -231,6 +236,7 @@ export default function ConnectedApp() {
   const firstUse = useMemo(() => new FirstUseController(auth, transport, preferencesClient, new FirstPlanClient(auth, transport)), [auth, preferencesClient]);
 
   const missionResource=useMemo(()=>new MissionActionResource(auth,new MissionActionClient(auth,transport,createMissionActionTransport(API_URL))),[auth]);
+  const muscleWorkClient=useMemo(()=>new MuscleObservedLoadClient(auth,transport,createMuscleObservedLoadTransport(API_URL)),[auth]);
   const historicalSessions=useMemo(()=>new FirstSessionV3Client(new RuntimeV3Client(auth,transport,createV3Transport(API_URL,fetch,{calibrationInventory:'plan-calibration-inventory/2.0.0'}))),[auth]);
   const contextualHistory=useMemo(()=>new TrainingHistoryClient(auth,transport,historicalSessions),[auth,historicalSessions]);
   const currentOpening=()=>libraryBlocked.current?{kind:'START' as const}:localOpeningState({legacyStartUnknown:legacyStartUnknownRef.current,closePending:closePendingRef.current,v3:planV3Ref.current?.state??null});
@@ -1200,11 +1206,15 @@ export default function ConnectedApp() {
       );
     } else {
       // MOB-01 — outside a workout the native shell is on screen; AUJOURD'HUI holds the MISSION or its quiet states
-      const historical=isStartable(mission)?<View style={{flex:1}}><MissionCockpitScreen mission={mission} busy={busy}
-        onStart={slug=>void start(slug)} onOpenLab={()=>setMissionMenu(true)} onSecondaryOpened={()=>metric('SECONDARY-OPENED')}/></View>:null;
-      const today=<View style={{flex:1,backgroundColor:color.field}}><MissionActionHost notice={libraryBlocked.current?'Départ Programmes à vérifier · ouvre la bibliothèque.':undefined} read={missionResource.state} path={missionResource.path} local={currentOpening()} checking={busy} refusal={missionRefusal} offline={offline} onReadOwned={planV3?.state?.execution?readCapturedV3:undefined}
+      const muscleWorkOpen=muscleWorkOwner===auth.revision&&auth.signedIn;
+      const frozen=muscleWorkSnapshot&&muscleWorkSnapshot.revision===auth.revision&&(muscleWorkOpen||missionResource.state.state==='pending');
+      const displayMission=frozen?muscleWorkSnapshot.mission:mission,displayRead=frozen?muscleWorkSnapshot.read:missionResource.state;
+      const openWork=()=>{setMuscleWorkSnapshot({read:missionResource.state,mission,revision:auth.revision});setMuscleWorkOwner(auth.revision);};
+      const historical=isStartable(displayMission)?<View style={{flex:1}}><MissionCockpitScreen mission={displayMission} busy={busy||missionResource.state.state!=='confirmed'}
+        onMuscleWork={openWork} muscleWorkFocus={muscleWorkFocus} onStart={slug=>void start(slug)} onOpenLab={()=>setMissionMenu(true)} onSecondaryOpened={()=>metric('SECONDARY-OPENED')}/></View>:null;
+      const today=<View style={{flex:1,backgroundColor:color.field}}><View testID="muscle-mission-preserved" style={{flex:1,display:muscleWorkOpen?'none':'flex'}} pointerEvents={muscleWorkOpen?'none':'auto'} accessibilityElementsHidden={muscleWorkOpen} importantForAccessibility={muscleWorkOpen?'no-hide-descendants':'auto'}><MissionActionHost onMuscleWork={openWork} muscleWorkFocus={muscleWorkFocus} notice={libraryBlocked.current?'Départ Programmes à vérifier · ouvre la bibliothèque.':undefined} read={displayRead} path={missionResource.path} local={currentOpening()} checking={busy} refusal={missionRefusal} offline={offline} onReadOwned={planV3?.state?.execution?readCapturedV3:undefined}
         onAction={openMissionAction} onVerify={verifyMission} onSelectPath={path=>{setMissionRefusal(null);missionResource.selectPath(path);setMission(null);void loadMission();}}
-        onOpenJournal={openJournalSheet} historical={historical}/></View>;
+        onOpenJournal={openJournalSheet} historical={historical}/></View>{muscleWorkOpen?<MuscleWorkHost auth={auth} client={muscleWorkClient} backendScope={API_URL} onClose={()=>{setMuscleWorkOwner(null);setMuscleWorkFocus(n=>n+1);}}/>:null}</View>;
       body = (
         <ShellProvider value={{ today, openJournal: openJournalSheet, siteUrl: API_URL, account: bodyInShell&&bodyOrigin==='profile'?bodySurface:accountSettings, programmes:libraryPorts?(onOpened,active)=><LibraryHost active={active} ports={libraryPorts} builderPorts={builderPorts??undefined} onOpened={()=>{libraryPorts.present();onOpened();}} onResumeExisting={()=>{void resume();}} existingSession={missionResource.state.state==='confirmed'&&missionResource.state.value.state==='RESUME'?{session_id:missionResource.state.value.primary_action.session_id,session_profile:missionResource.state.value.primary_action.kind==='RESUME_V3'?'PLAN_V3':'LEGACY'}:null}/>:undefined, progress:nutritionInShell?nutritionSurface:bodyInShell&&bodyOrigin==='progress'?bodySurface:<TrainingHistoryHost auth={auth} call={transport} typed={historicalSessions} bodyClient={bodyRuntime?.client} onBody={bodyRuntime?()=>{setBodyOrigin('progress');setAccountView('body');}:undefined} onNutrition={nutritionRuntime?()=>setAccountView('nutrition'):undefined}/> }}>
           <ExpoRoot context={shellRoutes} linking={SHELL_LINKING} />

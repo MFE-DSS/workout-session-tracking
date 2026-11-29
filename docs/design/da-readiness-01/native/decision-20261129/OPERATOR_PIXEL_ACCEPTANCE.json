@@ -1,0 +1,63 @@
+{
+  "decision_id": "DA_READINESS_01_OPERATOR_PIXELS_20261129",
+  "operator_date": "2026-11-29",
+  "recorded_at": "2026-11-29T17:09:57.231555+00:00",
+  "authority": "operator conversation, explicit scoped pixel acceptance and delivery instruction",
+  "decision": "ACCEPTED_SCOPED",
+  "canonical_parent": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+  "product_manifest_sha256": "f9c22bb0fc815b7b7b27fc1ad3408e0f1685bbd4bcaf1bbb9260a2a43f265371",
+  "product_paths": {
+    "clients/mobile/ConnectedApp.tsx": "a30302a0656bfa3a523ce8f7025757a5f1b38e79ca0a829038097314d681d362",
+    "clients/mobile/src/api/muscleObservedLoad.contract.json": "03bd425cd70ac089554275102f1112a479a6eb31cd69bb930ff9c9b2ca93113b",
+    "clients/mobile/src/api/muscleObservedLoad.test.ts": "250a36b726502cd0dae0aa1a352f36800761d3b2f5f197803d1776309049acf7",
+    "clients/mobile/src/api/muscleObservedLoad.ts": "2ad9cb55255b996c0eb8bbe6c116dce4273bb4047021247053328a94072ef632",
+    "clients/mobile/src/api/muscleObservedLoadDTO.test.ts": "3c52b184ada65b21cb15e426b34702fa7de5b79f1fb86a6504df6d1267ad4966",
+    "clients/mobile/src/api/muscleObservedLoadDTO.ts": "8ad5b29f9549051b0396e5f40c710e77c3f26ed25a46d32e819137e5551c81bc",
+    "clients/mobile/src/api/muscleObservedLoadResource.test.ts": "68e287e7ba4ba425471cd8ab94b87774ff34b5f88bd45303dae35a0afffa40c7",
+    "clients/mobile/src/api/muscleObservedLoadResource.ts": "22fe599a71d10509ce2ec9044320fd96d590336ceaa15e4afeb1f0d3220d4c5d",
+    "clients/mobile/src/sync/muscleObservedLoadConnectedApp.test.ts": "0be2437373eb4a159faf70e4da197ce18beff3db52999f2973f22680d4db99e8",
+    "clients/mobile/src/ui/mission/MissionActionHost.test.ts": "84b3215faefc53c030806e6680b42e66fa2d655f11303b85796687b3f8b95539",
+    "clients/mobile/src/ui/mission/MissionActionHost.tsx": "e12ca91e07f9ad73f4efb5a304b609e9c8ff3f76cfb67b2a1685900553860376",
+    "clients/mobile/src/ui/mission/MissionCockpitScreen.test.ts": "25bdb639f46557f9df0c5decbdff95610b6b5aaab501b40c76e6d1127b9eb166",
+    "clients/mobile/src/ui/mission/MissionCockpitScreen.tsx": "c61737a97b2bb50ed6ae09e46910e54473dba328e0d00a2b97677b7bd1e245f5",
+    "clients/mobile/src/ui/muscleWork/MuscleWorkHost.test.ts": "4bc49c785bf9bdb41528bb4f97c0b227d68875284d8b28b1ac3a4f5393e21f00",
+    "clients/mobile/src/ui/muscleWork/MuscleWorkHost.tsx": "ad94134a066bdb29f95b7f55822b9cef642031aafe395e690baccd6dd3cc3d16",
+    "clients/mobile/src/ui/muscleWork/MuscleWorkInstrument.test.ts": "fa326d39418d49ad055c490f82bed81830aabd6cabb6d033a66bb5ba2d5d5df8",
+    "clients/mobile/src/ui/muscleWork/MuscleWorkInstrument.tsx": "6b78d3b1fa05cb60f1f53c6234836c2df186b2c465f064ea24346fe759449246",
+    "clients/mobile/src/ui/muscleWork/muscleWorkPresentation.test.ts": "a1ed926a7c0f95072970687c61d653d3e89b22dd7df8e8d93d314045d3a816bc",
+    "clients/mobile/src/ui/muscleWork/muscleWorkPresentation.ts": "5c6e86f94e8097ece4dc01643f79add3afcbe38bbb358c80a93a7f94931c2806",
+    "clients/mobile/test/muscleObservedLoadFixtures.ts": "f134542d877af93d2c9c8f279ad4d7cf18e39d65f0eb155c1a18cea15a8ee6ea"
+  },
+  "boards": {
+    "01_MISSION_AVANT_APRES.png": "199c80a87eaad292786b730fecac096b6106e80cd219f25ab96a28cee5bdaf03",
+    "02_INSTRUMENT_SELECTION.png": "55655d046ee347ed7f54f5fdd247e2acaa8d3bd9fb0d3268961e8a7b5199e40d",
+    "03_PISTE_DES_FAITS.png": "8339195ff08e7c93236fae336b1ddf046c86201fd9b0e7a55ad2cb114fd8868a",
+    "04_IDENTITE_RESEAU_EMPTY.png": "97a969eb78fb02fdd2e26efbff52a4db9b895a8108dcc21ededb9cb18e3cee61",
+    "05_REFLOW_GRANDE_FONTE.png": "7ca550cc1b41e34cf948a9149cbfa346725b6e09e312fbffbffe899ebacd6ffc",
+    "06_TALKBACK_ET_RETOUR.png": "7ffd5f97db9b1ffe57cf341a3bb53aae3467560ea743851ad0a02f5de8a214cf"
+  },
+  "scope": [
+    "MISSION read-only entry without start or loss of preparation",
+    "11 BodyMap selections and3 unrepresented SCI dimensions",
+    "documentary quantities MINIMUM UNKNOWN null and coverage limits",
+    "zone / movement / fact / sources",
+    "EMPTY previous reading owner isolation",
+    "represented360/480dp and enlarged-text layouts"
+  ],
+  "reservations": [
+    "TalkBack exact trigger focus PARTIAL",
+    "exhaustive speech/navigation not qualified",
+    "existing LOCKED D4 large-font truncation",
+    "physical device acceptance not executed",
+    "protected CI mandatory on final HEAD"
+  ],
+  "no_authorization": [
+    "APK",
+    "OTA",
+    "deployment",
+    "real personal data",
+    "LOCKED geometry amendment",
+    "SCI producer change"
+  ],
+  "execution": "Fresh HEAD, prescribed checks, commit20authorized product paths, PR, protected exact-HEAD CI, GOV-MERGE-01 and closeout if all gates pass; no routine GO BUILD/MERGE request."
+}
