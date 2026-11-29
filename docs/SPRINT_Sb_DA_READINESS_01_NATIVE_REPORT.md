@@ -1,6 +1,6 @@
 # DA-READINESS-01 — instrument natif de travail documenté
 
-Date :2026-11-29. Parent4abe0c1c25536b0557e6933d70488f4f2935821c. Produit limité aux20chemins de BUILD_SCOPE. GO natif et pixels explicitement accordés ; aucune admission DATA/release. Référence de décision :`openspec/changes/da-readiness-01-instrument/PIXEL_ACCEPTANCE_20261129.json`.
+Date :2026-11-29. Parent4abe0c1c25536b0557e6933d70488f4f2935821c. Produit limité aux20chemins de BUILD_SCOPE. GO natif et pixels explicitement accordés ; aucune admission DATA/release. Référence de décision :`openspec/changes/archive/2026-11-29-da-readiness-01-instrument/PIXEL_ACCEPTANCE_20261129.json`.
 
 ## Brainstorming / Options / Risques / Choix retenu
 
@@ -8,7 +8,7 @@ L’exploration préparatoire a retenu une seule fenêtre BodyMap pilotée par u
 
 ## Croquis validé
 
-G1 artistique du25novembre :`openspec/changes/da-readiness-01-instrument/G1_ACCEPTANCE_20261125.json`. Le croquis original, ses empreintes et sa licence restent dans`docs/design/da-readiness-01/`, sans réécriture. Le GO natif du29novembre est dans NATIVE_AUTHORIZATION.md. Le jugement final reçu :« ACCEPT — Native UI pixels, scoped. » Les six planches acceptées, comparées au parent4abe, sont conservées hors Git ; leurs empreintes et sources sont dans`docs/design/da-readiness-01/native/decision-20261129/`. La garde privée et les sept PNG sont inventoriés dans`docs/design/da-readiness-01/EVIDENCE_CUSTODY_20261129.json`. Elles ne sont pas de nouvelles baselines LOCKED.
+G1 artistique du25novembre :`openspec/changes/archive/2026-11-29-da-readiness-01-instrument/G1_ACCEPTANCE_20261125.json`. Le croquis original, ses empreintes et sa licence restent dans`docs/design/da-readiness-01/`, sans réécriture. Le GO natif du29novembre est dans NATIVE_AUTHORIZATION.md. Le jugement final reçu :« ACCEPT — Native UI pixels, scoped. » Les six planches acceptées, comparées au parent4abe, sont conservées hors Git ; leurs empreintes et sources sont dans`docs/design/da-readiness-01/native/decision-20261129/`. La garde privée et les sept PNG sont inventoriés dans`docs/design/da-readiness-01/EVIDENCE_CUSTODY_20261129.json`. Elles ne sont pas de nouvelles baselines LOCKED.
 
 ```text
 MISSION préparée → Travail documenté
@@ -89,6 +89,8 @@ Les20empreintes sont celles du manifeste accepté f9c22bb0fc815b7b7b27fc1ad3408e
 ## Verdict
 
 IMPLEMENTED + PIXELS_ACCEPTED_SCOPED, sources inchangées. Contrôles locaux applicables exécutés ; publication et CI protégée du HEAD final encore requises avant merge. Réserves TalkBack/D4/physique conservées ; aucune autorisation release.
+
+Ce verdict prépublication est historique. Le [closeout post-merge](pilot/da-readiness-01/CLOSEOUT.md) porte la livraison actuelle : PR466 HEAD68298bf0, merge87f503ce, CI PR46290407656 et quatre checks obligatoires canoniques46292120317 success. Neuf exigences archivées dans `openspec/changes/archive/2026-11-29-da-readiness-01-instrument/` ; actes G1/GO/pixels conservés. Publication et CI du closeout, puis nettoyage, restent suivis par le reçu final après leur exécution.
 
 ## Correction documentaire du gate binaire —29novembre2026
 

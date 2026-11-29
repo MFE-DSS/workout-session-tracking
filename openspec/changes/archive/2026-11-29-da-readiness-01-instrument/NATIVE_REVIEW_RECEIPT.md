@@ -34,3 +34,6 @@ Réserves mineures de revue :le test intégré compare le schéma et la preuve n
 PROCHAINE DÉCISION
 Jugement opérateur sur ces pixels natifs, conformément à CLAUDE.md §5.1. Ni GO BUILD supplémentaire ni GO MERGE routinier.
 Extension minimale future proposée uniquement :ouvrir l’occurrence du journal propriétaire depuis sa clé de fait, dans un scope distinct ; aucun moteur de récupération.
+
+ACTUALISATION29NOVEMBRE2026 — après jugement et fusion
+Acte opérateur PIXEL_ACCEPTANCE_20261129.json : ACCEPTED_SCOPED, réserves exactes conservées. PR466 HEAD68298bf0 ; merge87f503ce. CI PR46290407656 : onze jobs workflow success,9162backend/3SKIP,1659mobiles+TS,77visuels ; Sonar PROK/0nouvelleissue/92,1%. CI canonique46292120317 : quatre checks obligatoires success ; analyse Sonar de branche encore en finition à cette ligne historique. Le closeout courant porte les résultats finaux. Les sept PNG sont conservés à empreintes identiques hors Git, selon EVIDENCE_CUSTODY_20261129.json ; sources/manifestes versionnés. Aucun produit modifié après acceptation. Les mentions PIXELS_PENDING précédentes décrivent le reçu avant acte et ne sont pas le statut courant.

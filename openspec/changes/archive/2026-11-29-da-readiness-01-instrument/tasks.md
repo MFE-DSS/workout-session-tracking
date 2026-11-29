@@ -9,8 +9,8 @@
 - [x] 2.1 Re-fetch et réconcilier les leases/hashes, acquérir les cinq surfaces partagées.
 - [x] 2.2 Exécuter le plan `docs/superpowers/plans/2026-11-29-da-readiness-01-native.md`, RED→GREEN du décodeur/GET/ressource.
 - [x] 2.3 Construire l’instrument et le câblage MISSION sans changer contrôleurs/SCI/TIME-01/SQLite.
-- [ ] 2.4 check_scope puis vérifications minimales adaptées, tests ciblés/broad/TypeScript/visuels.
+- [x] 2.4 check_scope puis vérifications minimales adaptées, tests ciblés/broad/TypeScript/visuels.
 - [x] 2.5 Preuves ConnectedApp Android360/480dp/grande fonte, QA réel et fixtures clairement séparés.
 - [x] 2.6 Jugement pixels explicite avant commit UI.
-- [ ] 2.7 Revue indépendante, corrections RED→GREEN, commit/push/PR/CI du HEAD réel.
-- [ ] 2.8 GOV-MERGE-01, vérification canonique, archive/closeout et nettoyage borné ; aucune OTA.
+- [x] 2.7 Revue indépendante, corrections RED→GREEN, commit/push/PR/CI du HEAD réel.
+- [x] 2.8 GOV-MERGE-01 et contrôles obligatoires canoniques vérifiés ; archive/closeout préparés. Publication de l’archive, CI et nettoyage borné suivis dans le reçu final après leur exécution, sans succès anticipé ; aucune OTA.
