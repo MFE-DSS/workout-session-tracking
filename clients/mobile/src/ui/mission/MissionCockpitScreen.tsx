@@ -1,3 +1,4 @@
+import {MuscleWorkCommand} from '../muscleWork/MuscleWorkInstrument';
 import React,{useState} from 'react';
 import {StyleSheet,Text,View,useWindowDimensions} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -11,7 +12,7 @@ import {NumericReadout} from '../instrument/NumericReadout';
 import {color,space,type} from '../theme';
 import {MissionCockpitFrame} from './MissionCockpitFrame';
 
-type Props={mission:HistoricalMission;busy?:boolean;onStart:(slug:string)=>void;onOpenLab:()=>void;onSecondaryOpened:()=>void};
+type Props={mission:HistoricalMission;busy?:boolean;onStart:(slug:string)=>void;onOpenLab:()=>void;onSecondaryOpened:()=>void;onMuscleWork?:()=>void;muscleWorkFocus?:number};
 /** No new source of authority: READY is still selected and guarded by ConnectedApp. */
 export function MissionCockpitScreen(p:Props){
  // Disclosure belongs to this exact source identity; it cannot carry an old movement into another mission.
@@ -50,6 +51,7 @@ function ReadyInstrument(p:Props){
    <Text style={type.bodyStrong}>{m.scope.first_exercise.name}</Text>
    {m.scope.first_exercise.set_scheme?<Text style={type.body}>{scheme(m.scope.first_exercise.set_scheme)}</Text>:null}
   </View>:null}
+  {p.onMuscleWork?<MuscleWorkCommand id="mission-work-open" label="Travail documenté ↗" onPress={p.onMuscleWork} focusVersion={p.muscleWorkFocus}/>:null}
   {why?<View testID="mission-source-content" style={{gap:12}}>
    <Text style={type.eyebrow}>Explication héritée — couverture et récupération non qualifiées</Text>
    <Text style={type.small}>{m.reason.phrase}</Text>

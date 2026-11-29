@@ -1,0 +1,289 @@
+{
+  "canonical": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+  "product_manifest_sha256": "f9c22bb0fc815b7b7b27fc1ad3408e0f1685bbd4bcaf1bbb9260a2a43f265371",
+  "products": {
+    "clients/mobile/ConnectedApp.tsx": "a30302a0656bfa3a523ce8f7025757a5f1b38e79ca0a829038097314d681d362",
+    "clients/mobile/src/api/muscleObservedLoad.contract.json": "03bd425cd70ac089554275102f1112a479a6eb31cd69bb930ff9c9b2ca93113b",
+    "clients/mobile/src/api/muscleObservedLoad.test.ts": "250a36b726502cd0dae0aa1a352f36800761d3b2f5f197803d1776309049acf7",
+    "clients/mobile/src/api/muscleObservedLoad.ts": "2ad9cb55255b996c0eb8bbe6c116dce4273bb4047021247053328a94072ef632",
+    "clients/mobile/src/api/muscleObservedLoadDTO.test.ts": "3c52b184ada65b21cb15e426b34702fa7de5b79f1fb86a6504df6d1267ad4966",
+    "clients/mobile/src/api/muscleObservedLoadDTO.ts": "8ad5b29f9549051b0396e5f40c710e77c3f26ed25a46d32e819137e5551c81bc",
+    "clients/mobile/src/api/muscleObservedLoadResource.test.ts": "68e287e7ba4ba425471cd8ab94b87774ff34b5f88bd45303dae35a0afffa40c7",
+    "clients/mobile/src/api/muscleObservedLoadResource.ts": "22fe599a71d10509ce2ec9044320fd96d590336ceaa15e4afeb1f0d3220d4c5d",
+    "clients/mobile/src/sync/muscleObservedLoadConnectedApp.test.ts": "0be2437373eb4a159faf70e4da197ce18beff3db52999f2973f22680d4db99e8",
+    "clients/mobile/src/ui/mission/MissionActionHost.test.ts": "84b3215faefc53c030806e6680b42e66fa2d655f11303b85796687b3f8b95539",
+    "clients/mobile/src/ui/mission/MissionActionHost.tsx": "e12ca91e07f9ad73f4efb5a304b609e9c8ff3f76cfb67b2a1685900553860376",
+    "clients/mobile/src/ui/mission/MissionCockpitScreen.test.ts": "25bdb639f46557f9df0c5decbdff95610b6b5aaab501b40c76e6d1127b9eb166",
+    "clients/mobile/src/ui/mission/MissionCockpitScreen.tsx": "c61737a97b2bb50ed6ae09e46910e54473dba328e0d00a2b97677b7bd1e245f5",
+    "clients/mobile/src/ui/muscleWork/MuscleWorkHost.test.ts": "4bc49c785bf9bdb41528bb4f97c0b227d68875284d8b28b1ac3a4f5393e21f00",
+    "clients/mobile/src/ui/muscleWork/MuscleWorkHost.tsx": "ad94134a066bdb29f95b7f55822b9cef642031aafe395e690baccd6dd3cc3d16",
+    "clients/mobile/src/ui/muscleWork/MuscleWorkInstrument.test.ts": "fa326d39418d49ad055c490f82bed81830aabd6cabb6d033a66bb5ba2d5d5df8",
+    "clients/mobile/src/ui/muscleWork/MuscleWorkInstrument.tsx": "6b78d3b1fa05cb60f1f53c6234836c2df186b2c465f064ea24346fe759449246",
+    "clients/mobile/src/ui/muscleWork/muscleWorkPresentation.test.ts": "a1ed926a7c0f95072970687c61d653d3e89b22dd7df8e8d93d314045d3a816bc",
+    "clients/mobile/src/ui/muscleWork/muscleWorkPresentation.ts": "5c6e86f94e8097ece4dc01643f79add3afcbe38bbb358c80a93a7f94931c2806",
+    "clients/mobile/test/muscleObservedLoadFixtures.ts": "f134542d877af93d2c9c8f279ad4d7cf18e39d65f0eb155c1a18cea15a8ee6ea"
+  },
+  "boards": [
+    {
+      "board": "01_MISSION_AVANT_APRES.png",
+      "title": "MISSION → explorer, même préparation",
+      "note": "Parent canonique 4abe0c1c comparé au candidat non committé. Même propriétaire synthétique B, Push A, 21 séries prescrites, premier mouvement Incline Smith Press 3 × 6–10. Le nouveau lien ne démarre rien.",
+      "sources": [
+        {
+          "capture": "38-PARENT-4ABE-PREPARE-360.png",
+          "sha256": "41a686adf47f9224b0f21b11b5f741d37d2d823ef6e9da78dbdc108468a19130",
+          "label": "Avant · vrai parent4abe · 360dp"
+        },
+        {
+          "capture": "41-CANDIDAT-MISSION-B-PREPARE-360.png",
+          "sha256": "4fb2f5bfba6138b68ed385b5d2b9aeb95dc4ddbfdc26539fe8af648f74472c7d",
+          "label": "Après · nouveau lien, préparation conservée · 360dp"
+        }
+      ]
+    },
+    {
+      "board": "02_INSTRUMENT_SELECTION.png",
+      "title": "Une localisation, une quantité, ses limites",
+      "note": "Propriétaire B, mêmes faits canoniques, fenêtres de 14 jours et captures serveur distinctes à 360/480 dp. La sélection ne calcule rien : pectoraux UNKNOWN ; quadriceps 1 série documentaire. Dernière observation qualifiée non établie.",
+      "sources": [
+        {
+          "capture": "29-LECTURE-B-360.png",
+          "sha256": "26b984ce2671d7270ea6089387e0f1cc5ead7eb71f944a97c070db07b42ac8f4",
+          "label": "B · pectoraux · 360 dp · total inconnu"
+        },
+        {
+          "capture": "33-LECTURE-B-480.png",
+          "sha256": "6ba3ce588a5703ffe35578327bbed109cf1d800f7909a158c854bb6aae3a6218",
+          "label": "B · quadriceps · 480 dp · quantité reçue"
+        }
+      ]
+    },
+    {
+      "board": "03_PISTE_DES_FAITS.png",
+      "title": "Zone → mouvement → fait → sources",
+      "note": "Captures successives QA A sur 14 jours : fait 6:12:27, 9 répétitions et réglage 17.5 kg, contexte MACHINE_DISPLAY_KG. Les captures serveur sont distinctes et datées dans Sources. Qualification temporelle limitée ; aucune masse totale déduite.",
+      "sources": [
+        {
+          "capture": "05-CONTRIBUTION-A-360.png",
+          "sha256": "79926b79ac819fe177242742f5611738b62a89d5caf670d1e16e15fcf9745f42",
+          "label": "Mouvement et série effectivement reçus"
+        },
+        {
+          "capture": "08-PROVENANCE-A-360.png",
+          "sha256": "45ee6e84ee8b8bfc1de16c818577e5201dbc392dc27e0ee3ef7f46328e715203",
+          "label": "Identité, révisions et contexte typé"
+        },
+        {
+          "capture": "23-TALKBACK-SOURCES-360.png",
+          "sha256": "f0d00e53d1293c352de4354ece286dd9e34cd1912fa9370923fbea527ccf8b8b",
+          "label": "Fenêtre, capture, couverture et politiques"
+        }
+      ]
+    },
+    {
+      "board": "04_IDENTITE_RESEAU_EMPTY.png",
+      "title": "Comptes séparés et états conservateurs",
+      "note": "Les deux faits similaires restent distincts : A 6:12:27 le 22 novembre, B 5:5:13 le 21 novembre. EMPTY provient du serveur ; hors réseau, une lecture précédente ne devient pas actuelle.",
+      "sources": [
+        {
+          "capture": "08-PROVENANCE-A-360.png",
+          "sha256": "45ee6e84ee8b8bfc1de16c818577e5201dbc392dc27e0ee3ef7f46328e715203",
+          "label": "A · fait 6:12:27 · date et révision"
+        },
+        {
+          "capture": "31-FAIT-B-360.png",
+          "sha256": "120adad4ff731f1b684c47ed3ce623ba019c00997c725a8e740bff631cc06f0a",
+          "label": "B · fait5:5:13"
+        },
+        {
+          "capture": "32-EMPTY-B-360.png",
+          "sha256": "1ace73b3a2a3c91f052e13798b6da0b9285d3ca247cf7a5ca1b4aa189019a0a4",
+          "label": "B · fenêtre7jours · EMPTY reçu"
+        },
+        {
+          "capture": "11-HORS-RESEAU-360.png",
+          "sha256": "0c374c2bc32821c1487cbe39f5060a56398b3852e4ae4fd4979b8b24ae85b2d6",
+          "label": "A · lecture précédente après perte réseau"
+        }
+      ]
+    },
+    {
+      "board": "05_REFLOW_GRANDE_FONTE.png",
+      "title": "Valeur, unité et identité restent lisibles",
+      "note": "Comparaison du même fait B 5:5:13 à 360 dp / 100 % et 480 dp / 178,6 %. Contre-exemple de l’instrument à 360 dp / 178,6 % : disposition verticale et défilement. Le libellé D4 tronqué reste une réserve LOCKED.",
+      "sources": [
+        {
+          "capture": "31-FAIT-B-360.png",
+          "sha256": "120adad4ff731f1b684c47ed3ce623ba019c00997c725a8e740bff631cc06f0a",
+          "label": "360dp · normal · B5:5:13"
+        },
+        {
+          "capture": "35-FAIT-B-480-GRANDE.png",
+          "sha256": "efcb4524043640b253df890d29703e0768bc1c1baa852fcc55efe186cf4139d0",
+          "label": "480dp · 178,6% · même B5:5:13"
+        },
+        {
+          "capture": "20-LECTURE-A-360-GRANDE.png",
+          "sha256": "b21ae01eec9530e1b31edb0f49490766dc87b1519cf2cfec699cf0a40a1373f9",
+          "label": "360dp · 178,6% · reflow de l’instrument"
+        }
+      ]
+    },
+    {
+      "board": "06_TALKBACK_ET_RETOUR.png",
+      "title": "TalkBack réel, réserves visibles",
+      "note": "Service TalkBack 16.0 lié : double-tap Sources et retours Android exécutés. La préparation survit. Réserve ouverte : le focus automatique peut revenir au titre/repère de l’écran au lieu du déclencheur exact. Aucune certification physique ou exhaustive.",
+      "sources": [
+        {
+          "capture": "44-TALKBACK-SOURCES-APRES-LAYOUT.png",
+          "sha256": "c5a5a48efabac75d67d8153257ba47386207c41f3cd5a3f693b4e4074522584d",
+          "label": "Retour Sources → lecture · repère accessible"
+        },
+        {
+          "capture": "45-TALKBACK-MISSION-APRES-LAYOUT.png",
+          "sha256": "b8a79ae0e644ee5e3bc885d70e1c94926d9df8b069504b43b9f2ef4b3a712e17",
+          "label": "Retour lecture → MISSION préparée"
+        }
+      ]
+    }
+  ],
+  "native_runtime": {
+    "os": "16",
+    "sdk": "36",
+    "abi": "arm64-v8a",
+    "wm_size": "Physical size: 1080x2400",
+    "wm_density": "Physical density: 480",
+    "font_scale": "1.0",
+    "package": [
+      "versionCode=2 minSdk=24 targetSdk=36",
+      "versionName=0.0.1"
+    ],
+    "apk_sha256": "a324a53fecf53e7cadb1cccca47f7c652d455e07f1514acd92714cca99e3b788",
+    "application_id": "dev.auren.da09.review",
+    "backend": "https://qa.spignos.com",
+    "runtime_seen": "exposdk:58.0.0",
+    "native_new_binary": false,
+    "physical_acceptance": false
+  },
+  "locked_parity": {
+    "clients/mobile/src/ui/instrument/frameGeometry.ts": {
+      "expected": "950f750be7664d306ebde05ef3ec0a93c2d55368071b8f2336f9931b9f21f88f",
+      "actual": "950f750be7664d306ebde05ef3ec0a93c2d55368071b8f2336f9931b9f21f88f"
+    },
+    "clients/mobile/src/ui/instrument/recessedWindowGeometry.ts": {
+      "expected": "165e4e84f231d82b43f51e8d8ffd92527d7e6b65bc63b09084b63ebd10ac9c5d",
+      "actual": "165e4e84f231d82b43f51e8d8ffd92527d7e6b65bc63b09084b63ebd10ac9c5d"
+    },
+    "clients/mobile/src/ui/bodymap/bodyGeometry.ts": {
+      "expected": "ce6e063ec96418d0c1f1c8fe2a5324f5ca868459793bb84df03a5cbe125e6596",
+      "actual": "ce6e063ec96418d0c1f1c8fe2a5324f5ca868459793bb84df03a5cbe125e6596"
+    },
+    "clients/mobile/src/ui/bodymap/viewPresets.ts": {
+      "expected": "d648cfe67d1428d9b40b7cafbfcd425987b7c6a0c4d6fd8c84298d8b59535b30",
+      "actual": "d648cfe67d1428d9b40b7cafbfcd425987b7c6a0c4d6fd8c84298d8b59535b30"
+    },
+    "clients/mobile/src/ui/bodymap/BodyMapView.tsx": {
+      "expected": "64e6d7fc3d0e1bb52b3e004b9bb71f34a083c54e102dde61413fcbdc782db71a",
+      "actual": "64e6d7fc3d0e1bb52b3e004b9bb71f34a083c54e102dde61413fcbdc782db71a"
+    },
+    "clients/mobile/src/ui/theme.ts": {
+      "expected": "01076056d877718b3fb05b2c1090e7727e747a024ef65524b5e8a229d98e8efe",
+      "actual": "01076056d877718b3fb05b2c1090e7727e747a024ef65524b5e8a229d98e8efe"
+    },
+    "clients/mobile/src/ui/calibration/layout.ts": {
+      "expected": "7aef440e22b694655d210441e408750ea17af80284b3778d82051f0e58cda097",
+      "actual": "7aef440e22b694655d210441e408750ea17af80284b3778d82051f0e58cda097"
+    },
+    "clients/mobile/src/ui/calibration/geometry.ts": {
+      "expected": "8ed1bfef0f2bcea69fbadf34ec7cc480e93db3bba95ee793ff278c3d1ca6d1f0",
+      "actual": "8ed1bfef0f2bcea69fbadf34ec7cc480e93db3bba95ee793ff278c3d1ca6d1f0"
+    }
+  },
+  "row_parity": {
+    "auren-user-2.db": {
+      "outbox": {
+        "before": 0,
+        "after": 0,
+        "identical": true,
+        "before_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "body_pending_commands_v1": {
+        "before": 0,
+        "after": 0,
+        "identical": true,
+        "before_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nutrition_pending_commands_v1": {
+        "before": 0,
+        "after": 0,
+        "identical": true,
+        "before_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "library_pending_openings_v1": {
+        "before": 0,
+        "after": 0,
+        "identical": true,
+        "before_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "program_builder_pending_commands_v1": {
+        "before": 0,
+        "after": 0,
+        "identical": true,
+        "before_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "auren.db": {},
+    "auren-owners-v1.db": {},
+    "auren-n0-lab.db": {
+      "outbox": {
+        "before": 0,
+        "after": 0,
+        "identical": true,
+        "before_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "auren-user-1.db": {
+      "outbox": {
+        "before": 0,
+        "after": 0,
+        "identical": true,
+        "before_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "body_pending_commands_v1": {
+        "before": 0,
+        "after": 0,
+        "identical": true,
+        "before_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nutrition_pending_commands_v1": {
+        "before": 0,
+        "after": 0,
+        "identical": true,
+        "before_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "library_pending_openings_v1": {
+        "before": 1,
+        "after": 1,
+        "identical": true,
+        "before_sha": "32dd597f95cf1ca37523040b466702fa5b200d76dac151277c1e2c7a3af1a7e5",
+        "after_sha": "32dd597f95cf1ca37523040b466702fa5b200d76dac151277c1e2c7a3af1a7e5"
+      },
+      "program_builder_pending_commands_v1": {
+        "before": 0,
+        "after": 0,
+        "identical": true,
+        "before_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  }
+}

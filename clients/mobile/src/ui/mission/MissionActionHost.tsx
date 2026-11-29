@@ -1,3 +1,4 @@
+import {MuscleWorkCommand} from '../muscleWork/MuscleWorkInstrument';
 /** Today composition only. Commands and journals remain owned by ConnectedApp. */
 import React,{useRef,useState} from 'react';
 import {Text,View} from 'react-native';
@@ -16,7 +17,7 @@ export type MissionActionHostProps={
  onAction:(action:MissionAction)=>Promise<void>;
  onVerify:()=>Promise<void>;onSelectPath:(path:MissionPath)=>void;onOpenJournal:()=>void;
  /** The selected historical consumer occupies its own full layout. */
- historical:React.ReactNode;
+ historical:React.ReactNode;onMuscleWork?:()=>void;muscleWorkFocus?:number;
 };
 type Orientation={title:string;fact:string;label:string;detail:string;action:MissionAction|null;pending?:boolean};
 function orientation(p:MissionActionHostProps):Orientation {
@@ -69,6 +70,7 @@ function MissionOrientation(p:MissionActionHostProps){
   <InstrumentSurface label={view.title} state={p.local?'À vérifier':p.read.state==='confirmed'?'Lecture reçue':'Lecture à vérifier'}>
    <Text accessibilityLiveRegion="polite" style={type.bodyStrong}>{view.fact}</Text>
   </InstrumentSurface>
+  {p.onMuscleWork?<MuscleWorkCommand id="mission-work-open" label="Travail documenté" onPress={p.onMuscleWork} focusVersion={p.muscleWorkFocus}/>:null}
   <CalibrationLink testID="mission-action-details" label={owned?'Préparer la reprise':'Détails'} expanded={details} onPress={()=>setDetails(!details)}/>
   {details?<View testID="mission-action-detail" style={{gap:12}}>
    {owned?<Text style={type.small}>{`Séance ${owned.session.id}`}</Text>:null}

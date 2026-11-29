@@ -79,3 +79,5 @@ test('rapid verification presses share the existing single flight',async()=>{
  await act(async()=>{control.onClick({nativeEvent:{},stopPropagation(){}});control.onClick({nativeEvent:{},stopPropagation(){}});});
  expect(p.onVerify).toHaveBeenCalledTimes(1);await act(async()=>{done();await waiting;});
 });
+
+test('muscle exploration opens independently without a start or verification',async()=>{const open=jest.fn(),action=jest.fn(),verify=jest.fn();await act(async()=>root.render(React.createElement(MissionActionHost,{...props(confirmed(firstUse())),onMuscleWork:open,onAction:action,onVerify:verify} as any)));await press('mission-work-open');expect(open).toHaveBeenCalledTimes(1);expect(action).not.toHaveBeenCalled();expect(verify).not.toHaveBeenCalled();});

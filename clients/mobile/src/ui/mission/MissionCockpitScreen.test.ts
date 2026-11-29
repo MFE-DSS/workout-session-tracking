@@ -99,3 +99,5 @@ test('partial novelty keeps its source uncertainty for the selected model and al
  expect(content()).toContain('Cartographie partielle dans l’historique retenu : au moins un exercice non classé.');
  expect(content()).toContain('Trace de l’alternative : Jamais fait.'+suffix);
 });
+
+test('prepared mission stays prepared across read-only exploration',async()=>{const mission=fixture(),p=ports(),open=jest.fn();await act(async()=>root.render(React.createElement(MissionCockpitScreen,{mission,...p,onMuscleWork:open} as any)));await press('mission-prepare');await press('mission-work-open');expect(open).toHaveBeenCalledTimes(1);expect(byId('mission-preparation-content')).toBeDefined();expect(p.onStart).not.toHaveBeenCalled();});
