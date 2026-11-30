@@ -260,7 +260,7 @@ def test_v3_collect_acquires_fixed_evidence_and_rejects_stale_authorities(monkey
         calls.append(args)
         if args[1] == "inspect":
             projection = args[3]
-            assert '"Health":{{if .State.Health}}' in projection
+            assert '"Health":{{if index .State "Health"}}' in projection
             assert '"MemorySwap"' in projection and "{{json .Config.Env}}" not in projection
             assert 'printf "%.21s"' in projection and "MUSCLE_OBSERVED_LOAD_" in projection
             return json.dumps(c).encode()

@@ -705,7 +705,7 @@ def collect(request):
     if v3:
         projection = projection.replace(
             '"Health":{"Status":{{json .State.Health.Status}}}',
-            '"Health":{{if .State.Health}}{"Status":{{json .State.Health.Status}}}{{else}}null{{end}}',
+            '"Health":{{if index .State "Health"}}{"Status":{{json .State.Health.Status}}}{{else}}null{{end}}',
         )
         # Inspect never emits the ambient environment. Only SCI-prefixed entries
         # are acquired, and any such entry refuses this exact launcher profile.
