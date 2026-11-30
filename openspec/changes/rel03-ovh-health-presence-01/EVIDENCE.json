@@ -1,0 +1,64 @@
+{
+  "before": {
+    "exit": 1,
+    "stdout_bytes": 1,
+    "stderr": "template parsing error: template: :1:166: executing \"\" at <.State.Health>: map has no entry for key \"Health\"\n",
+    "template_sha256": "9f5bf8bd946e5a17ecb2ca1bb8cb5c0a08de3b42c68f95e3c0e86bf34684c170"
+  },
+  "after": {
+    "exit": 0,
+    "stdout_bytes": 2155,
+    "stderr": "",
+    "template_sha256": "00b6645890d9c59c1018251fa0866a7f0cf6a4fd67081036b73085e85a684f87",
+    "container_id": "0af8cb0893e02eab1424e290d136600f21ce4c51f7ff8bb5eadbc845e1f54eb6",
+    "image": "sha256:30ce094fa174c02e3c7b032c05d919198f91e81f94b59743366c570f847c9ad7",
+    "health": null,
+    "user": "10001:10001",
+    "sci_environment_count": 0
+  },
+  "state_keys": {
+    "exit": 0,
+    "keys": [
+      "Dead",
+      "Error",
+      "ExitCode",
+      "FinishedAt",
+      "OOMKilled",
+      "Paused",
+      "Pid",
+      "Restarting",
+      "Running",
+      "StartedAt",
+      "Status"
+    ]
+  },
+  "remote_writes": false,
+  "source_before_sha256": "4e00b46a66d3104fc7a3162590f8cd3b9ddf2c4596845a007ba548e1fdf6c5b4",
+  "source_after_sha256": "ef9eafdea4bfb3b95d761f9fb9925f0f9375566a3d2f63f3fda231b895762ac9",
+  "readiness": {
+    "template_only": "PASS",
+    "installed_attestation": "HOLD",
+    "collector_installation": "NOT_AUTHORIZED_AT_NEW_DIGEST",
+    "real_host_reads_with_proposed_in_memory_administrative_records": 2,
+    "persistent_remote_writes": false
+  },
+  "tests": {
+    "red": {
+      "failed": 9,
+      "passed": 1,
+      "deselected": 29
+    },
+    "targeted_pass": 143,
+    "broad_release_pass": 653
+  },
+  "security": {
+    "gitleaks_diff": "PASS",
+    "bandit_findings_equal_exact_base": true,
+    "bandit_ids": [
+      "B404",
+      "B603",
+      "B108"
+    ],
+    "new_findings": 0
+  }
+}

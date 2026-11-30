@@ -1,0 +1,4 @@
+- [x] Préserver RED Docker réel, source exacte et états avant.
+- [x] Faire échouer la garde de projection sur le code actuel, puis corriger uniquement le branchement v3.
+- [x] Rejouer template généré sur Docker réel en lecture seule ; exécuter ciblé et broad release, scope/sécurité/OpenSpec.
+- [ ] Revue indépendante, CI HEAD exacte, merge GOV-MERGE-01, closeout ; OPS resteHOLD.
