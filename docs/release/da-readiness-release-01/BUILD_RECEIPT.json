@@ -2,8 +2,8 @@
   "schema_version": "da-readiness-release-build-receipt/1.0.0",
   "date": "2026-11-30",
   "source_parent": "5f6ae2cce98ed2fb225d183dc78be3d4b7f518b2",
-  "remote_canonical_verified": "5f6ae2cce98ed2fb225d183dc78be3d4b7f518b2",
-  "state": "CODE_VERIFIED_PROTECTED_CI_PENDING",
+  "remote_canonical_verified": "0a1840d5f5f47cfe8109ccbfd84c824683d7530a",
+  "state": "CODE_MERGED_CANONICAL_CI_PASS_DOC_CLOSEOUT_PENDING",
   "technical_v3": "FOCUSED_TESTS_PASS",
   "effective_ovh_attestation": "HOLD_NOT_INSTALLED",
   "product_paths": {
@@ -35,9 +35,33 @@
     "bandit_app_ll": "PASS",
     "bandit_scoped": "historical B108 on fixed container tmpfs policy also present in base; no suppression added"
   },
-  "ci": "NOT_RUN_NO_PUBLISHED_HEAD",
-  "pr": null,
-  "merge": null,
+  "ci": {
+    "pr": {
+      "run": 46403623700,
+      "status": "SUCCESS",
+      "workflow_jobs": 11,
+      "backend_passed": 9265,
+      "backend_skipped": 3,
+      "mobile_passed": 1659,
+      "visual_passed": 77
+    },
+    "canonical": {
+      "run": 46407249805,
+      "status": "SUCCESS",
+      "workflow_jobs": 11,
+      "head": "0a1840d5f5f47cfe8109ccbfd84c824683d7530a",
+      "backend_passed": 9265,
+      "backend_skipped": 3,
+      "mobile_passed": 1659,
+      "visual_passed": 77
+    }
+  },
+  "pr": {
+    "number": 470,
+    "head": "35d07d9de4f781fe5e4ca2ac03646c868b00942b",
+    "merge": "0a1840d5f5f47cfe8109ccbfd84c824683d7530a"
+  },
+  "merge": "0a1840d5f5f47cfe8109ccbfd84c824683d7530a",
   "operations_executed": [],
   "release": "NOT_AUTHORIZED_NOT_PUBLISHED",
   "next_required_authorization": null,
@@ -74,5 +98,30 @@
     "failed": 0,
     "seconds": 152.34,
     "log": "BROAD_RELEASE_AFTER_AUTHORIZATION.log"
+  },
+  "sonar_pr": {
+    "gate": "ERROR",
+    "reason": "new_code_smells_severity15 >14",
+    "code_smells": 12,
+    "new_bugs": 0,
+    "new_vulnerabilities": 0,
+    "new_security_hotspots": 0,
+    "coverage": 92.1,
+    "new_coverage": "UNAVAILABLE",
+    "analyzed_revision": "35d07d9de4f781fe5e4ca2ac03646c868b00942b"
+  },
+  "future_operational_decision": "OPS_DECISION_NEXT.md / four root attestation files only, not granted",
+  "canonical_verified_before_build": "5f6ae2cce98ed2fb225d183dc78be3d4b7f518b2",
+  "remote_canonical_verified_phase": "POST_CODE_MERGE_AND_PROTECTED_CANONICAL_CI",
+  "sonar_canonical": {
+    "gate": "ERROR",
+    "period_mode": "previous_version",
+    "period_date": "2026-04-10",
+    "coverage": 92.1,
+    "new_coverage": 92.12312549329124,
+    "period_vulnerabilities": 9,
+    "period_bugs": 9,
+    "analyzed_revision": "0a1840d5f5f47cfe8109ccbfd84c824683d7530a",
+    "app_sources_changed_by_scope": false
   }
 }
