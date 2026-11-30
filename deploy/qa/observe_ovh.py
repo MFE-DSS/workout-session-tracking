@@ -16,6 +16,7 @@ import re
 import stat
 import subprocess
 import sys
+from contextlib import ExitStack
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -40,6 +41,94 @@ RUNTIME_POLICY_FIELDS = (
 )
 
 
+POLICY_KEYS = set(RUNTIME_POLICY_FIELDS) | {"resource", "origin", "peer_ip"}
+V3_POLICY = "qa-ovh-observation-policy/3.0.0"
+V3_SOURCE = "4abe0c1c25536b0557e6933d70488f4f2935821c"
+V3_IMAGE = "sha256:30ce094fa174c02e3c7b032c05d919198f91e81f94b59743366c570f847c9ad7"
+V3_CONFIG = "179df83526e5fcb7594a74d65c7866fe70b2a1632514fdac5e84b8e765949cc7"
+V3_PROFILE = {
+    "profile_file": "/etc/auren-sci/runtime-profile.json",
+    "profile_sha256": "7393823870a2dc71e6d3ef273e27b5897c6a014d81be7d010ec46c9ebfabf083",
+}
+V3_EXTRA = {
+    "schema_version",
+    "gid",
+    "source_sha",
+    "image_id",
+    "memory_swap_bytes",
+    "runtime_profile",
+}
+V3_MOUNTS = [
+    {"type": "volume", "source": "auren-qa-rel03-data", "destination": "/var/lib/qa", "rw": True},
+    {
+        "type": "volume",
+        "source": "auren-sciops01-activate-20261129-r1-config",
+        "destination": "/etc/secrets",
+        "rw": False,
+    },
+    {
+        "type": "volume",
+        "source": "auren-sciops01-activate-20261129-r1-profile",
+        "destination": "/etc/auren-sci",
+        "rw": False,
+    },
+]
+
+
+def validate_v3_policy(policy):
+    require(set(policy) == POLICY_KEYS | V3_EXTRA)
+    require(policy["schema_version"] == V3_POLICY)
+    # Reuse every common v2 guard, without allowing new mounts in v2.
+    common = {k: v for k, v in policy.items() if k in POLICY_KEYS}
+    common["mounts"] = [
+        V3_MOUNTS[0],
+        {
+            "type": "volume",
+            "source": "auren-qa-rel03-config",
+            "destination": "/etc/secrets",
+            "rw": False,
+        },
+    ]
+    validate_policy(common)
+    require(policy["environment_id"] == "qa-rel03-rc01-20261117")
+    require(policy["mounts"] == V3_MOUNTS and all(type(m["rw"]) is bool for m in policy["mounts"]))
+    require(type(policy["gid"]) is int and policy["gid"] == 10001)
+    require(policy["source_sha"] == V3_SOURCE and policy["image_id"] == V3_IMAGE)
+    require(policy["configuration_sha256"] == V3_CONFIG and policy["runtime_profile"] == V3_PROFILE)
+    require(
+        policy["nano_cpus"] == 1000000000
+        and policy["memory_bytes"] == 2147483648
+        and policy["pids_limit"] == 128
+    )
+    require(type(policy["memory_swap_bytes"]) is int and policy["memory_swap_bytes"] == 2147483648)
+    return policy
+
+
+def validate_files(files, policy):
+    require(isinstance(files, dict) and set(files) == {"configuration", "runtime_profile"})
+    for name, uid, mode, digest in [
+        ("configuration", 10001, 0o600, policy["configuration_sha256"]),
+        ("runtime_profile", 0, 0o440, policy["runtime_profile"]["profile_sha256"]),
+    ]:
+        f = files[name]
+        require(
+            isinstance(f, dict) and set(f) == {"sha256", "uid", "gid", "mode", "links", "parents"}
+        )
+        require(all(type(f[k]) is int for k in ["uid", "gid", "mode", "links"]))
+        require(
+            (f["sha256"], f["uid"], f["gid"], f["mode"], f["links"])
+            == (digest, uid, 10001, mode, 1)
+        )
+        require(isinstance(f["parents"], list) and len(f["parents"]) == 7)
+        for i, p in enumerate(f["parents"]):
+            require(isinstance(p, dict) and set(p) == {"uid", "gid", "mode"})
+            require(all(type(p[k]) is int and p[k] >= 0 for k in p) and p["mode"] <= 0o777)
+            if i < 6:
+                require(p["uid"] == 0 and p["mode"] & 0o022 == 0)
+            else:
+                require(p == {"uid": uid, "gid": 10001, "mode": 0o700 if uid else 0o550})
+
+
 def require(ok):
     if not ok:
         raise ValueError("qa_ovh_collector_refused")
@@ -60,6 +149,172 @@ def admin_json(path):
             and info.st_size <= 65536
         )
         return json.load(stream)
+
+
+def _no_acl(fd):
+    # ACLs can grant access beyond the mode bits. Unsupported inspection refuses.
+    require(hasattr(os, "listxattr"))
+    require(not any("acl" in key.lower() for key in os.listxattr(fd)))
+
+
+def _identity(info, *, directory=False):
+    common = (info.st_dev, info.st_ino, info.st_uid, info.st_gid, info.st_mode, info.st_nlink)
+    return common if directory else common + (info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def read_pinned_file(parent, name, digest, uid, gid, mode, *, stack=None, checks=None):
+    """Read a bounded regular leaf through an already trusted directory FD."""
+    require(isinstance(name, str) and name not in {"", ".", ".."} and "/" not in name)
+    try:
+        with ExitStack() as local:
+            handles = stack if stack is not None else local
+            fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+            handles.callback(os.close, fd)
+            before = os.fstat(fd)
+            require(stat.S_ISREG(before.st_mode) and 0 < before.st_size <= 65536)
+            require(
+                (before.st_uid, before.st_gid, stat.S_IMODE(before.st_mode), before.st_nlink)
+                == (uid, gid, mode, 1)
+            )
+            _no_acl(fd)
+            chunks, size = [], 0
+            while True:
+                chunk = os.read(fd, min(8192, 65537 - size))
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                size += len(chunk)
+                require(size <= 65536)
+            data = b"".join(chunks)
+            actual = hashlib.sha256(data).hexdigest()
+            require(digest is None or actual == digest)
+            require(_identity(before) == _identity(os.fstat(fd)) and len(data) == before.st_size)
+            bound = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+            handles.callback(os.close, bound)
+            require(_identity(before) == _identity(os.fstat(bound)))
+            _no_acl(bound)
+            if checks is not None:
+                require(stack is not None)
+                checks.append((parent, name, fd, before))
+            return data, {"sha256": actual, "uid": uid, "gid": gid, "mode": mode, "links": 1}
+    except (OSError, TypeError) as exc:
+        raise ValueError("qa_ovh_collector_refused") from exc
+
+
+def _recheck_leaves(checks):
+    for parent, name, fd, before in checks:
+        require(_identity(before) == _identity(os.fstat(fd)))
+        _no_acl(fd)
+        bound = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+        try:
+            require(_identity(before) == _identity(os.fstat(bound)))
+            _no_acl(bound)
+        finally:
+            os.close(bound)
+
+
+def _trusted_directories(path, stack, terminal=None):
+    """Open every ancestor without following links; keep namespace bindings alive."""
+    require(path.is_absolute() and ".." not in path.parts)
+    fd = os.open("/", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    stack.callback(os.close, fd)
+    bindings, parents = [], []
+    for index, component in enumerate(path.parts):
+        if index:
+            parent = fd
+            fd = os.open(component, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+            stack.callback(os.close, fd)
+            bindings.append((parent, component, fd, _identity(os.fstat(fd), directory=True)))
+        info = os.fstat(fd)
+        _no_acl(fd)
+        metadata = {"uid": info.st_uid, "gid": info.st_gid, "mode": stat.S_IMODE(info.st_mode)}
+        if terminal is not None and index == len(path.parts) - 1:
+            require(metadata == terminal)
+        else:
+            require(info.st_uid == 0 and info.st_mode & 0o022 == 0)
+        parents.append(metadata)
+    return fd, parents, bindings
+
+
+def _recheck_bindings(bindings):
+    for parent, name, child, identity in bindings:
+        bound = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+        try:
+            require(
+                identity
+                == _identity(os.fstat(bound), directory=True)
+                == _identity(os.fstat(child), directory=True)
+            )
+            _no_acl(bound)
+        finally:
+            os.close(bound)
+
+
+def strict_admin_json(path):
+    # Static administrator paths only; initial v2 acquisition stays unchanged.
+    with ExitStack() as stack:
+        parent, _, bindings = _trusted_directories(path.parent, stack)
+        info = os.stat(path.name, dir_fd=parent, follow_symlinks=False)
+        require(info.st_uid == 0 and info.st_mode & 0o022 == 0)
+        checks = []
+        data, _ = read_pinned_file(
+            parent,
+            path.name,
+            None,
+            0,
+            info.st_gid,
+            stat.S_IMODE(info.st_mode),
+            stack=stack,
+            checks=checks,
+        )
+        _recheck_bindings(bindings)
+        _recheck_leaves(checks)
+        return json.loads(data)
+
+
+def attest_files(policy):
+    """Only the two fixed Docker volume roots; no request-provided path or bytes."""
+    result = {}
+    with ExitStack() as stack:
+        all_bindings, checks = [], []
+        for key, mount, leaf, uid, mode, digest in [
+            (
+                "configuration",
+                V3_MOUNTS[1],
+                "qa-config.json",
+                10001,
+                0o600,
+                policy["configuration_sha256"],
+            ),
+            (
+                "runtime_profile",
+                V3_MOUNTS[2],
+                "runtime-profile.json",
+                0,
+                0o440,
+                V3_PROFILE["profile_sha256"],
+            ),
+        ]:
+            root = Path("/var/lib/docker/volumes") / mount["source"] / "_data"
+            parent, parents, bindings = _trusted_directories(
+                root, stack, {"uid": uid, "gid": 10001, "mode": 0o700 if uid else 0o550}
+            )
+            data, evidence = read_pinned_file(
+                parent, leaf, digest, uid, 10001, mode, stack=stack, checks=checks
+            )
+            if key == "configuration":
+                config = json.loads(data)
+                require(
+                    config["source_sha"] == policy["source_sha"]
+                    and config["environment_id"] == policy["environment_id"]
+                )
+                require(config["muscle_observed_load_runtime"] == policy["runtime_profile"])
+            result[key] = {**evidence, "parents": parents}
+            all_bindings.extend(bindings)
+        _recheck_bindings(all_bindings)
+        _recheck_leaves(checks)
+    validate_files(result, policy)
+    return result
 
 
 def fixed_read(args, maximum=65536):
@@ -158,6 +413,8 @@ def private_address(value):
 
 def validate_policy(policy):
     """Close the administrator input before any projection reaches SSH stdout."""
+    if isinstance(policy, dict) and policy.get("schema_version") == V3_POLICY:
+        return validate_v3_policy(policy)
     require(
         isinstance(policy, dict)
         and set(policy) == set(RUNTIME_POLICY_FIELDS) | {"resource", "origin", "peer_ip"}
@@ -289,13 +546,30 @@ def verify_network(policy, container, network, input_rules, qa_rules):
     )
 
 
-def project_runtime(policy, activation, container, writers):
+def project_runtime(policy, activation, container, writers, *, files=None):
     """Pure projection; caller supplies actually acquired fixed-command output."""
     validate_policy(policy)
     state, host = container["State"], container["HostConfig"]
     require(container["Name"] == "/" + RESOURCE and state["Running"] is True)
-    require(state["Health"]["Status"] == "healthy")
-    require(container["Config"]["User"] == "10001" and not host["Privileged"])
+    v3 = policy.get("schema_version") == V3_POLICY
+    if v3:
+        require("Health" in state and state["Health"] is None)
+        require(container["Config"]["User"] == "10001:10001")
+        require(container["Config"]["SCIEnv"] == [])
+        require(host["MemorySwap"] == policy["memory_swap_bytes"])
+        require(container["Image"] == policy["image_id"])
+        validate_files(files, policy)
+        require(
+            all(
+                m["Source"] == "/var/lib/docker/volumes/" + m["Name"] + "/_data"
+                and type(m["RW"]) is bool
+                for m in container["Mounts"]
+            )
+        )
+    else:
+        require(state["Health"]["Status"] == "healthy")
+        require(container["Config"]["User"] == "10001")
+    require(not host["Privileged"])
     require(container["Config"]["Entrypoint"] == ["python", "-m", "tools.qa_delivery.bootstrap"])
     require(
         container["Config"]["Cmd"]
@@ -349,7 +623,7 @@ def project_runtime(policy, activation, container, writers):
         }
     )
     require(len(writers) == 1 and container["Id"].startswith(writers[0]))
-    return {
+    result = {
         **{key: policy[key] for key in RUNTIME_POLICY_FIELDS},
         "container_id": container["Id"],
         "image_id": container["Image"],
@@ -371,6 +645,11 @@ def project_runtime(policy, activation, container, writers):
             "loaded_configuration_sha256": policy["routing_sha256"],
         },
     }
+    if v3:
+        result.pop("health")
+        result.update({key: policy[key] for key in V3_EXTRA - {"schema_version"}})
+        result.update(files=files, docker_health=None, ambient_sci_variables=0)
+    return result
 
 
 def collect(request):
@@ -380,7 +659,8 @@ def collect(request):
         == {"schema_version", "nonce", "candidate_sha256", "environment_id", "resource"}
     )
     require(
-        request["schema_version"] == "qa-ovh-observation-request/2.0.0"
+        request["schema_version"]
+        in {"qa-ovh-observation-request/2.0.0", "qa-ovh-observation-request/3.0.0"}
         and request["resource"] == RESOURCE
     )
     require(
@@ -389,8 +669,12 @@ def collect(request):
             for k in ("nonce", "candidate_sha256")
         )
     )
-    policy = admin_json(POLICY)
+    v3 = request["schema_version"] == "qa-ovh-observation-request/3.0.0"
+    read_admin = strict_admin_json if v3 else admin_json
+    policy = read_admin(POLICY)
     validate_policy(policy)
+    require((policy.get("schema_version") == V3_POLICY) is v3)
+    version = "3.0.0" if v3 else "2.0.0"
     require(request["environment_id"] == policy["environment_id"])
     fields = (
         "Privileged",
@@ -410,12 +694,25 @@ def collect(request):
         "NanoCpus",
         "PidsLimit",
     )
+    if v3:
+        fields += ("MemorySwap",)
     host = ",".join('"' + name + '":{{json .HostConfig.' + name + "}}" for name in fields)
     projection = (
         '{"Id":{{json .Id}},"Name":{{json .Name}},"Image":{{json .Image}},"State":{"Running":{{json .State.Running}},"StartedAt":{{json .State.StartedAt}},"Health":{"Status":{{json .State.Health.Status}}}},"HostConfig":{'
         + host
         + '},"Mounts":{{json .Mounts}},"Config":{"User":{{json .Config.User}},"Entrypoint":{{json .Config.Entrypoint}},"Cmd":{{json .Config.Cmd}}},"NetworkSettings":{"Ports":{{json .NetworkSettings.Ports}},"Networks":{{json .NetworkSettings.Networks}}}}'
     )
+    if v3:
+        projection = projection.replace(
+            '"Health":{"Status":{{json .State.Health.Status}}}',
+            '"Health":{{if .State.Health}}{"Status":{{json .State.Health.Status}}}{{else}}null{{end}}',
+        )
+        # Inspect never emits the ambient environment. Only SCI-prefixed entries
+        # are acquired, and any such entry refuses this exact launcher profile.
+        sci = '{{ $sep := "" }}[{{range .Config.Env}}{{if eq (printf "%.21s" .) "MUSCLE_OBSERVED_LOAD_"}}{{$sep}}{{json .}}{{$sep = ","}}{{end}}{{end}}]'
+        projection = projection.replace(
+            '"User":{{json .Config.User}}', '"SCIEnv":' + sci + ',"User":{{json .Config.User}}'
+        )
     container = json.loads(
         fixed_read(["/usr/bin/docker", "inspect", "--format", projection, RESOURCE])
     )
@@ -447,8 +744,10 @@ def collect(request):
         .decode()
         .splitlines()
     )
-    result = project_runtime(policy, admin_json(ACTIVATION), container, writers)
-    loaded = admin_json(ROUTING)
+    read_admin = strict_admin_json if v3 else admin_json
+    files = attest_files(policy) if v3 else None
+    result = project_runtime(policy, read_admin(ACTIVATION), container, writers, files=files)
+    loaded = read_admin(ROUTING)
     master = int(Path("/run/nginx.pid").read_text().strip())
     children = Path(f"/proc/{master}/task/{master}/children").read_text().split()
     identities = {
@@ -459,9 +758,14 @@ def collect(request):
     verify_loaded_routing(
         policy, loaded, fixed_read(["/usr/sbin/nginx", "-T"], 1024 * 1024), identities
     )
+    if v3:
+        generation = {**identities, "started_at": container["State"]["StartedAt"]}
+        result["runtime_generation_sha256"] = hashlib.sha256(
+            json.dumps(generation, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        ).hexdigest()
     return {
         **result,
-        "schema_version": "qa-ovh-observation/2.0.0",
+        "schema_version": "qa-ovh-observation/" + version,
         "nonce": request["nonce"],
         "candidate_sha256": request["candidate_sha256"],
         "observed_at": datetime.now(UTC).isoformat(),

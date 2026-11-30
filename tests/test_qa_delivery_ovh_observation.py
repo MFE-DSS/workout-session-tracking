@@ -77,6 +77,582 @@ def fixture():
     return policy, request, observation
 
 
+def v3_fixture():
+    """Sanitized identities from29November; no secret configuration bytes."""
+    p, q, r = fixture()
+    p.update(
+        schema_version="qa-ovh-observation-policy/3.0.0",
+        environment_id="qa-rel03-rc01-20261117",
+        gid=10001,
+        source_sha="4abe0c1c25536b0557e6933d70488f4f2935821c",
+        image_id="sha256:30ce094fa174c02e3c7b032c05d919198f91e81f94b59743366c570f847c9ad7",
+        configuration_sha256="179df83526e5fcb7594a74d65c7866fe70b2a1632514fdac5e84b8e765949cc7",
+        memory_bytes=2147483648,
+        memory_swap_bytes=2147483648,
+        runtime_profile={
+            "profile_file": "/etc/auren-sci/runtime-profile.json",
+            "profile_sha256": "7393823870a2dc71e6d3ef273e27b5897c6a014d81be7d010ec46c9ebfabf083",
+        },
+    )
+    p["mounts"][1]["source"] = "auren-sciops01-activate-20261129-r1-config"
+    p["mounts"].append(
+        {
+            "type": "volume",
+            "source": "auren-sciops01-activate-20261129-r1-profile",
+            "destination": "/etc/auren-sci",
+            "rw": False,
+        }
+    )
+    q.update(schema_version="qa-ovh-observation-request/3.0.0", environment_id=p["environment_id"])
+    r.pop("health")
+    r.update(
+        {
+            k: deepcopy(v)
+            for k, v in p.items()
+            if k not in {"schema_version", "resource", "origin", "peer_ip"}
+        }
+    )
+    r.update(
+        schema_version="qa-ovh-observation/3.0.0",
+        docker_health=None,
+        ambient_sci_variables=0,
+        runtime_generation_sha256="2" * 64,
+    )
+    r["files"] = {}
+    for key, uid, mode, digest in [
+        ("configuration", 10001, 0o600, p["configuration_sha256"]),
+        ("runtime_profile", 0, 0o440, p["runtime_profile"]["profile_sha256"]),
+    ]:
+        parents = [{"uid": 0, "gid": 0, "mode": 0o755} for _ in range(6)]
+        parents.append({"uid": uid, "gid": 10001, "mode": 0o700 if uid else 0o550})
+        r["files"][key] = {
+            "sha256": digest,
+            "uid": uid,
+            "gid": 10001,
+            "mode": mode,
+            "links": 1,
+            "parents": parents,
+        }
+    return p, q, r
+
+
+def v3_runtime_fixture():
+    p, q, r = v3_fixture()
+    host = {
+        "Privileged": False,
+        "ReadonlyRootfs": True,
+        "CapAdd": [],
+        "CapDrop": ["ALL"],
+        "SecurityOpt": ["no-new-privileges"],
+        "Devices": [],
+        "PidMode": "",
+        "IpcMode": "private",
+        "Tmpfs": {"/tmp": "rw,noexec,nosuid,size=67108864,mode=1777"},
+        "NetworkMode": p["network"],
+        "PortBindings": {},
+        "PublishAllPorts": False,
+        "RestartPolicy": {"Name": "no"},
+        "Memory": 2147483648,
+        "MemorySwap": 2147483648,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 128,
+    }
+    container = {
+        "Id": r["container_id"],
+        "Image": p["image_id"],
+        "Name": "/auren-qa-rel03",
+        "State": {"Running": True, "Health": None, "StartedAt": "2026-11-29T11:27:00Z"},
+        "HostConfig": host,
+        "Config": {
+            "User": "10001:10001",
+            "Entrypoint": ["python", "-m", "tools.qa_delivery.bootstrap"],
+            "Cmd": [
+                "--config",
+                "/etc/secrets/qa-config.json",
+                "--activation",
+                "/var/lib/qa/activation.json",
+            ],
+            "SCIEnv": [],
+        },
+        "NetworkSettings": {
+            "Ports": {"8080/tcp": None},
+            "Networks": {p["network"]: {"IPAddress": p["container_ip"]}},
+        },
+        "Mounts": [
+            {
+                "Type": m["type"],
+                "Name": m["source"],
+                "Source": "/var/lib/docker/volumes/" + m["source"] + "/_data",
+                "Destination": m["destination"],
+                "RW": m["rw"],
+            }
+            for m in p["mounts"]
+        ],
+    }
+    activation = {
+        "container_id": container["Id"],
+        "image_id": container["Image"],
+        "started_at": container["State"]["StartedAt"],
+        "configuration_sha256": p["configuration_sha256"],
+    }
+    return p, q, r, container, activation
+
+
+def test_v3_collector_projects_absence_and_pinned_files_without_secret_values():
+    from deploy.qa.observe_ovh import project_runtime
+
+    p, _, r, c, a = v3_runtime_fixture()
+    c["Config"]["NEVER_EMIT"] = "SYNTHETIC_SENTINEL_PRIVATE_VALUE"
+    result = project_runtime(p, a, c, [c["Id"][:12]], files=r["files"])
+    assert result["docker_health"] is None and "health" not in result
+    assert result["files"] == r["files"] and result["ambient_sci_variables"] == 0
+    assert result["gid"] == 10001 and result["memory_swap_bytes"] == 2147483648
+    assert "SYNTHETIC_SENTINEL_PRIVATE_VALUE" not in __import__("json").dumps(result)
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "unhealthy",
+        "starting",
+        "missing_health",
+        "uid",
+        "gid",
+        "ambient",
+        "source_path",
+        "mount_rw",
+        "swap",
+        "file_digest",
+        "file_permissions",
+        "activation",
+    ],
+)
+def test_v3_collector_refuses_runtime_or_file_divergence(damage):
+    from deploy.qa.observe_ovh import project_runtime
+
+    p, _, r, c, a = v3_runtime_fixture()
+    if damage in {"unhealthy", "starting"}:
+        c["State"]["Health"] = {"Status": damage}
+    elif damage == "missing_health":
+        c["State"].pop("Health")
+    elif damage in {"uid", "gid"}:
+        c["Config"]["User"] = "0:10001" if damage == "uid" else "10001:0"
+    elif damage == "ambient":
+        c["Config"]["SCIEnv"] = ["MUSCLE_OBSERVED_LOAD_OTHER=SYNTHETIC_PRIVATE"]
+    elif damage == "source_path":
+        c["Mounts"][2]["Source"] = "/tmp/other"
+    elif damage == "mount_rw":
+        c["Mounts"][2]["RW"] = True
+    elif damage == "swap":
+        c["HostConfig"]["MemorySwap"] += 1
+    elif damage == "file_digest":
+        r["files"]["configuration"]["sha256"] = "0" * 64
+    elif damage == "file_permissions":
+        r["files"]["runtime_profile"]["mode"] = 0o644
+    elif damage == "activation":
+        a["container_id"] = "0" * 64
+    with pytest.raises(ValueError, match="qa_ovh"):
+        project_runtime(p, a, c, [c["Id"][:12]], files=r["files"])
+
+
+def test_v3_missing_file_authority_never_projects_success():
+    from deploy.qa.observe_ovh import project_runtime
+
+    p, _, _, c, a = v3_runtime_fixture()
+    with pytest.raises(ValueError):
+        project_runtime(p, a, c, [c["Id"][:12]])
+
+
+@pytest.mark.parametrize(
+    "damage", [None, "digest", "mode", "hardlink", "symlink", "fifo", "large", "acl", "replace"]
+)
+def test_pinned_file_reads_real_fd_and_refuses_untrusted_or_replaced_bytes(
+    tmp_path, monkeypatch, damage
+):
+    import os
+
+    from deploy.qa import observe_ovh as collector
+
+    if not hasattr(collector.os, "listxattr"):
+        # macOS host lacks this Linux API: only ACL acquisition is a controlled
+        # seam here. Linux CI executes the real ACL API and all real FD reads.
+        monkeypatch.setattr(collector.os, "listxattr", lambda *_: [], raising=False)
+    path = tmp_path / "qa-config.json"
+    data = b'{"private":"SYNTHETIC_SENTINEL"}'
+    path.write_bytes(data)
+    path.chmod(0o600)
+    expected = hashlib.sha256(data).hexdigest()
+    if damage == "digest":
+        expected = "0" * 64
+    elif damage == "mode":
+        path.chmod(0o644)
+    elif damage == "hardlink":
+        os.link(path, tmp_path / "alias")
+    elif damage == "symlink":
+        path.rename(tmp_path / "real")
+        path.symlink_to(tmp_path / "real")
+    elif damage == "fifo":
+        path.unlink()
+        os.mkfifo(path, 0o600)
+    elif damage == "large":
+        path.write_bytes(b"x" * 65537)
+        expected = hashlib.sha256(path.read_bytes()).hexdigest()
+    elif damage == "acl":
+        monkeypatch.setattr(collector.os, "listxattr", lambda *_: ["system.posix_acl_access"])
+    elif damage == "replace":
+        original = os.read
+        done = []
+
+        def read(fd, n):
+            value = original(fd, n)
+            if not done:
+                done.append(True)
+                other = tmp_path / "replacement"
+                other.write_bytes(data)
+                other.chmod(0o600)
+                os.replace(other, path)
+            return value
+
+        monkeypatch.setattr(collector.os, "read", read)
+    parent = os.open(tmp_path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        if damage:
+            with pytest.raises(ValueError, match="qa_ovh"):
+                collector.read_pinned_file(
+                    parent, path.name, expected, os.getuid(), os.getgid(), 0o600
+                )
+        else:
+            blob, evidence = collector.read_pinned_file(
+                parent, path.name, expected, os.getuid(), os.getgid(), 0o600
+            )
+            assert blob == data and evidence == {
+                "sha256": expected,
+                "uid": os.getuid(),
+                "gid": os.getgid(),
+                "mode": 0o600,
+                "links": 1,
+            }
+    finally:
+        os.close(parent)
+
+
+def test_failed_file_reads_close_their_fds(tmp_path, monkeypatch):
+    import os
+    from pathlib import Path
+
+    from deploy.qa.observe_ovh import read_pinned_file
+
+    if not hasattr(os, "listxattr"):
+        monkeypatch.setattr(os, "listxattr", lambda *_: [], raising=False)
+    p = tmp_path / "qa-config.json"
+    p.write_bytes(b"private")
+    p.chmod(0o600)
+    parent = os.open(tmp_path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fdroot = Path("/proc/self/fd") if Path("/proc/self/fd").exists() else Path("/dev/fd")
+        before = len(list(fdroot.iterdir()))
+        for _ in range(20):
+            with pytest.raises(ValueError):
+                read_pinned_file(parent, p.name, "0" * 64, os.getuid(), os.getgid(), 0o600)
+        assert len(list(fdroot.iterdir())) == before
+    finally:
+        os.close(parent)
+
+
+def test_v3_admits_pinned_profile_without_inventing_docker_health():
+    from deploy.qa.observe_ovh import validate_policy as collector_policy
+    from tools.qa_delivery.ovh_observation import validate_observation, validate_policy
+
+    p, q, r = v3_fixture()
+    assert validate_policy(p) == p
+    collector_policy(p)
+    assert (
+        validate_observation(
+            r, q, p, p["image_id"], now=datetime(2026, 11, 15, 12, 0, 20, tzinfo=UTC)
+        )
+        == r
+    )
+    assert "health" not in r and r["docker_health"] is None
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "extra",
+        "version",
+        "uid",
+        "gid",
+        "source",
+        "image",
+        "config",
+        "profile",
+        "rw",
+        "extra_mount",
+        "cpu",
+        "memory",
+        "swap",
+        "pids",
+    ],
+)
+def test_v3_policy_refuses_unadmitted_topology_or_authority(damage):
+    from deploy.qa.observe_ovh import validate_policy as collector_policy
+    from tools.qa_delivery.ovh_observation import validate_policy
+
+    p, _, _ = v3_fixture()
+    if damage == "extra":
+        p["unknown"] = "SYNTHETIC_SENTINEL_NEVER_EMIT"
+    elif damage == "version":
+        p["schema_version"] = "qa-ovh-observation-policy/2.0.0"
+    elif damage in {"uid", "gid"}:
+        p[damage] = 0
+    elif damage == "source":
+        p["source_sha"] = "a" * 40
+    elif damage == "image":
+        p["image_id"] = "sha256:" + "a" * 64
+    elif damage == "config":
+        p["configuration_sha256"] = "a" * 64
+    elif damage == "profile":
+        p["runtime_profile"]["profile_sha256"] = "a" * 64
+    elif damage == "rw":
+        p["mounts"][2]["rw"] = True
+    elif damage == "extra_mount":
+        p["mounts"].append({"type": "bind", "source": "/", "destination": "/host", "rw": False})
+    else:
+        p[
+            {
+                "cpu": "nano_cpus",
+                "memory": "memory_bytes",
+                "swap": "memory_swap_bytes",
+                "pids": "pids_limit",
+            }[damage]
+        ] += 1
+    for fn in [validate_policy, collector_policy]:
+        with pytest.raises(ValueError):
+            fn(p)
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "unhealthy",
+        "starting",
+        "healthy",
+        "missing_health",
+        "invented_health",
+        "old_request",
+        "old_record",
+        "nonce",
+        "future",
+        "old",
+        "candidate",
+        "owner",
+        "profile",
+        "digest",
+        "parent",
+        "mode",
+        "links",
+        "ambient",
+        "swap",
+    ],
+)
+def test_v3_observation_refuses_partial_or_misbound_evidence(damage):
+    from tools.qa_delivery.ovh_observation import validate_observation
+
+    p, q, r = v3_fixture()
+    if damage in {"unhealthy", "starting", "healthy"}:
+        r["docker_health"] = {"Status": damage}
+    elif damage == "missing_health":
+        r.pop("docker_health")
+    elif damage == "invented_health":
+        r["health"] = "healthy"
+    elif damage == "old_request":
+        q["schema_version"] = "qa-ovh-observation-request/2.0.0"
+    elif damage == "old_record":
+        r["schema_version"] = "qa-ovh-observation/2.0.0"
+    elif damage == "nonce":
+        r["nonce"] = "0" * 64
+    elif damage == "candidate":
+        r["candidate_sha256"] = "0" * 64
+    elif damage == "owner":
+        r["environment_id"] = "qa-foreign"
+    elif damage in {"old", "future"}:
+        r["observed_at"] = "2026-11-15T11:00:00Z" if damage == "old" else "2026-11-15T13:00:00Z"
+    elif damage == "profile":
+        r["runtime_profile"]["profile_file"] = "/tmp/not-admitted"
+    elif damage == "digest":
+        r["files"]["configuration"]["sha256"] = "0" * 64
+    elif damage == "parent":
+        r["files"]["runtime_profile"]["parents"][3]["mode"] = 0o777
+    elif damage == "mode":
+        r["files"]["runtime_profile"]["mode"] = 0o660
+    elif damage == "links":
+        r["files"]["runtime_profile"]["links"] = 2
+    elif damage == "ambient":
+        r["ambient_sci_variables"] = 1
+    elif damage == "swap":
+        r["memory_swap_bytes"] += 1
+    with pytest.raises(ValueError, match="qa_ovh"):
+        validate_observation(
+            r, q, p, p["image_id"], now=datetime(2026, 11, 15, 12, 0, 20, tzinfo=UTC)
+        )
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        None,
+        "http1",
+        "http2",
+        "http_bool1",
+        "http_bool2",
+        "version_bool",
+        "elapsed",
+        "generation",
+        "version2",
+        "tls",
+        "peer",
+        "redirect",
+        "docker",
+        "routing",
+        "image",
+    ],
+)
+def test_v3_requires_independent_https_and_stable_operational_readback(damage, monkeypatch):
+    from datetime import timedelta
+
+    from test_qa_delivery_releases import candidate
+
+    import tools.qa_delivery.ovh_observation as client
+    from tools.qa_delivery.ovh_observation import observe_ovh
+
+    current = [datetime.now(UTC)]
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return current[0]
+
+    monkeypatch.setattr(client, "datetime", Clock)
+    p, _, r = v3_fixture()
+    c = candidate()
+    c["target"] = {
+        "provider": "OVH",
+        "url": "https://qa.spignos.com",
+        "environment_id": p["environment_id"],
+        "source_sha": p["source_sha"],
+        "configuration_sha256": p["configuration_sha256"],
+        "feature_profiles": p["feature_profiles"],
+        "ownership_anchor_sha256": "0" * 64,
+        "deployment_reference": "ovh:auren-qa-rel03/" + p["image_id"],
+    }
+    version = {
+        "source_sha": p["source_sha"],
+        "environment_id": p["environment_id"],
+        "ownership_anchor_sha256": "0" * 64,
+        "server_schema": c["compatibility"]["server_schema"],
+        "api_contracts": [c["compatibility"]["api"]],
+        "inventory": c["compatibility"]["inventory"],
+        "data_scope": "SYNTHETIC_ONLY",
+        "feature_profiles": p["feature_profiles"],
+        "packaging_digest": "1" * 64,
+        "authority": {"generation": 1},
+    }
+    proof = {
+        "provider": {
+            "kind": "OVH",
+            "image_reference": {},
+            "ssh": {"host": p["peer_ip"]},
+            "policy": p,
+        },
+        "version": version,
+    }
+    calls = []
+    counts = {}
+    context = ssl.create_default_context()
+    if damage == "tls":
+        context.check_hostname = False
+
+    class Network:
+        def get_extra_info(self, name):
+            if name == "socket":
+
+                class Socket:
+                    def getpeername(self):
+                        return ("1.1.1.1" if damage == "peer" else p["peer_ip"], 443)
+
+                return Socket()
+            if name == "ssl_object":
+
+                class TLS:
+                    def getpeercert(self):
+                        return {"subject": "synthetic"}
+
+                tls = TLS()
+                tls.context = context
+                return tls
+
+    def http(request):
+        path = request.url.path
+        calls.append(path)
+        counts[path] = counts.get(path, 0) + 1
+        if damage == "redirect":
+            return httpx.Response(302, headers={"location": "https://other.invalid"})
+        body = (
+            deepcopy(version)
+            if path == "/__qa_version"
+            else {"status": "ok", "transport_only": True}
+        )
+        if path == "/__qa_health" and damage == "http" + str(counts[path]):
+            body["status"] = "bad"
+        if path == "/__qa_health" and damage == "http_bool" + str(counts[path]):
+            body["transport_only"] = 1
+        if path == "/__qa_health" and counts[path] == 2 and damage == "elapsed":
+            current[0] += timedelta(seconds=61)
+        if path == "/__qa_version" and counts[path] == 2 and damage == "version_bool":
+            body["authority"]["generation"] = True
+        if path == "/__qa_version" and counts[path] == 2 and damage == "version2":
+            body["source_sha"] = "0" * 40
+        return httpx.Response(200, json=body, extensions={"network_stream": Network()})
+
+    def ssh(_, request):
+        assert request["schema_version"] == "qa-ovh-observation-request/3.0.0"
+        calls.append("ssh")
+        result = deepcopy(r)
+        result.update(
+            nonce=request["nonce"],
+            candidate_sha256=request["candidate_sha256"],
+            observed_at=current[0].isoformat(),
+        )
+        if damage == "generation" and calls.count("ssh") == 2:
+            result["runtime_generation_sha256"] = "3" * 64
+        if damage == "docker":
+            result["docker_health"] = {"Status": "unhealthy"}
+        if damage == "routing" and calls.count("ssh") == 2:
+            result["routing"]["loaded_configuration_sha256"] = "0" * 64
+        return result
+
+    def image(*_):
+        return {
+            "source_sha": p["source_sha"],
+            "image_id": p["image_id"] if damage != "image" else "sha256:" + "0" * 64,
+        }
+
+    with httpx.Client(transport=httpx.MockTransport(http)) as http_client:
+        if damage:
+            with pytest.raises(ValueError, match="qa_ovh_target"):
+                observe_ovh(c, proof, http_client, ssh, image)
+        else:
+            assert observe_ovh(c, proof, http_client, ssh, image) == c["target"]
+            assert calls == [
+                "ssh",
+                "/__qa_version",
+                "/__qa_health",
+                "/__qa_version",
+                "/__qa_health",
+                "ssh",
+            ]
+
+
 def test_fresh_observation_requires_runtime_routing_not_only_healthy_container():
     from tools.qa_delivery.ovh_observation import validate_observation
 
@@ -393,3 +969,76 @@ def test_collector_refuses_private_or_extra_mounts_and_changed_loaded_generation
             b"copied-version-upstream",
             {"master": loaded["master"], "workers": loaded["workers"]},
         )
+
+
+def test_acl_inspection_unavailable_refuses_instead_of_assuming_safe(tmp_path, monkeypatch):
+    import os
+
+    from deploy.qa.observe_ovh import read_pinned_file
+
+    monkeypatch.delattr(os, "listxattr", raising=False)
+    leaf = tmp_path / "config"
+    leaf.write_bytes(b"synthetic")
+    leaf.chmod(0o600)
+    parent = os.open(tmp_path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        with pytest.raises(ValueError, match="qa_ovh"):
+            read_pinned_file(
+                parent,
+                leaf.name,
+                hashlib.sha256(b"synthetic").hexdigest(),
+                os.getuid(),
+                os.getgid(),
+                0o600,
+            )
+    finally:
+        os.close(parent)
+
+
+@pytest.mark.parametrize(
+    "field", ["uid", "gid", "memory_bytes", "memory_swap_bytes", "nano_cpus", "pids_limit"]
+)
+def test_v3_rejects_numeric_coercion_in_host_record(field):
+    from tools.qa_delivery.ovh_observation import validate_observation
+
+    p, q, r = v3_fixture()
+    r[field] = float(r[field])
+    with pytest.raises(ValueError):
+        validate_observation(
+            r, q, p, p["image_id"], now=datetime(2026, 11, 15, 12, 0, 20, tzinfo=UTC)
+        )
+
+
+def test_reconciled_candidate_cannot_downgrade_to_v2_before_acquisition():
+    from test_qa_delivery_releases import candidate
+
+    from tools.qa_delivery.ovh_observation import observe_ovh
+
+    p, _, _ = fixture()
+    v3, _, _ = v3_fixture()
+    c = candidate()
+    c["target"] = {
+        "provider": "OVH",
+        "url": "https://qa.spignos.com",
+        "environment_id": p["environment_id"],
+        "feature_profiles": p["feature_profiles"],
+        "source_sha": v3["source_sha"],
+        "configuration_sha256": v3["configuration_sha256"],
+        "deployment_reference": "ovh:auren-qa-rel03/" + v3["image_id"],
+    }
+    p["configuration_sha256"] = v3["configuration_sha256"]
+    proof = {
+        "provider": {
+            "kind": "OVH",
+            "policy": p,
+            "image_reference": {},
+            "ssh": {"host": p["peer_ip"]},
+        },
+        "version": {},
+    }
+
+    def forbidden(*_):
+        raise AssertionError("v3 downgrade reached acquisition")
+
+    with pytest.raises(ValueError, match="qa_ovh_target"):
+        observe_ovh(c, proof, None, forbidden, forbidden)
