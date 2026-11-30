@@ -1,7 +1,7 @@
 {
   "scope": "fenetre-read-01",
   "branch": "fix/fenetre-read-01",
-  "status": "ACQUIRED",
+  "status": "RELEASED_AFTER_CODE_MERGE",
   "canonical_parent": "179bff73ef39609345eba3a46038346d20ac4e4b",
   "files": [
     "app/routers/mobile_api.py",
@@ -58,5 +58,6 @@
       "sha256": "0be2437373eb4a159faf70e4da197ce18beff3db52999f2973f22680d4db99e8",
       "path": "clients/mobile/src/sync/muscleObservedLoadConnectedApp.test.ts"
     }
-  ]
+  ],
+  "code_merge": "cbf278ae4e077cb2d488dff5c1b81c9d86d68abc"
 }

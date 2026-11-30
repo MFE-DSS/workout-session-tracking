@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python/FastAPI, TypeScript/Expo58, pytest/Jest, aucun ajout de dépendance.
 
-**Spec:** openspec/changes/fenetre-read-01/design.md et BUILD_SCOPE.md.
+**Spec:** openspec/changes/archive/2026-11-30-fenetre-read-01/design.md et BUILD_SCOPE.md.
 
 ## Global Constraints
 
@@ -53,5 +53,5 @@ Dix chemins code/tests autorisés après amendement de fixture explicite dans FI
 - [x] Rejouer le vrai ConnectedApp candidat dans le banc Android existant local distinct du QA signé avec backend synthétique candidat et horloges divergentes. Conserver les limites si un banc est indisponible ; aucune nouvelle image ou OTA pour les contourner.
 - [x] Revue indépendante fraîche du diff complet et de ses risques ; corriger les Important en RED→GREEN.
 - [x] Vérifier les empreintes des sources interdites, scope exact et parent frais ; aucun commit UI géométrique sans décision applicable.
-- [ ] Commit/push/PR, checks protégés du HEAD exact ; merge GOV-MERGE-01 sans nouveau GO routinier si tous les gates réussissent. Archive/closeout puis nettoyage borné vérifié.
-- [ ] Reçu final séparant code, preuve locale, image backend non reconstruite, QA toujours sur ancien backend et OTA non publiée.
+- [x] Commit/push/PR, checks protégés du HEAD exact ; merge GOV-MERGE-01 sans nouveau GO routinier si tous les gates réussissent. Archive/closeout puis nettoyage borné vérifié.
+- [x] Reçu final séparant code, preuve locale, image backend non reconstruite, QA toujours sur ancien backend et OTA non publiée.

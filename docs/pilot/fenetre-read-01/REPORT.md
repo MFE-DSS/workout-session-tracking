@@ -3,8 +3,8 @@
 ## Brainstorming / Options / Risques / Choix retenu
 L'observation serveur additive au GET propriétaire est retenue. Un décalage fixe, une nouvelle ancre et l'affaiblissement de SCI sont écartés. Un backend ancien, une réponse périmée ou une identité remplacée doivent conserver une lecture inconnue ou annulée. Le premier refus historique 422 reste de cause exclusive UNKNOWN ; l'avance appareil et le bornage canonique constituent un mécanisme suffisant reproduit, pas une attribution historique exclusive.
 
-## Verdict avant CI
-IMPLEMENTED / LOCAL_CHECKS_PASS / EXACT_HEAD_CI_PENDING. Parent vérifié `179bff73ef39609345eba3a46038346d20ac4e4b`. GO et leases avant apply ; dix chemins code/tests après le seul amendement de fixture explicitement autorisé. Aucun déploiement, image, APK, OTA ou DATA autorisé par ce change.
+## Verdict
+MERGED / CANONICAL_CI_PASS / CLOSEOUT_DOCUMENTARY_PUBLICATION_PENDING. Parent vérifié `179bff73ef39609345eba3a46038346d20ac4e4b`. GO et leases avant apply ; dix chemins code/tests après le seul amendement de fixture explicitement autorisé. Aucun déploiement, image, APK, OTA ou DATA autorisé par ce change.
 
 ## Comportement livré
 GET `/api/mobile/v1/auth/me` conserve l'identité et ajoute une observation UTC à résolution milliseconde. Les réponses login/refresh restent inchangées. Chaque sélection 7/14/28j acquiert cette observation, puis envoie au plus un GET SCI avec sa fenêtre exacte. Délai monotone de 10 s, contrôle au départ effectif après autorisation, association exacte des bornes et annulation par génération. Aucun calcul depuis l'horloge murale de l'appareil, aucun replay SCI sur 401. L'API de fenêtre explicite, AuthSession, TIME-01, SQLite, DTO et règles SCI ne changent pas. La lecture précédente conserve sa propre provenance quand l'autorité manque.
@@ -49,3 +49,12 @@ Croquis : non concerné, composition DA-READINESS-01 acceptée conservée. Inven
 
 ## Release distincte
 Le QA et son OTA existante restent inchangés. La future livraison exige un backend qualifié servant `server_now` avant publication du nouveau client ; sur ancien backend, le refus conservatif est attendu. Image, actes opérationnels et OTA gardent leurs autorisations/protections distinctes. CI protégée, merge et closeout encore à recevoir dans l'appendice post-merge.
+
+## Livraison post-merge
+PR [#474](https://github.com/MFE-DSS/workout-session-tracking/pull/474), HEAD `069a8d5fe544bbbd6d08e9012325ef86cda69d8f`, merge `cbf278ae4e077cb2d488dff5c1b81c9d86d68abc`. Arbre identique `c526e8dac6336665d8b5baf3b090976f5126e3b0`. CI PR [46458201402](https://github.com/MFE-DSS/workout-session-tracking/actions/runs/46458201402) et canonique [46461688524](https://github.com/MFE-DSS/workout-session-tracking/actions/runs/46461688524) : 11 jobs SUCCESS chacune. Les quatre contrôles protégés exacts ont réussi ; aucun conflit ni thread bloquant ; merge par commit avec expected HEAD sous GOV-MERGE-01, sans bypass.
+
+CI PR : 9 266 backend PASS / 3 SKIP, 1 695 mobile PASS / 147 suites, 77 contrôles visuels PASS. Résultat canonique vérifié sur le merge exact, non déduit de la seule CI PR. Sonar PR : gate OK, zéro issue nouvelle, couverture92,1 %, new_coverage100 %. Analyse canonique `68283ae2-a78d-4ce0-b4ae-7fff3d8bece3`, révision `cbf278ae…` : gate ERROR, période historique du10avril2026, conditions pondérées bugs25/code-smells20/vulnérabilités15 ; couverture92,1 %. La dette historique reste consultative selon GOV-SONAR-01, sans fermeture d'issue ni modification de seuil.
+
+Les décisions prises sont bornées : résolution milliseconde du nouveau champ (coût de bordure0–999µs), inclusion de l'intégration auth nécessaire avant apply puis amendement explicite du seul mock ConnectedApp, et normalisation des fingerprints documentaires sans en changer les valeurs. Deux suggestions non bloquantes de la revue restent différées : automatiser aussi le remplacement d'identité pendant SCI avec la vraie AuthSession et combiner ancienne lecture/nouvelle fenêtre/refus dans un seul test ressource ; les gardes et tests voisins restent conservés. Leurs coûts résiduels concernent la couverture supplémentaire de chemins déjà gardés, pas une autorisation de modifier le domaine.
+
+Archive OpenSpec : `openspec/changes/archive/2026-11-30-fenetre-read-01`. La PR documentaire de closeout n'ajoute aucun code produit. Après ses gates, supprimer seulement les deux branches de ce scope et son worktree propre, après ancestralité et inventaire des fichiers uniques ; conserver les preuves privées, le checkout utilisateur et les autres chantiers. Aucune image, activation, bascule QA ni OTA effectuée.
