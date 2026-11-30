@@ -246,7 +246,7 @@ def logout(request: Request, user: ApiUser, db: DbSession) -> Response:
 
 @router.get("/auth/me")
 def me(user: ApiUser) -> dict[str, Any]:
-    return _me(user)
+    return {**_me(user), "server_now": datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")}
 
 
 # ── MISSION ──────────────────────────────────────────────────────────────

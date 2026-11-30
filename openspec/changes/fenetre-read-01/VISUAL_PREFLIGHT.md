@@ -1,0 +1,2 @@
+# Absence de delta artistique
+Le rendu accepté DA-READINESS-01, BodyMap et les primitives restent souverains. Seuls le port de lecture et la construction de fenêtre changent ; aucun noeud JSX, style, texte, interaction artistique ou baseline à éditer. Les dates affichées restent les dates effectivement demandées/reçues. Comparer le même instrument en Android réel au parent ; qualification technique ne vaut pas certification physique ni nouveau jugement visuel. Toute géométrie nécessaire hors de ce périmètre reste HOLD avant commit.

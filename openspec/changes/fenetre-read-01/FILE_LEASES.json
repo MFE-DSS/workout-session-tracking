@@ -1,0 +1,62 @@
+{
+  "scope": "fenetre-read-01",
+  "branch": "fix/fenetre-read-01",
+  "status": "ACQUIRED",
+  "canonical_parent": "179bff73ef39609345eba3a46038346d20ac4e4b",
+  "files": [
+    "app/routers/mobile_api.py",
+    "tests/test_d9_mobile_auth.py",
+    "tests/test_mob03_account_api.py",
+    "clients/mobile/src/api/muscleObservedLoad.ts",
+    "clients/mobile/src/api/muscleObservedLoad.test.ts",
+    "clients/mobile/src/api/muscleObservedLoadResource.ts",
+    "clients/mobile/src/api/muscleObservedLoadResource.test.ts",
+    "clients/mobile/src/ui/muscleWork/MuscleWorkHost.tsx",
+    "clients/mobile/src/ui/muscleWork/MuscleWorkHost.test.ts",
+    "clients/mobile/src/sync/muscleObservedLoadConnectedApp.test.ts"
+  ],
+  "concurrent_overlap": "NONE in existing worktrees and no active canonical lease on selected files",
+  "other_worktrees_preserved": true,
+  "source_fingerprints": [
+    {
+      "sha256": "62e4e1d89b7d94cd4566a51561189e0aeb52998abb8bf477dd24e3989646fcca",
+      "path": "app/routers/mobile_api.py"
+    },
+    {
+      "sha256": "e7d3426d375dbd2b6c1f4e5d3388f7a5de0d8e6f24660ec6b9bfd9a66cc66836",
+      "path": "tests/test_d9_mobile_auth.py"
+    },
+    {
+      "sha256": "6bd7f942be61b11a1a22fc0ef182fa18c5c32a91bbe368f6452f81e3a6c81bd4",
+      "path": "tests/test_mob03_account_api.py"
+    },
+    {
+      "sha256": "2ad9cb55255b996c0eb8bbe6c116dce4273bb4047021247053328a94072ef632",
+      "path": "clients/mobile/src/api/muscleObservedLoad.ts"
+    },
+    {
+      "sha256": "250a36b726502cd0dae0aa1a352f36800761d3b2f5f197803d1776309049acf7",
+      "path": "clients/mobile/src/api/muscleObservedLoad.test.ts"
+    },
+    {
+      "sha256": "22fe599a71d10509ce2ec9044320fd96d590336ceaa15e4afeb1f0d3220d4c5d",
+      "path": "clients/mobile/src/api/muscleObservedLoadResource.ts"
+    },
+    {
+      "sha256": "68e287e7ba4ba425471cd8ab94b87774ff34b5f88bd45303dae35a0afffa40c7",
+      "path": "clients/mobile/src/api/muscleObservedLoadResource.test.ts"
+    },
+    {
+      "sha256": "ad94134a066bdb29f95b7f55822b9cef642031aafe395e690baccd6dd3cc3d16",
+      "path": "clients/mobile/src/ui/muscleWork/MuscleWorkHost.tsx"
+    },
+    {
+      "sha256": "4bc49c785bf9bdb41528bb4f97c0b227d68875284d8b28b1ac3a4f5393e21f00",
+      "path": "clients/mobile/src/ui/muscleWork/MuscleWorkHost.test.ts"
+    },
+    {
+      "sha256": "0be2437373eb4a159faf70e4da197ce18beff3db52999f2973f22680d4db99e8",
+      "path": "clients/mobile/src/sync/muscleObservedLoadConnectedApp.test.ts"
+    }
+  ]
+}

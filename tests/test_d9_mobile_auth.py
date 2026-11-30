@@ -404,3 +404,43 @@ def test_mobile_login_is_rate_limited(client, monkeypatch):
     finally:
         get_settings.cache_clear()
         main_mod._rate_limit_reset_for_tests()
+
+
+def test_me_observes_fresh_server_utc_without_mutating_any_table(client, monkeypatch):
+    import hashlib
+    from datetime import UTC, datetime
+
+    from sqlalchemy import inspect, text
+
+    from app.database import SessionLocal
+    from app.routers import mobile_api
+
+    token = _mint()["access_token"]
+    observed = [datetime(2026, 11, 30, 23, 59, 59, 125999, tzinfo=UTC)]
+
+    class ServerClock:
+        @staticmethod
+        def now(zone):
+            assert zone == UTC
+            return observed[0]
+
+    def state():
+        with SessionLocal() as db:
+            result = {}
+            for name in inspect(db.bind).get_table_names():
+                quoted = '"' + name.replace('"', '""') + '"'
+                rows = db.execute(text(f"SELECT * FROM {quoted}")).fetchall()
+                result[name] = hashlib.sha256(repr(sorted(map(tuple, rows), key=repr)).encode()).hexdigest()
+            return result
+
+    monkeypatch.setattr(mobile_api, "datetime", ServerClock)
+    before = state()
+    first = _me(client, token)
+    assert first.status_code == 200
+    assert first.headers["cache-control"] == "no-store"
+    assert first.json() == {"id": _uid(), "username": "testuser", "server_now": "2026-11-30T23:59:59.125Z"}
+    observed[0] = datetime(2026, 12, 1, 0, 0, 0, 250000, tzinfo=UTC)
+    second = _me(client, token)
+    assert second.json()["server_now"] == "2026-12-01T00:00:00.250Z"
+    assert {k: v for k, v in second.json().items() if k != "server_now"} == {"id": _uid(), "username": "testuser"}
+    assert state() == before
