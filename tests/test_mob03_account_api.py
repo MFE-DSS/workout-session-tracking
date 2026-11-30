@@ -52,7 +52,8 @@ def test_register_creates_one_account_with_bearer_pair_and_no_web_cookie(client)
     client.cookies.clear()
     me = client.get(f"{API}/auth/me", headers={"Authorization": "Bearer " + result["access_token"]})
     assert me.status_code == 200
-    assert me.json() == result["user"]
+    assert set(me.json()) == {"id", "username", "server_now"}
+    assert {k: v for k, v in me.json().items() if k != "server_now"} == result["user"]
 
 
 def test_register_normalizes_username_and_optional_email_without_profile_defaults(client):

@@ -1156,3 +1156,8 @@ CI PR46290407656 et quatre checks obligatoires canoniques46292120317 success :91
 ### DA-READINESS-RELEASE-01 — attestation REL-03 v3, code fusionné
 
 30novembre2026 : PR470, HEAD35d07d9, merge0a1840d ; CI PR46403623700 onze jobsSUCCESS,9265backendPASS/3SKIP,1659mobiles et77visuels. CI canonique46407249805 SUCCESS, mêmes résultats ; closeout documentaire et nettoyage suivis par le reçu final. V2 préservé, profilv3 fermé avec DockerHealth absent explicite et autorités HTTPS/fichiers/runtime indépendantes. Aucun OPS, APK, OTA ou DATA. Voir docs/release/da-readiness-release-01/CLOSEOUT.md et OPS_DECISION_NEXT.md ; le rafraîchissement de quatre fichiers root reste NON AUTORISÉ.
+
+
+### FENETRE-READ-01 — GO BUILD30novembre2026
+
+[Change](../../openspec/changes/fenetre-read-01/proposal.md), [scope](../../openspec/changes/fenetre-read-01/BUILD_SCOPE.md). Observation serveur additive dans le GET propriétaire existant et fenêtres de consultation7/14/28j ; lecture explicite, SCI, TIME-01 et rendu acceptés inchangés. Source179bff73, GO opérateur enregistré avant apply. 105 tests backend broad, 83 tests mobiles, TypeScript et preuve ConnectedApp locale 7/14/28j avec appareil +300s PASS ; worker OS substitué au banc, aucune qualification opérationnelle déduite. CI protégée/merge PENDING ; aucun déploiement/image/APK/OTA/DATA.

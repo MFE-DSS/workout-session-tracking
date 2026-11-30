@@ -1,0 +1,11 @@
+{
+  "path": "clients/mobile/src/sync/muscleObservedLoadConnectedApp.test.ts",
+  "source_sha256": "0be2437373eb4a159faf70e4da197ce18beff3db52999f2973f22680d4db99e8",
+  "delta": "Only add server_now to simulated GET/auth/me response; no change to SCI fixture or assertions",
+  "state": "GO_GRANTED_APPLIED",
+  "failure": "real ConnectedApp exploration preserves mounted Mission and durable mutation rows without any business POST",
+  "reason": "Old fixture lacks fresh clock; new consumer conservatively refuses to fabricate period",
+  "answer": "Autoriser ce seul test",
+  "at": "2026-11-30T15:46:39.618215+00:00",
+  "reference": "FENETRE_READ01_CONNECTED_INTEGRATION_OPERATOR_20261130"
+}
