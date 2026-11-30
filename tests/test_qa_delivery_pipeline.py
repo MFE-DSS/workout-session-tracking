@@ -75,7 +75,7 @@ def test_tracked_candidate_prepares_for_current_canonical_schema_without_distrib
     assert prepared["distributable"] is False
     assert prepared["target"]["url"] == "https://qa.spignos.com"
     assert prepared["target"]["provider"] == "OVH"
-    assert prepared["target"]["source_sha"] == "b8fc63ffadba35028af9e1c92c2e48892f9fe403"
+    assert prepared["target"]["source_sha"] == "4abe0c1c25536b0557e6933d70488f4f2935821c"
     assert prepared["native"]["fingerprint"] == prepared["native"]["runtime_version"]
     assert len(prepared["native"]["fingerprint"]) == 40
     assert prepared["eas"]["build_id"] is None

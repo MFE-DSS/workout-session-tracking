@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-29",
+  "canonical": "5f6ae2cce98ed2fb225d183dc78be3d4b7f518b2",
+  "qualification": "READ_ONLY",
+  "verdicts": {
+    "technical_candidate": "PASS_BOUNDED_JS_ASSETS_ONLY",
+    "qa_distribution_authorizable": "HOLD_RELEASE_ATTESTATION_PROFILE_AND_FRESH_PROOF_REQUIRED",
+    "physical_acceptance": "NOT_RUN_NO_CONNECTED_ANDROID"
+  },
+  "native": {
+    "package": "dev.auren.releaseqa02",
+    "version": "0.0.2",
+    "code": 3,
+    "native_source": "3bd4099941f2affe77fb9c3cfa97b1450b49ee74",
+    "apk_sha256": "3c637734e5a0eccf08458882bb8d96a6aad8c30608fc1cb2a45e4ad013ab0082",
+    "bytes": 107473584,
+    "certificate_sha256": "12b13109a2a41e2e2c0e97578364793e659a7548da4ce210d0dbd2f912f4bc75",
+    "runtime_version": "8c3af5dabc725e61d226a83fea20d90d94fdae6d",
+    "storage_schema_sha256": "691c7acd7cfb3b7d8e6700c3c00aab85ac97ed32cecb127b7c9976194ee9ea29",
+    "minimum_sdk": 24,
+    "target_sdk": 36,
+    "compiled_sdk": 37,
+    "new_binary": false
+  },
+  "provider": {
+    "project": "c7243bfc-29b3-4486-aafe-e69b9c904bbe",
+    "channel": "qa",
+    "branch": "qa",
+    "update_id": "01a203b0-9d02-77a1-a50e-0b83010dd954",
+    "group": "94e8ce03-f86b-4201-8e2b-8dbb48332592",
+    "js_source": "9dd90ac777d21291939bdf6b03d9a4b43ca59d21",
+    "live_manifest_and_rollout": "PASS",
+    "preview_environment_metadata": "PASS",
+    "current_installed_update": "UNAVAILABLE_NO_DEVICE",
+    "download_head_status": 200,
+    "quota_and_new_candidate_assets": "NOT_QUALIFIED_NOT_PREPARED"
+  },
+  "backend": {
+    "backend_source": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+    "image": "sha256:30ce094fa174c02e3c7b032c05d919198f91e81f94b59743366c570f847c9ad7",
+    "configuration_sha256": "179df83526e5fcb7594a74d65c7866fe70b2a1632514fdac5e84b8e765949cc7",
+    "runtime_profile": {
+      "profile_file": "/etc/auren-sci/runtime-profile.json",
+      "profile_sha256": "7393823870a2dc71e6d3ef273e27b5897c6a014d81be7d010ec46c9ebfabf083"
+    }
+  },
+  "contract": {
+    "version": "muscle-observed-load/1.0.0",
+    "current_canonical_decoder_real_responses": "PASS_TWO_SYNTHETIC_OWNERS",
+    "cross_owner_refusal": "PASS",
+    "cache_no_store": "PASS_DUPLICATE_HEADERS_PRESERVED",
+    "response_states": [
+      "PARTIAL",
+      "PARTIAL"
+    ],
+    "scientific_producer_requalified": false
+  },
+  "release_guards": {
+    "historical_policy": {
+      "client": "ACCEPTED",
+      "collector": "ACCEPTED"
+    },
+    "actual_mount_profile": {
+      "client": {
+        "status": "REFUSED",
+        "reason": "qa_ovh_observation_refused"
+      },
+      "collector": {
+        "status": "REFUSED",
+        "reason": "qa_ovh_collector_refused"
+      }
+    },
+    "code_applied": false,
+    "current_docker_health": null,
+    "actual_runtime_with_old_policy": {
+      "status": "NOT_ADMITTED",
+      "error_type": "TypeError",
+      "reason": "'NoneType' object is not subscriptable",
+      "first_divergence": "State.Health is null; legacy collector requires Health.Status healthy",
+      "additional_proven_divergences": [
+        "Config.User10001:10001 versus exact10001",
+        "three actual mounts versus two historical mounts",
+        "root activation and routing container identity stale"
+      ]
+    }
+  },
+  "metadata_gap": {
+    "target.source_sha": {
+      "template": "b8fc63ffadba35028af9e1c92c2e48892f9fe403",
+      "observed": "4abe0c1c25536b0557e6933d70488f4f2935821c"
+    },
+    "target.deployment_reference": {
+      "template": "ovh:auren-qa-rel03/sha256:5ee90ab09696c4312cbe2a99654d5d2368d26f2050839858cca0ec801128334e",
+      "observed": "ovh:auren-qa-rel03/sha256:30ce094fa174c02e3c7b032c05d919198f91e81f94b59743366c570f847c9ad7"
+    },
+    "target.configuration_sha256": {
+      "template": "24f9b58aed1455d5183c809fc65aa1250c395b23451a4c156a925686f84eec94",
+      "observed": "179df83526e5fcb7594a74d65c7866fe70b2a1632514fdac5e84b8e765949cc7"
+    }
+  },
+  "effects": {
+    "functional_code": false,
+    "deploy": false,
+    "APK": false,
+    "OTA": false,
+    "workflow_dispatch": false,
+    "real_DATA": false,
+    "auth_login_existing_synthetic_accounts_only": true
+  },
+  "next_authority": "Explicit technical amendment GO for five listed source/test/metadata paths; operational apply and publication remain separate",
+  "observed_at": {
+    "native": "2026-11-29T21:46:52.205769+00:00",
+    "provider": "2026-11-29T21:47:15.934425+00:00",
+    "OVH": "2026-11-29T21:50:55.623930+00:00",
+    "qa_channel": "2026-11-29T21:50:23.726004+00:00"
+  },
+  "verification": {
+    "scope": "ISOLATED_DOCUMENTARY_PREPARATION",
+    "strict_openspec_passed": 36,
+    "targeted_broad_baseline_tests_passed": 130,
+    "ruff_budget": "260<=548",
+    "spec_protocol": "PASS",
+    "gitleaks": "PASS",
+    "independent_review": "NO_IMPORTANT_OR_BLOCKER",
+    "future_profile_implemented": false
+  }
+}

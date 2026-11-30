@@ -1,0 +1,78 @@
+{
+  "schema_version": "da-readiness-release-build-receipt/1.0.0",
+  "date": "2026-11-30",
+  "source_parent": "5f6ae2cce98ed2fb225d183dc78be3d4b7f518b2",
+  "remote_canonical_verified": "5f6ae2cce98ed2fb225d183dc78be3d4b7f518b2",
+  "state": "CODE_VERIFIED_PROTECTED_CI_PENDING",
+  "technical_v3": "FOCUSED_TESTS_PASS",
+  "effective_ovh_attestation": "HOLD_NOT_INSTALLED",
+  "product_paths": {
+    "tools/qa_delivery/ovh_observation.py": "9acf2d0c430da2dbab6961e61682065efa55cde6f43b90d8867596a9f8baadb5",
+    "deploy/qa/observe_ovh.py": "4e00b46a66d3104fc7a3162590f8cd3b9ddf2c4596845a007ba548e1fdf6c5b4",
+    "tests/test_qa_delivery_ovh_observation.py": "cfe231e3448dcfc2a175a3756f11e639dc5c26e436d40f0ae5a1c8839d8956c3",
+    "tests/test_qa_delivery_shared_host.py": "c341b03debbf9926b0d01c3e34eb9850ee271faccb3fbb91cb9db7ef0712ec48",
+    "docs/release/rel-03/candidate.json": "35a45a22e93a7347e942ed5468a2fe1c11a4cf3255709f61315e04e1c4a7a830",
+    "tests/test_qa_delivery_pipeline.py": "4392788d0cba994bbde43ba679cc2b93a987aca7b7c9e57a6b5de8f7b2f95304"
+  },
+  "targeted": {
+    "passed": 143,
+    "failed": 0
+  },
+  "full_local_sweep": "INTERRUPTED_ANTI_OVERCHECK_NOT_REQUIRED_NO_PASS_CLAIM",
+  "review": {
+    "important_found": 6,
+    "important_fixed_red_green": 6,
+    "critical_established": 0,
+    "minor_deferred": 3,
+    "sixth_assertion": "same exact correction proposed by independent reviewer; authorisation separately recorded"
+  },
+  "checks": {
+    "ruff_scoped": "PASS",
+    "ruff_budget": "260 <=548 PASS",
+    "spec_protocol": "PASS",
+    "openspec_all_strict": "36/36 PASS",
+    "gitleaks_scoped": "PASS",
+    "bandit_app_ll": "PASS",
+    "bandit_scoped": "historical B108 on fixed container tmpfs policy also present in base; no suppression added"
+  },
+  "ci": "NOT_RUN_NO_PUBLISHED_HEAD",
+  "pr": null,
+  "merge": null,
+  "operations_executed": [],
+  "release": "NOT_AUTHORIZED_NOT_PUBLISHED",
+  "next_required_authorization": null,
+  "scope_amendment": "DA_READINESS_RELEASE_01_PIPELINE_ASSERTION_20261130",
+  "broad_release_before_amendment": {
+    "passed": 652,
+    "failed": 1,
+    "failing_test": "tests/test_qa_delivery_pipeline.py:78",
+    "cause": "historical target source assertion",
+    "allowed_to_edit": false
+  },
+  "pipeline_collector_network": {
+    "passed": 311,
+    "failed": 0,
+    "red_witness": "PIPELINE_ASSERTION_RED.log",
+    "green_witness": "PIPELINE_ASSERTION_GREEN.log"
+  },
+  "scope_paths": [
+    "tools/qa_delivery/ovh_observation.py",
+    "deploy/qa/observe_ovh.py",
+    "tests/test_qa_delivery_ovh_observation.py",
+    "tests/test_qa_delivery_shared_host.py",
+    "docs/release/rel-03/candidate.json",
+    "tests/test_qa_delivery_pipeline.py"
+  ],
+  "local_verification_tier": {
+    "script": "ISOLATED",
+    "retained": "SHARED_CODE",
+    "reason": "REL03 shared dynamic consumers; no CI pipeline/dependency surface modified",
+    "initial_CI_INFRA_ruling": "SUPERSEDED_OVERCLASSIFICATION"
+  },
+  "broad_release_final": {
+    "passed": 653,
+    "failed": 0,
+    "seconds": 152.34,
+    "log": "BROAD_RELEASE_AFTER_AUTHORIZATION.log"
+  }
+}
