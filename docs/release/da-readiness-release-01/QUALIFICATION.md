@@ -74,7 +74,7 @@ S8707 reste un finding séparé ouvert ; les permissions observées et les SHA n
 
 ## Seule décision suivante proposée
 
-Accepter le [BUILD_AMENDMENT](../../../openspec/changes/da-readiness-release-01/BUILD_AMENDMENT.md) d'attestation REL-03 : cinq chemins bornés, aucun développement produit. Il devra admettre explicitement le nouveau profil versionné, notamment la différence entre absence de Docker Health et preuve de santé HTTP. Aucun changement appliqué avant ce GO.
+Accepter le [BUILD_AMENDMENT](../../../openspec/changes/archive/2026-11-30-da-readiness-release-01/BUILD_AMENDMENT.md) d'attestation REL-03 : cinq chemins bornés, aucun développement produit. Il devra admettre explicitement le nouveau profil versionné, notamment la différence entre absence de Docker Health et preuve de santé HTTP. Aucun changement appliqué avant ce GO.
 
 L'installation du collecteur/rafraîchissement des actes root restera un GO opérationnel distinct après la livraison technique ; publication sous approbation humaine du candidat/preuve exacts ensuite. Aucun APK nouveau n'est justifié par les preuves natives présentes. L'export du bundle final et sa distribution restent non effectués.
 

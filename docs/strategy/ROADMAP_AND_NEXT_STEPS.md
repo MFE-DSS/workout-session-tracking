@@ -1122,3 +1122,8 @@ Ce document **n'est pas figé** — il évolue. Mais il est la source unique de 
 ---
 
 **Co-Authored-By :** Claude Opus 4.7
+
+
+## Point AUREN du30novembre2026 — DA-READINESS-RELEASE-01
+
+Le code de l'attestationREL03v3 est fusionné par PR470/0a1840d, avec CI HEAD protégéeSUCCESS ; CI canonique46407249805 SUCCESS ; livraison du closeout et nettoyage suivis par le reçu final. Les consommateurs natifs acceptés ne sont pas rouverts. Prochaine porte opérationnelle distincte : installer le collecteur épinglé et rafraîchir les trois actes root existants, sans toucher QA, SCI ou données. Ce n'est pas un GO de publication : bundle/preuves fraîches, approbation humaine QA, installation et recette physique restent distincts. Détails : docs/release/da-readiness-release-01/CLOSEOUT.md et OPS_DECISION_NEXT.md.
