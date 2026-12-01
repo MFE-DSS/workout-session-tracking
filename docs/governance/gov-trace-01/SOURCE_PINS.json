@@ -1,0 +1,74 @@
+{
+  "base_sha": "041924715a676e2bc20b450e5ac02d5784761cdd",
+  "proposal_status": "PROPOSAL_ACCEPTED_FOR_SCOPE_FREEZE_BUILD_NOT_AUTHORIZED",
+  "po_review_sha256": "c35f2fed5a8ad064fb66ef9568ee87d78f63f274dc35eec1e761a608e889543c",
+  "paths": [
+    {
+      "path": "openspec/specs/mobile/feature-migration-map/inventory.yaml",
+      "operation": "MODIFY",
+      "sha256": "3457f4b6658f4d255620a66d23f1cc27f8fef9684ee082b4005b7587cae2b6b1",
+      "git_blob": "ca6425f8852de6d3909ae74a3bdecfae65c858bd"
+    },
+    {
+      "path": "openspec/specs/mobile/feature-migration-map/render_inventory.py",
+      "operation": "MODIFY",
+      "sha256": "9e36a753b2cb5e4af94bf975504a87b427b45c5c4cf84b2407a2816dac23c889",
+      "git_blob": "5eaa8599d8f932943432e29366b399e7f2bb7ed0"
+    },
+    {
+      "path": "openspec/specs/mobile/feature-migration-map/inventory.md",
+      "operation": "MODIFY",
+      "sha256": "b7402896aa037a7e2d053ae01065a9d74fbe3cd6dcc35607d16841c4de33c991",
+      "git_blob": "0f5b77a31836e171208b68213f3047c26b51794d"
+    },
+    {
+      "path": "openspec/specs/mobile/feature-migration-map/spec.md",
+      "operation": "MODIFY",
+      "sha256": "686cdd7591e86c7f9721d38e7afe2319c9febde12cc22051cc0323e9d3afa164",
+      "git_blob": "9512049e1db9fa18b275973cad250648ff64fa79"
+    },
+    {
+      "path": "tests/test_native_feature_migration_map.py",
+      "operation": "MODIFY",
+      "sha256": "50b5a4b86320e6e1954fb4fa904f292d7754eaa000be224006942f2f852f369f",
+      "git_blob": "23af7f0b077d51a923f63c6056d99fb874f13381"
+    },
+    {
+      "path": "docs/strategy/SPEC_REGISTRY.md",
+      "operation": "MODIFY",
+      "sha256": "775e9449c017ae65a13ae4949bf3b82415d58613c46e58989ba355a63eb1e4d5",
+      "git_blob": "edcfd25728a43a83eda340af0c940d3c039a470e"
+    },
+    {
+      "path": "openspec/config.yaml",
+      "operation": "MODIFY",
+      "sha256": "437b860206bebc7972017a59e70848e9abd14fa1b043557f4e832fcd1d56059f",
+      "git_blob": "c93e368de805e50b3f78e2b5c68adf4e8f05aa63"
+    },
+    {
+      "path": "docs/pilot/da-readiness-01/TRACE_RECEIPTS.json",
+      "operation": "CREATE",
+      "sha256": null,
+      "git_blob": null
+    }
+  ],
+  "untraced_other_features": {
+    "count": 42,
+    "ordered_canonical_json_sha256": "caf163cf1042a27153b55796c2b2b1f94a9349a98cb79cf55e059c2defabc35f",
+    "encoding": "UTF-8; json.dumps(sort_keys=True,ensure_ascii=False,separators=(comma,colon)); list order preserved"
+  },
+  "baseline_render": {
+    "tracked_features": 40,
+    "yaml_features": 43,
+    "tracked_routes": 153,
+    "yaml_routes": 173,
+    "diff_lines": 61,
+    "read_only_comparison": true
+  },
+  "leases": {
+    "status": "PROPOSED_NOT_ACQUIRED",
+    "other_worktree_edits_on_8_paths_found": 9,
+    "canonical_active_lease_files": [],
+    "caveat": "No centralized lock registry found; no proof against unpublished concurrent work. Reconcile again at GO."
+  }
+}

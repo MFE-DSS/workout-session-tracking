@@ -57,9 +57,10 @@ context: |
 
   ## Garde-fous du dépôt (CLAUDE.md, rappel)
   `python scripts/check_scope.py` avant les vérifications locales ; CI réelle
-  = source de vérité ; migrations additive-only ; merge, squash, `--admin`,
-  suppression de branche/worktree = décisions humaines ; jamais `AGENTS.md`
-  commité ; dépôt public : aucun secret.
+  = source de vérité ; migrations additive-only ; GO MERGE permanent GOV-MERGE-01
+  dans les périmètres autorisés et sous gates ; commit de merge gardé ; squash,
+  `--admin` et force-push interdits ; nettoyage borné de ses seuls éléments après
+  vérification ; jamais `AGENTS.md` commité ; dépôt public : aucun secret.
 
   ## Qualité temporaire (GOV-SONAR-01)
   TEMPORARY — MVP DEVELOPMENT : SonarCloud ADVISORY / NON-BLOCKING.

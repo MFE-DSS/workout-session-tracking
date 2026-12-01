@@ -1,0 +1,25 @@
+{
+  "id": "GOV-TRACE-01-GO-BUILD-2026-12-01",
+  "date": "2026-12-01",
+  "operator_message": "go",
+  "context": "Reply to explicit GO BUILD GOV-TRACE-01 request on eight frozen paths; PLAN_ACCEPTED review includes three additional requirements.",
+  "status": "GO_BUILD",
+  "base_sha": "041924715a676e2bc20b450e5ac02d5784761cdd",
+  "scope": "docs/governance/gov-trace-01/BUILD_SCOPE.md",
+  "scope_sha256": "403d54e86c47aa517f47f572037ba62727bf459e1e5ef528213488a60953a390",
+  "additional_requirements": [
+    "OpenSpec delta before canonical synchronization",
+    "Receipt validation is structural coherence only, no OPS observation/authorization",
+    "Separate historical regeneration from GOV-TRACE modifications"
+  ],
+  "no_authorization": [
+    "SCI",
+    "DATA",
+    "OPS",
+    "TIME-01",
+    "runtime",
+    "release",
+    "new dependency",
+    "CI workflow"
+  ]
+}
