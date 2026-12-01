@@ -1,0 +1,17 @@
+{
+  "reference": "FENETRE_QA_ATTEST_01_OPERATOR_GO_20261201",
+  "date": "2026-12-01",
+  "state": "GO_BUILD_GRANTED",
+  "operator_decision": "J’autorise l’amendement FENETRE-QA-ATTEST-01 limité aux quatre fichiers proposés et documents de gouvernance propres au delta.",
+  "amendment_sha256": "09207c9d132342523d9a7a9bbd6f093f2b805631c0daf30498a1f9a8ab10a58a",
+  "source_sha": "0d3f9fdc41c31e3071309b448108d106d777892a",
+  "product_test_files": [
+    "tools/qa_delivery/ovh_observation.py",
+    "deploy/qa/observe_ovh.py",
+    "tests/test_qa_delivery_ovh_observation.py",
+    "tests/test_qa_delivery_shared_host.py"
+  ],
+  "standing_merge": "GOV-MERGE-01",
+  "operational_apply": false,
+  "image_APK_OTA_DATA": false
+}

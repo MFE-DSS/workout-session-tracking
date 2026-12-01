@@ -75,6 +75,53 @@ V3_MOUNTS = [
 ]
 
 
+V4_POLICY = "qa-ovh-observation-policy/4.0.0"
+V4_SOURCE = "0d3f9fdc41c31e3071309b448108d106d777892a"
+V4_IMAGE = "sha256:b1163487638da5c57e1968be80eb285c017b38e0a46daeaa5abd68d65e9aee08"
+V4_CONFIG = "898f5247e924228ebf219ff061f0adec5ed8beb01e9c0935fdab91f8394485d0"
+V4_PROFILE = {
+    "profile_file": "/etc/auren-sci/runtime-profile.json",
+    "profile_sha256": "45dfe6151c76036ac639a8df35e539096b2de7683654e1510265f2144f0706bc",
+}
+V4_MOUNTS = [
+    V3_MOUNTS[0],
+    {
+        "type": "volume",
+        "source": "auren-fenetre01-qa-20261201-config",
+        "destination": "/etc/secrets",
+        "rw": False,
+    },
+    {
+        "type": "volume",
+        "source": "auren-fenetre01-qa-20261201-profile",
+        "destination": "/etc/auren-sci",
+        "rw": False,
+    },
+]
+
+
+def validate_v4_policy(policy):
+    """Admit only v4 pins, then inherit every unchanged v3 common guard."""
+    require(policy["schema_version"] == V4_POLICY)
+    require(policy["source_sha"] == V4_SOURCE and policy["image_id"] == V4_IMAGE)
+    require(policy["configuration_sha256"] == V4_CONFIG and policy["runtime_profile"] == V4_PROFILE)
+    require(policy["mounts"] == V4_MOUNTS and all(type(m["rw"]) is bool for m in policy["mounts"]))
+    # Only identities just checked above are substituted for shared validation.
+    # Actual v4 evidence is never relabelled or returned as a v3 observation.
+    validate_v3_policy(
+        {
+            **policy,
+            "schema_version": V3_POLICY,
+            "source_sha": V3_SOURCE,
+            "image_id": V3_IMAGE,
+            "configuration_sha256": V3_CONFIG,
+            "runtime_profile": V3_PROFILE,
+            "mounts": V3_MOUNTS,
+        }
+    )
+    return policy
+
+
 def validate_v3_policy(policy):
     require(set(policy) == POLICY_KEYS | V3_EXTRA)
     require(policy["schema_version"] == V3_POLICY)
@@ -274,13 +321,18 @@ def strict_admin_json(path):
 
 def attest_files(policy):
     """Only the two fixed Docker volume roots; no request-provided path or bytes."""
+    mounts, profile = (
+        (V4_MOUNTS, V4_PROFILE)
+        if policy.get("schema_version") == V4_POLICY
+        else (V3_MOUNTS, V3_PROFILE)
+    )
     result = {}
     with ExitStack() as stack:
         all_bindings, checks = [], []
         for key, mount, leaf, uid, mode, digest in [
             (
                 "configuration",
-                V3_MOUNTS[1],
+                mounts[1],
                 "qa-config.json",
                 10001,
                 0o600,
@@ -288,11 +340,11 @@ def attest_files(policy):
             ),
             (
                 "runtime_profile",
-                V3_MOUNTS[2],
+                mounts[2],
                 "runtime-profile.json",
                 0,
                 0o440,
-                V3_PROFILE["profile_sha256"],
+                profile["profile_sha256"],
             ),
         ]:
             root = Path("/var/lib/docker/volumes") / mount["source"] / "_data"
@@ -413,6 +465,8 @@ def private_address(value):
 
 def validate_policy(policy):
     """Close the administrator input before any projection reaches SSH stdout."""
+    if isinstance(policy, dict) and policy.get("schema_version") == V4_POLICY:
+        return validate_v4_policy(policy)
     if isinstance(policy, dict) and policy.get("schema_version") == V3_POLICY:
         return validate_v3_policy(policy)
     require(
@@ -551,7 +605,7 @@ def project_runtime(policy, activation, container, writers, *, files=None):
     validate_policy(policy)
     state, host = container["State"], container["HostConfig"]
     require(container["Name"] == "/" + RESOURCE and state["Running"] is True)
-    v3 = policy.get("schema_version") == V3_POLICY
+    v3 = policy.get("schema_version") in {V3_POLICY, V4_POLICY}
     if v3:
         require("Health" in state and state["Health"] is None)
         require(container["Config"]["User"] == "10001:10001")
@@ -660,7 +714,11 @@ def collect(request):
     )
     require(
         request["schema_version"]
-        in {"qa-ovh-observation-request/2.0.0", "qa-ovh-observation-request/3.0.0"}
+        in {
+            "qa-ovh-observation-request/2.0.0",
+            "qa-ovh-observation-request/3.0.0",
+            "qa-ovh-observation-request/4.0.0",
+        }
         and request["resource"] == RESOURCE
     )
     require(
@@ -669,12 +727,19 @@ def collect(request):
             for k in ("nonce", "candidate_sha256")
         )
     )
-    v3 = request["schema_version"] == "qa-ovh-observation-request/3.0.0"
+    v3 = request["schema_version"] in {
+        "qa-ovh-observation-request/3.0.0",
+        "qa-ovh-observation-request/4.0.0",
+    }
     read_admin = strict_admin_json if v3 else admin_json
     policy = read_admin(POLICY)
     validate_policy(policy)
-    require((policy.get("schema_version") == V3_POLICY) is v3)
-    version = "3.0.0" if v3 else "2.0.0"
+    version = request["schema_version"].rsplit("/", 1)[1]
+    require(
+        policy.get("schema_version") == "qa-ovh-observation-policy/" + version
+        if v3
+        else policy.get("schema_version") not in {V3_POLICY, V4_POLICY}
+    )
     require(request["environment_id"] == policy["environment_id"])
     fields = (
         "Privileged",

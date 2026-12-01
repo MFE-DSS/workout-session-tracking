@@ -221,7 +221,10 @@ def test_qa_loaded_file_preserves_existing_default_server_order(late_site):
         "legacy_first",
     ],
 )
-def test_v3_collect_acquires_fixed_evidence_and_rejects_stale_authorities(monkeypatch, damage):
+@pytest.mark.parametrize("generation", [3, 4])
+def test_v3_collect_acquires_fixed_evidence_and_rejects_stale_authorities(
+    generation, monkeypatch, damage
+):
     """Real collector control flow; external host/ACL acquisition is simulated."""
     import json
     from pathlib import Path
@@ -229,7 +232,7 @@ def test_v3_collect_acquires_fixed_evidence_and_rejects_stale_authorities(monkey
     from deploy.qa import observe_ovh as collector
     from tests.test_qa_delivery_ovh_observation import v3_runtime_fixture
 
-    p, q, r, c, activation = v3_runtime_fixture()
+    p, q, r, c, activation = v3_runtime_fixture(generation)
     _, nc, n, ir, qr = network_fixture()
     c["NetworkSettings"] = nc["NetworkSettings"] | {"Ports": {"8080/tcp": None}}
     config = (
@@ -300,7 +303,36 @@ def test_v3_collect_acquires_fixed_evidence_and_rejects_stale_authorities(monkey
     monkeypatch.setattr(collector, "admin_json", admin)
     monkeypatch.setattr(collector, "strict_admin_json", strict)
     monkeypatch.setattr(collector, "fixed_read", fixed)
-    monkeypatch.setattr(collector, "attest_files", lambda policy: r["files"])
+
+    def directories(path, stack, terminal=None):
+        # Host root ownership is external; exercise attest_files itself.
+        expected = {
+            Path("/var/lib/docker/volumes") / p["mounts"][1]["source"] / "_data": "configuration",
+            Path("/var/lib/docker/volumes") / p["mounts"][2]["source"] / "_data": "runtime_profile",
+        }
+        key = expected[path]
+        parents = deepcopy(r["files"][key]["parents"])
+        assert terminal == parents[-1]
+        return key, parents, []
+
+    def pinned_read(parent, name, digest, uid, gid, mode, **kwargs):
+        expected = r["files"][parent]
+        assert (digest, uid, gid, mode) == (
+            expected["sha256"],
+            expected["uid"],
+            expected["gid"],
+            expected["mode"],
+        )
+        assert name == ("qa-config.json" if parent == "configuration" else "runtime-profile.json")
+        body = {
+            "source_sha": p["source_sha"],
+            "environment_id": p["environment_id"],
+            "muscle_observed_load_runtime": p["runtime_profile"],
+        }
+        return json.dumps(body).encode(), {k: v for k, v in expected.items() if k != "parents"}
+
+    monkeypatch.setattr(collector, "_trusted_directories", directories)
+    monkeypatch.setattr(collector, "read_pinned_file", pinned_read)
     monkeypatch.setattr(
         collector,
         "process_identity",
@@ -312,9 +344,12 @@ def test_v3_collect_acquires_fixed_evidence_and_rejects_stale_authorities(monkey
             collector.collect(q)
     else:
         result = collector.collect(q)
-        assert result["schema_version"] == "qa-ovh-observation/3.0.0"
+        assert result["schema_version"] == f"qa-ovh-observation/{generation}.0.0"
         assert result["docker_health"] is None and "health" not in result
         assert result["files"] == r["files"] and result["nonce"] == q["nonce"]
+        from tools.qa_delivery.ovh_observation import validate_observation
+
+        assert validate_observation(result, q, p, p["image_id"]) == result
         assert len(calls) == 6 and len(json.dumps(result).encode()) <= 65536
         if damage is None:
             identities["workers"][0]["start_ticks"] += 1
@@ -372,17 +407,18 @@ def test_trusted_directory_walk_rejects_writable_or_unowned_ancestry(tmp_path, m
 @pytest.mark.parametrize(
     "damage", [None, "descriptor", "source", "file_digest", "parent", "traversal", "between_leaves"]
 )
+@pytest.mark.parametrize("generation", [3, 4])
 def test_v3_file_attestation_reads_bounded_bytes_and_discloses_metadata_only(
-    tmp_path, monkeypatch, damage
+    generation, tmp_path, monkeypatch, damage
 ):
     """Real leaf FDs and bytes; trusted fixed root ownership is a test seam."""
     import json
     import os
 
     from deploy.qa import observe_ovh as collector
-    from tests.test_qa_delivery_ovh_observation import v3_fixture
+    from tests.test_qa_delivery_ovh_observation import v3_fixture, v4_fixture
 
-    p, _, r = v3_fixture()
+    p, _, r = (v3_fixture if generation == 3 else v4_fixture)()
     config = {
         "source_sha": p["source_sha"],
         "environment_id": p["environment_id"],
@@ -401,7 +437,7 @@ def test_v3_file_attestation_reads_bounded_bytes_and_discloses_metadata_only(
     p["configuration_sha256"] = hashlib.sha256(config_bytes).hexdigest()
     if damage == "file_digest":
         p["configuration_sha256"] = "a" * 64
-    monkeypatch.setattr(collector, "V3_PROFILE", p["runtime_profile"])
+    monkeypatch.setattr(collector, f"V{generation}_PROFILE", p["runtime_profile"])
     roots = []
     for i, (leaf, data) in enumerate(
         [("qa-config.json", config_bytes), ("runtime-profile.json", profile)]
@@ -427,10 +463,7 @@ def test_v3_file_attestation_reads_bounded_bytes_and_discloses_metadata_only(
 
     def directories(path, stack, terminal=None):
         index = 0 if "config" in path.parts[-2] else 1
-        assert (
-            str(path)
-            == "/var/lib/docker/volumes/" + collector.V3_MOUNTS[index + 1]["source"] + "/_data"
-        )
+        assert str(path) == "/var/lib/docker/volumes/" + p["mounts"][index + 1]["source"] + "/_data"
         fd = os.open(roots[index], os.O_RDONLY | os.O_DIRECTORY)
         stack.callback(os.close, fd)
         parents = deepcopy(

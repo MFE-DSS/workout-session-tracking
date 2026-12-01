@@ -1,0 +1,11 @@
+{
+  "reference": "FENETRE_QA_ATTEST_01_ONE_TEST_GO_20261201",
+  "operator_answer": "oui go",
+  "recorded_at": "2026-12-01T13:06:20.259796+00:00",
+  "scope_file_sha256": "f58f414d1f50aad95410c52c9564185589eff559ecc13609bf02f2466a7acb9c",
+  "patch_sha256": "40701fa056c1d72451a574c5d4de2cd794b03f8d4ec6abe800ed1a7aee13c11e",
+  "additional_test_file": "tests/test_train1d_epistemic_convergence.py",
+  "original_four_files_and_exclusions_preserved": true,
+  "standing_merge": "GOV-MERGE-01",
+  "operational_apply": false
+}
