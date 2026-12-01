@@ -33,11 +33,40 @@ features:
     api: "muscle-observed-load/1.0.0 ; Bearer, X-Auren-Muscle-Observed-Load-Contract et no-store"
     data: [workout_sessions, session_exercises, set_logs, first_plan_execution_bindings, first_plan_evaluations, first_plan_set_observations, first_plan_runtime_authorities]
     user_actions: [consulter les faits documentés, consulter la provenance et les limites]
-    native_destination: "PROGRÈS — consommateur natif non implémenté, aucune parité qualifiée"
+    native_destination: "MISSION → Travail documenté — instrument natif"
     status: REWRITE_NATIVE
     dependencies: [SCI-READINESS-01, qualification Linux, admission DATA et OPS distinctes]
     visual_assets: []
     migration_risk: "Lecture bornée et fail-closed ; aucune récupération physiologique, aucun moteur de recommandation, aucun writer"
+    traceability:
+      schema_version: capability-trace/1.0.0
+      references:
+      - kind: product
+        path: docs/strategy/AUREN_MANIFESTO_V1.md
+      - kind: spec
+        path: openspec/specs/science/documented-muscular-exposure/spec.md
+      - kind: spec
+        path: openspec/specs/muscle-resource-instrument/spec.md
+      - kind: spec
+        path: openspec/specs/mobile/owner-consultation-window/spec.md
+      - kind: contract
+        path: app/services/muscle_observed_load/contracts.py
+        contract_version: muscle-observed-load/1.0.0
+      - kind: admission
+        path: docs/science/sci-readiness-01/ADMISSION.md
+      - kind: change
+        path: openspec/changes/archive/2026-11-29-da-readiness-01-instrument/proposal.md
+      - kind: source
+        path: app/services/muscle_observed_load/projection.py
+      - kind: source
+        path: clients/mobile/src/ui/muscleWork/MuscleWorkHost.tsx
+      - kind: source
+        path: docs/design/da-readiness-01/native/decision-20261129/SOURCE_EVIDENCE.json
+      - kind: test
+        path: tests/test_mobile_muscle_observed_load.py
+      - kind: test
+        path: clients/mobile/src/sync/muscleObservedLoadConnectedApp.test.ts
+      receipts_ref: docs/pilot/da-readiness-01/TRACE_RECEIPTS.json
 
   - id: manual-nutrition-core
     feature: Journal nutritionnel manuel et cibles déclarées

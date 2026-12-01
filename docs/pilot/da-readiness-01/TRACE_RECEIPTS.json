@@ -1,0 +1,109 @@
+{
+  "schema_version": "capability-receipts/1.0.0",
+  "capability_id": "documented-muscle-exposure",
+  "receipts": [
+    {
+      "id": "code-20261129",
+      "axis": "code",
+      "target": "native-consumer",
+      "state": "MERGED",
+      "supersedes": null,
+      "declared_sha": "87f503ce338a3cebabf3cc098874d608b3c07b4e",
+      "observation": {
+        "observed_sha": "87f503ce338a3cebabf3cc098874d608b3c07b4e",
+        "attestation_scope": "CODE_MERGE",
+        "source_ref": "docs/pilot/da-readiness-01/CLOSEOUT.md",
+        "source_sha256": "0ad2b794f4058a16f4e631406e398f658b7fbe026e98e4afe97aa78ef65b6bea"
+      },
+      "authorization_refs": [],
+      "reason": null
+    },
+    {
+      "id": "native-reported-20261129",
+      "axis": "qualification",
+      "target": "android-local-scoped",
+      "state": "HOLD",
+      "supersedes": null,
+      "declared_sha": null,
+      "observation": null,
+      "authorization_refs": [],
+      "reason": "NO_APPLICABLE_PUBLIC_EVIDENCE"
+    },
+    {
+      "id": "pixels-parent-20261129",
+      "axis": "authorization",
+      "target": "pixels",
+      "state": "RECORDED_SCOPED",
+      "supersedes": null,
+      "declared_sha": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+      "observation": {
+        "observed_sha": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+        "attestation_scope": "HUMAN_DECISION",
+        "source_ref": "docs/design/da-readiness-01/native/decision-20261129/OPERATOR_PIXEL_ACCEPTANCE.json",
+        "source_sha256": "c07e8e93425566302f2caac9e364ec8893bf9a0b77379dc27ded028f835cbb68"
+      },
+      "authorization_refs": [],
+      "reason": null
+    },
+    {
+      "id": "build-native-parent-20261129",
+      "axis": "authorization",
+      "target": "build",
+      "state": "RECORDED_SCOPED",
+      "supersedes": null,
+      "declared_sha": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+      "observation": {
+        "observed_sha": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+        "attestation_scope": "HUMAN_DECISION",
+        "source_ref": "openspec/changes/archive/2026-11-29-da-readiness-01-instrument/NATIVE_AUTHORIZATION.md",
+        "source_sha256": "0be8ed370de66b4b702dac9d15588fcbc3bd38d8f1240a3fbd963f5e99fc1712"
+      },
+      "authorization_refs": [],
+      "reason": null
+    },
+    {
+      "id": "qa-20261201",
+      "axis": "qa",
+      "target": "qa-backend",
+      "state": "HOLD",
+      "supersedes": null,
+      "declared_sha": "0d3f9fdc41c31e3071309b448108d106d777892a",
+      "observation": null,
+      "authorization_refs": [],
+      "reason": "NO_APPLICABLE_PUBLIC_EVIDENCE"
+    },
+    {
+      "id": "installation-20261201",
+      "axis": "installation",
+      "target": "android-qa",
+      "state": "UNKNOWN",
+      "supersedes": null,
+      "declared_sha": null,
+      "observation": null,
+      "authorization_refs": [],
+      "reason": null
+    },
+    {
+      "id": "release-20261201",
+      "axis": "authorization",
+      "target": "qa-release",
+      "state": "HOLD",
+      "supersedes": null,
+      "declared_sha": null,
+      "observation": null,
+      "authorization_refs": [],
+      "reason": "NO_APPLICABLE_PUBLIC_EVIDENCE"
+    },
+    {
+      "id": "data-20261201",
+      "axis": "authorization",
+      "target": "data",
+      "state": "HOLD",
+      "supersedes": null,
+      "declared_sha": null,
+      "observation": null,
+      "authorization_refs": [],
+      "reason": "NO_APPLICABLE_PUBLIC_EVIDENCE"
+    }
+  ]
+}
