@@ -1165,4 +1165,6 @@ CI PR46290407656 et quatre checks obligatoires canoniques46292120317 success :91
 
 ### FENETRE-QA-ATTEST-01 — GO BUILD1décembre2026
 
-[Change](../../openspec/changes/fenetre-qa-attest-01/proposal.md), [acte](../../openspec/changes/fenetre-qa-attest-01/AUTHORIZATION.json). v4 additif fermé au tuple source0d3f9fd/imageb1163487, configuration898f5247/profil45dfe615 et montages exacts. v2/v3 inchangés ; aucun apply opérationnel OVH, science, image ou APK/OTA/DATA. Livraison et CI restent à exécuter.
+[Change](../../openspec/changes/archive/2026-12-01-fenetre-qa-attest-01/proposal.md), [acte](../../openspec/changes/archive/2026-12-01-fenetre-qa-attest-01/AUTHORIZATION.json). v4 additif fermé au tuple source0d3f9fd/imageb1163487, configuration898f5247/profil45dfe615 et montages exacts. v2/v3 inchangés ; aucun apply opérationnel OVH, science, image ou APK/OTA/DATA. Code fusionné et CI PR vérifiée ; contrôles canoniques et clôture documentaire restent suivis par le reçu final.
+
+FENETRE-QA-ATTEST-01 : codePR476 HEAD694e4260326c5d627b84b0acc6e875bac08b2de5, mergee2cc0931bde63837ce01ab45054a5301a19ee9fb ; CI PR46655870313 SUCCESS11jobs,9382backend/3SKIP,1695mobiles+TS,77visuels,SonarPRgateOK/0nouvelleissue. Extensiond’unseultest autorisée ; aucune modification produit hors deuxvalidateurs. ArchiveCLI1décembre2026 ; CIcanonique46659399952 etpublication/CI/nettoyage ducloseout suivis par reçu final, sans succès anticipé. OPSresteNONAUTORISÉ.
