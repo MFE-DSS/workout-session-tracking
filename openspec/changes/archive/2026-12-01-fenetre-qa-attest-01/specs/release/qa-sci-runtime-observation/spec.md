@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Admit only the exact version-four operational tuple
-The observer client and host collector SHALL support policy/request/observation4.0.0 exclusively for the source, image, configuration, profile and three mounts pinned in BUILD_AMENDMENT.md. All version-three file, resource, identity, network, freshness and independent HTTPS guards SHALL apply unchanged. v2 and v3 SHALL retain their complete policies, refusals and rollback usability.
+The observer client and host collector SHALL support policy/request/observation4.0.0 exclusively for the source, image, configuration, profile and three mounts pinned in FENETRE-QA-ATTEST-01 BUILD_AMENDMENT.md. All version-three file, resource, identity, network, freshness and independent HTTPS guards SHALL apply unchanged. v2 and v3 SHALL retain their complete policies, refusals and rollback usability.
 
 #### Scenario: Exact prospective version-four synthetic proof
 - **WHEN** a synthetic paired collector/client proof matches every closed v4 authority and independent check
