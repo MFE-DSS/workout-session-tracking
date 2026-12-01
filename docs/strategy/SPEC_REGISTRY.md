@@ -1171,4 +1171,4 @@ FENETRE-QA-ATTEST-01 : codePR476 HEAD694e4260326c5d627b84b0acc6e875bac08b2de5, m
 
 ### GOV-TRACE-01 — traçabilité optionnelle du pilote
 
-GO BUILD1décembre2026 enregistré dans [l’acte du change](../../openspec/changes/gov-trace-01/BUILD_AUTHORIZATION.json). [Scope](../governance/gov-trace-01/BUILD_SCOPE.md). État courant du seul pilote [dérivé par le renderer](../../openspec/specs/mobile/feature-migration-map/inventory.md#documented-muscle-exposure), sans copie de statut ici. Validation structurelle seulement ; aucune admission OPS/DATA/release.
+GO BUILD1décembre2026 enregistré dans [l’acte du change](../../openspec/changes/archive/2026-12-01-gov-trace-01/BUILD_AUTHORIZATION.json). [Scope](../governance/gov-trace-01/BUILD_SCOPE.md). État courant du seul pilote [dérivé par le renderer](../../openspec/specs/mobile/feature-migration-map/inventory.md#documented-muscle-exposure), sans copie de statut ici. Validation structurelle seulement ; aucune admission OPS/DATA/release.
