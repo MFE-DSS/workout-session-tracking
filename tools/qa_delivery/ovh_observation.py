@@ -87,6 +87,53 @@ V3_MOUNTS = [
 ]
 
 
+V4_POLICY = "qa-ovh-observation-policy/4.0.0"
+V4_SOURCE = "0d3f9fdc41c31e3071309b448108d106d777892a"
+V4_IMAGE = "sha256:b1163487638da5c57e1968be80eb285c017b38e0a46daeaa5abd68d65e9aee08"
+V4_CONFIG = "898f5247e924228ebf219ff061f0adec5ed8beb01e9c0935fdab91f8394485d0"
+V4_PROFILE = {
+    "profile_file": "/etc/auren-sci/runtime-profile.json",
+    "profile_sha256": "45dfe6151c76036ac639a8df35e539096b2de7683654e1510265f2144f0706bc",
+}
+V4_MOUNTS = [
+    V3_MOUNTS[0],
+    {
+        "type": "volume",
+        "source": "auren-fenetre01-qa-20261201-config",
+        "destination": "/etc/secrets",
+        "rw": False,
+    },
+    {
+        "type": "volume",
+        "source": "auren-fenetre01-qa-20261201-profile",
+        "destination": "/etc/auren-sci",
+        "rw": False,
+    },
+]
+
+
+def validate_v4_policy(policy):
+    """Admit only v4 pins, then inherit every unchanged v3 common guard."""
+    require(policy["schema_version"] == V4_POLICY)
+    require(policy["source_sha"] == V4_SOURCE and policy["image_id"] == V4_IMAGE)
+    require(policy["configuration_sha256"] == V4_CONFIG and policy["runtime_profile"] == V4_PROFILE)
+    require(policy["mounts"] == V4_MOUNTS and all(type(m["rw"]) is bool for m in policy["mounts"]))
+    # Only identities just checked above are substituted for shared validation.
+    # Actual v4 evidence is never relabelled or returned as a v3 observation.
+    validate_v3_policy(
+        {
+            **policy,
+            "schema_version": V3_POLICY,
+            "source_sha": V3_SOURCE,
+            "image_id": V3_IMAGE,
+            "configuration_sha256": V3_CONFIG,
+            "runtime_profile": V3_PROFILE,
+            "mounts": V3_MOUNTS,
+        }
+    )
+    return policy
+
+
 def validate_v3_policy(policy):
     require(set(policy) == POLICY_KEYS | V3_EXTRA)
     require(policy["schema_version"] == V3_POLICY)
@@ -157,6 +204,8 @@ def _hex(value, size=64):
 
 
 def validate_policy(policy):
+    if isinstance(policy, dict) and policy.get("schema_version") == V4_POLICY:
+        return validate_v4_policy(policy)
     if isinstance(policy, dict) and policy.get("schema_version") == V3_POLICY:
         return validate_v3_policy(policy)
     require(isinstance(policy, dict) and set(policy) == POLICY_KEYS)
@@ -212,7 +261,11 @@ def validate_request(request):
     require(isinstance(request, dict) and set(request) == REQUEST_KEYS)
     require(
         request["schema_version"]
-        in {"qa-ovh-observation-request/2.0.0", "qa-ovh-observation-request/3.0.0"}
+        in {
+            "qa-ovh-observation-request/2.0.0",
+            "qa-ovh-observation-request/3.0.0",
+            "qa-ovh-observation-request/4.0.0",
+        }
         and request["resource"] == RESOURCE
         and _hex(request["nonce"])
         and _hex(request["candidate_sha256"])
@@ -225,8 +278,8 @@ def validate_observation(record, request, policy, image_id, now=None):
     try:
         validate_request(request)
         validate_policy(policy)
-        v3 = policy.get("schema_version") == V3_POLICY
-        version = "3.0.0" if v3 else "2.0.0"
+        v3 = policy.get("schema_version") in {V3_POLICY, V4_POLICY}
+        version = policy["schema_version"].rsplit("/", 1)[1] if v3 else "2.0.0"
         keys = (
             OBSERVATION_KEYS
             if not v3
@@ -406,13 +459,18 @@ def observe_ovh(candidate, proof, client, ssh_runner=bounded_ssh, image_acquirer
         require(set(provider) == {"kind", "image_reference", "ssh", "policy"})
         require(provider["kind"] == "OVH" and target["provider"] == "OVH")
         policy = validate_policy(provider["policy"])
-        v3 = policy.get("schema_version") == V3_POLICY
-        if (
-            target["source_sha"] == V3_SOURCE
-            or target["configuration_sha256"] == V3_CONFIG
-            or target["deployment_reference"] == "ovh:auren-qa-rel03/" + V3_IMAGE
-        ):
-            require(v3)
+        v3 = policy.get("schema_version") in {V3_POLICY, V4_POLICY}
+        contract_version = policy["schema_version"].rsplit("/", 1)[1] if v3 else "2.0.0"
+        for closed_policy, source, config, image in [
+            (V3_POLICY, V3_SOURCE, V3_CONFIG, V3_IMAGE),
+            (V4_POLICY, V4_SOURCE, V4_CONFIG, V4_IMAGE),
+        ]:
+            if (
+                target["source_sha"] == source
+                or target["configuration_sha256"] == config
+                or target["deployment_reference"] == "ovh:auren-qa-rel03/" + image
+            ):
+                require(policy.get("schema_version") == closed_policy)
         require(
             provider["ssh"]["host"] == policy["peer_ip"]
             and target["url"] == ORIGIN
@@ -433,7 +491,7 @@ def observe_ovh(candidate, proof, client, ssh_runner=bounded_ssh, image_acquirer
 
         def observe():
             request = {
-                "schema_version": "qa-ovh-observation-request/" + ("3.0.0" if v3 else "2.0.0"),
+                "schema_version": "qa-ovh-observation-request/" + contract_version,
                 "nonce": os.urandom(32).hex(),
                 "candidate_sha256": digest(candidate),
                 "environment_id": target["environment_id"],
@@ -498,7 +556,7 @@ def observe_ovh(candidate, proof, client, ssh_runner=bounded_ssh, image_acquirer
                 validate_observation(
                     record,
                     {
-                        "schema_version": "qa-ovh-observation-request/3.0.0",
+                        "schema_version": "qa-ovh-observation-request/" + contract_version,
                         "nonce": record["nonce"],
                         "candidate_sha256": digest(candidate),
                         "environment_id": policy["environment_id"],

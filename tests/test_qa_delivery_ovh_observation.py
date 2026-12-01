@@ -136,8 +136,32 @@ def v3_fixture():
     return p, q, r
 
 
-def v3_runtime_fixture():
+def v4_fixture():
+    """Closed prospective v4 fixture; this is not live deployment evidence."""
     p, q, r = v3_fixture()
+    p.update(
+        schema_version="qa-ovh-observation-policy/4.0.0",
+        source_sha="0d3f9fdc41c31e3071309b448108d106d777892a",
+        image_id="sha256:b1163487638da5c57e1968be80eb285c017b38e0a46daeaa5abd68d65e9aee08",
+        configuration_sha256="898f5247e924228ebf219ff061f0adec5ed8beb01e9c0935fdab91f8394485d0",
+        runtime_profile={
+            "profile_file": "/etc/auren-sci/runtime-profile.json",
+            "profile_sha256": "45dfe6151c76036ac639a8df35e539096b2de7683654e1510265f2144f0706bc",
+        },
+    )
+    p["mounts"][1]["source"] = "auren-fenetre01-qa-20261201-config"
+    p["mounts"][2]["source"] = "auren-fenetre01-qa-20261201-profile"
+    q["schema_version"] = "qa-ovh-observation-request/4.0.0"
+    for key in ("source_sha", "image_id", "configuration_sha256", "runtime_profile", "mounts"):
+        r[key] = deepcopy(p[key])
+    r["schema_version"] = "qa-ovh-observation/4.0.0"
+    r["files"]["configuration"]["sha256"] = p["configuration_sha256"]
+    r["files"]["runtime_profile"]["sha256"] = p["runtime_profile"]["profile_sha256"]
+    return p, q, r
+
+
+def v3_runtime_fixture(generation=3):
+    p, q, r = (v3_fixture if generation == 3 else v4_fixture)()
     host = {
         "Privileged": False,
         "ReadonlyRootfs": True,
@@ -198,10 +222,11 @@ def v3_runtime_fixture():
     return p, q, r, container, activation
 
 
-def test_v3_collector_projects_absence_and_pinned_files_without_secret_values():
+@pytest.mark.parametrize("generation", [3, 4])
+def test_v3_collector_projects_absence_and_pinned_files_without_secret_values(generation):
     from deploy.qa.observe_ovh import project_runtime
 
-    p, _, r, c, a = v3_runtime_fixture()
+    p, _, r, c, a = v3_runtime_fixture(generation)
     c["Config"]["NEVER_EMIT"] = "SYNTHETIC_SENTINEL_PRIVATE_VALUE"
     result = project_runtime(p, a, c, [c["Id"][:12]], files=r["files"])
     assert result["docker_health"] is None and "health" not in result
@@ -227,10 +252,11 @@ def test_v3_collector_projects_absence_and_pinned_files_without_secret_values():
         "activation",
     ],
 )
-def test_v3_collector_refuses_runtime_or_file_divergence(damage):
+@pytest.mark.parametrize("generation", [3, 4])
+def test_v3_collector_refuses_runtime_or_file_divergence(generation, damage):
     from deploy.qa.observe_ovh import project_runtime
 
-    p, _, r, c, a = v3_runtime_fixture()
+    p, _, r, c, a = v3_runtime_fixture(generation)
     if damage in {"unhealthy", "starting"}:
         c["State"]["Health"] = {"Status": damage}
     elif damage == "missing_health":
@@ -255,10 +281,11 @@ def test_v3_collector_refuses_runtime_or_file_divergence(damage):
         project_runtime(p, a, c, [c["Id"][:12]], files=r["files"])
 
 
-def test_v3_missing_file_authority_never_projects_success():
+@pytest.mark.parametrize("generation", [3, 4])
+def test_v3_missing_file_authority_never_projects_success(generation):
     from deploy.qa.observe_ovh import project_runtime
 
-    p, _, _, c, a = v3_runtime_fixture()
+    p, _, _, c, a = v3_runtime_fixture(generation)
     with pytest.raises(ValueError):
         project_runtime(p, a, c, [c["Id"][:12]])
 
@@ -359,11 +386,12 @@ def test_failed_file_reads_close_their_fds(tmp_path, monkeypatch):
         os.close(parent)
 
 
-def test_v3_admits_pinned_profile_without_inventing_docker_health():
+@pytest.mark.parametrize("generation", [3, 4])
+def test_v3_admits_pinned_profile_without_inventing_docker_health(generation):
     from deploy.qa.observe_ovh import validate_policy as collector_policy
     from tools.qa_delivery.ovh_observation import validate_observation, validate_policy
 
-    p, q, r = v3_fixture()
+    p, q, r = (v3_fixture if generation == 3 else v4_fixture)()
     assert validate_policy(p) == p
     collector_policy(p)
     assert (
@@ -394,11 +422,12 @@ def test_v3_admits_pinned_profile_without_inventing_docker_health():
         "pids",
     ],
 )
-def test_v3_policy_refuses_unadmitted_topology_or_authority(damage):
+@pytest.mark.parametrize("generation", [3, 4])
+def test_v3_policy_refuses_unadmitted_topology_or_authority(generation, damage):
     from deploy.qa.observe_ovh import validate_policy as collector_policy
     from tools.qa_delivery.ovh_observation import validate_policy
 
-    p, _, _ = v3_fixture()
+    p, _, _ = (v3_fixture if generation == 3 else v4_fixture)()
     if damage == "extra":
         p["unknown"] = "SYNTHETIC_SENTINEL_NEVER_EMIT"
     elif damage == "version":
@@ -455,10 +484,11 @@ def test_v3_policy_refuses_unadmitted_topology_or_authority(damage):
         "swap",
     ],
 )
-def test_v3_observation_refuses_partial_or_misbound_evidence(damage):
+@pytest.mark.parametrize("generation", [3, 4])
+def test_v3_observation_refuses_partial_or_misbound_evidence(generation, damage):
     from tools.qa_delivery.ovh_observation import validate_observation
 
-    p, q, r = v3_fixture()
+    p, q, r = (v3_fixture if generation == 3 else v4_fixture)()
     if damage in {"unhealthy", "starting", "healthy"}:
         r["docker_health"] = {"Status": damage}
     elif damage == "missing_health":
@@ -517,7 +547,10 @@ def test_v3_observation_refuses_partial_or_misbound_evidence(damage):
         "image",
     ],
 )
-def test_v3_requires_independent_https_and_stable_operational_readback(damage, monkeypatch):
+@pytest.mark.parametrize("generation", [3, 4])
+def test_v3_requires_independent_https_and_stable_operational_readback(
+    generation, damage, monkeypatch
+):
     from datetime import timedelta
 
     from test_qa_delivery_releases import candidate
@@ -533,7 +566,7 @@ def test_v3_requires_independent_https_and_stable_operational_readback(damage, m
             return current[0]
 
     monkeypatch.setattr(client, "datetime", Clock)
-    p, _, r = v3_fixture()
+    p, _, r = (v3_fixture if generation == 3 else v4_fixture)()
     c = candidate()
     c["target"] = {
         "provider": "OVH",
@@ -615,7 +648,7 @@ def test_v3_requires_independent_https_and_stable_operational_readback(damage, m
         return httpx.Response(200, json=body, extensions={"network_stream": Network()})
 
     def ssh(_, request):
-        assert request["schema_version"] == "qa-ovh-observation-request/3.0.0"
+        assert request["schema_version"] == f"qa-ovh-observation-request/{generation}.0.0"
         calls.append("ssh")
         result = deepcopy(r)
         result.update(
@@ -998,10 +1031,11 @@ def test_acl_inspection_unavailable_refuses_instead_of_assuming_safe(tmp_path, m
 @pytest.mark.parametrize(
     "field", ["uid", "gid", "memory_bytes", "memory_swap_bytes", "nano_cpus", "pids_limit"]
 )
-def test_v3_rejects_numeric_coercion_in_host_record(field):
+@pytest.mark.parametrize("generation", [3, 4])
+def test_v3_rejects_numeric_coercion_in_host_record(generation, field):
     from tools.qa_delivery.ovh_observation import validate_observation
 
-    p, q, r = v3_fixture()
+    p, q, r = (v3_fixture if generation == 3 else v4_fixture)()
     r[field] = float(r[field])
     with pytest.raises(ValueError):
         validate_observation(
@@ -1009,13 +1043,14 @@ def test_v3_rejects_numeric_coercion_in_host_record(field):
         )
 
 
-def test_reconciled_candidate_cannot_downgrade_to_v2_before_acquisition():
+@pytest.mark.parametrize("generation", [3, 4])
+def test_reconciled_candidate_cannot_downgrade_to_v2_before_acquisition(generation):
     from test_qa_delivery_releases import candidate
 
     from tools.qa_delivery.ovh_observation import observe_ovh
 
     p, _, _ = fixture()
-    v3, _, _ = v3_fixture()
+    v3, _, _ = (v3_fixture if generation == 3 else v4_fixture)()
     c = candidate()
     c["target"] = {
         "provider": "OVH",
@@ -1042,3 +1077,83 @@ def test_reconciled_candidate_cannot_downgrade_to_v2_before_acquisition():
 
     with pytest.raises(ValueError, match="qa_ovh_target"):
         observe_ovh(c, proof, None, forbidden, forbidden)
+
+
+@pytest.mark.parametrize("field", ["source_sha", "configuration_sha256", "deployment_reference"])
+@pytest.mark.parametrize("older", [2, 3])
+def test_v4_any_pinned_identity_forbids_downgrade_before_acquisition(field, older):
+    from test_qa_delivery_releases import candidate
+
+    from tools.qa_delivery.ovh_observation import observe_ovh
+
+    p, _, _ = (fixture if older == 2 else v3_fixture)()
+    v4, _, _ = v4_fixture()
+    c = candidate()
+    c["target"] = {
+        "provider": "OVH",
+        "url": p["origin"],
+        "environment_id": p["environment_id"],
+        "feature_profiles": p["feature_profiles"],
+        "source_sha": "1" * 40,
+        "configuration_sha256": p["configuration_sha256"],
+        "deployment_reference": "ovh:auren-qa-rel03/sha256:" + "1" * 64,
+    }
+    c["target"][field] = (
+        "ovh:auren-qa-rel03/" + v4["image_id"] if field == "deployment_reference" else v4[field]
+    )
+    proof = {
+        "provider": {
+            "kind": "OVH",
+            "policy": p,
+            "image_reference": {},
+            "ssh": {"host": p["peer_ip"]},
+        },
+        "version": {},
+    }
+
+    def forbidden(*_):
+        raise AssertionError("closed v4 identity downgraded before acquisition")
+
+    with pytest.raises(ValueError, match="qa_ovh_target"):
+        observe_ovh(c, proof, None, forbidden, forbidden)
+
+
+@pytest.mark.parametrize("generation", [3, 4])
+@pytest.mark.parametrize("request_version,record_version", [(2, 3), (3, 4), (4, 3), (4, 2)])
+def test_pinned_observation_requires_matching_versions(generation, request_version, record_version):
+    from tools.qa_delivery.ovh_observation import validate_observation
+
+    p, q, r = (v3_fixture if generation == 3 else v4_fixture)()
+    q["schema_version"] = f"qa-ovh-observation-request/{request_version}.0.0"
+    r["schema_version"] = f"qa-ovh-observation/{record_version}.0.0"
+    with pytest.raises(ValueError):
+        validate_observation(
+            r, q, p, p["image_id"], now=datetime(2026, 11, 15, 12, 0, 20, tzinfo=UTC)
+        )
+
+
+def test_new_tuple_remains_refused_by_version_three_on_both_sides():
+    from deploy.qa.observe_ovh import validate_policy as collector
+    from tools.qa_delivery.ovh_observation import validate_policy as client
+
+    p, _, _ = v4_fixture()
+    p["schema_version"] = "qa-ovh-observation-policy/3.0.0"
+    for fn in (collector, client):
+        with pytest.raises(ValueError):
+            fn(p)
+
+
+@pytest.mark.parametrize("generation", [3, 4])
+def test_mount_enumeration_is_canonical_but_policy_order_remains_closed(generation):
+    from deploy.qa.observe_ovh import project_runtime
+    from deploy.qa.observe_ovh import validate_policy as collector
+    from tools.qa_delivery.ovh_observation import validate_policy as client
+
+    p, _, r, c, a = v3_runtime_fixture(generation)
+    c["Mounts"].reverse()
+    result = project_runtime(p, a, c, [c["Id"][:12]], files=r["files"])
+    assert result["mounts"] == p["mounts"]
+    p["mounts"].reverse()
+    for fn in (collector, client):
+        with pytest.raises(ValueError):
+            fn(p)
