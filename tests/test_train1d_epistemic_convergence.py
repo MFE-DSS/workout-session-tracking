@@ -30,6 +30,8 @@ import json
 import pathlib
 import re
 
+import pytest
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "app/templates"
 BASE = TEMPLATES / "base.html"
@@ -43,6 +45,18 @@ RULES_JSON = ROOT / "data/method_rules.json"
 COACH_URL = "/coach-report"
 SCIENCE_URL = "/science"
 PROFILE_URL = "/profile"
+
+# Preserve the original score guard; exempt only the actual registration field.
+MORPHOLOGY_COUNTER = re.compile(r"\d+\s*/\s*1[23]\b")
+REGISTRATION_DECEMBER_DATE = re.compile(
+    r"(<span>Inscrit le</span>\s*<b>)(?:0[1-9]|[12]\d|3[01])/12/(?!0000)\d{4}(</b>)"
+)
+
+
+def _morphology_counter_outside_registration_date(text: str):
+    return MORPHOLOGY_COUNTER.search(
+        REGISTRATION_DECEMBER_DATE.sub(r"\1Date d'inscription\2", text)
+    )
 
 
 def _uncommented_jinja(src: str) -> str:
@@ -306,7 +320,7 @@ def test_morphology_says_what_is_left_to_do_not_a_score(client):
     """
     r = client.get(PROFILE_URL)
     assert "/ 13 mesures" not in r.text
-    assert re.search(r"\d+\s*/\s*1[23]\b", r.text) is None, (
+    assert _morphology_counter_outside_registration_date(r.text) is None, (
         "un compteur de complétude corporelle est réapparu"
     )
 
@@ -384,3 +398,21 @@ def test_every_deep_link_into_science_targets_an_existing_rule(client):
             else:
                 assert target in sections, f"{path.name} → #{target}"
     assert found >= 3, f"seulement {found} lien(s) profond(s) — garde faible"
+
+
+@pytest.mark.parametrize("text,forbidden", [
+    ("<span>Inscrit le</span><b>01/12/2026</b>", False),
+    ("<span>Inscrit le</span><b>31/12/2026</b>", False),
+    ("<span>Inscrit le</span><b>12/12/2026</b>", False),
+    ("0 / 12 mesures", True),
+    ("0 / 13 mesures", True),
+    ("4/12", True),
+    ("7 / 13", True),
+    ("12 / 12", True),
+    ("Complétude : 7 / 13 / 2026", True),
+    ("Complétude : 7 / 12 / 2026", True),
+    ("<span>Inscrit le</span><b>07/13/2026</b>", True),
+    ("31/12/2026 hors du champ inscription", True),
+])
+def test_morphology_counter_guard_distinguishes_full_dates(text, forbidden):
+    assert bool(_morphology_counter_outside_registration_date(text)) is forbidden

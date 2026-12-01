@@ -27,3 +27,15 @@ Le finding d’acquisition v3 restée fixe est corrigé. RED additionnel14FAIL/2
 - REVIEW_GREEN.log: `496133a9b163487a4e29bfce422b6694063ac29c3226e044651eac10fcc74cf2`
 - BROAD_FINAL.log: `039185ef2f53375b53398ded97c7efa0a807bd732b6508a237cd1a37873b4fe3`
 - INDEPENDENT_REVIEW_FINAL.md: `dbb9f70a1ffac4bda6a609693885e07442860c7336806d442f1d97365da370db`
+
+## Extension CI autorisée
+La CI46637404451 HEAD5ff1e286 a échoué au shard3 : le test historique assimilait01/12 dans la date d’inscription01/12/2026 à un compteur. Même échec reproduit au parent0d sans v4. L’opérateur a autorisé ce seul fichier additionnel.
+RED initial4FAIL/30PASS ; GREEN34PASS. La revue a décelé que l’exception slash/année était trop générale : quatre contre-exemples supplémentaires RED4FAIL/8PASS. Correction dans le même test : regex d’origine conservée ; seule une date canonique de décembre dans le champ Inscrit le est retirée de l’analyse. GREEN38PASS, revue technique finale favorable ; sa source et les preuves initiales sont conservées. Aucune horloge/fixture/produit modifié. Les dates hors champ et compteurs12/13 suivis d’année restent refusés. La nouvelle CI et le broad final restent à réconcilier avant merge.
+
+## Final CI amendment local gate
+491 tests passent en14 lots séquentiels, tous avec sortie normale0 ; picRSS par lot 1446.2Mio. Les deux essais monoprocessus ayant imprimé487/491PASS puis restant en finalisation GC Python3.14 ont été interrompus143 et ne constituent pas une commandePASS. L’échantillon natif observe Py_FinalizeEx/finalize_modules/gc_collect_main, sans cause produit attribuée. Le périmètre est requalifié par lots bornés, pas par un contournement de fermeture. Aucun patch de runtime ni budgetSCI modifié.
+- DATE_AMENDMENT_RED.log: `8da3e8dca5072739a4c300387129061819ea4bce883e39bb542654c0b090171c`
+- DATE_REVIEW_RED.log: `88d1bbdc7456a2774c35d6208533b4f08880400ad3bcd06a6d860613f555cf53`
+- DATE_REVIEW_GREEN.log: `cda6374601f8af318a0a72d31d3981a41a1ee447a6b3dd5a0a71d20a2ed17f14`
+- DATE_COHORT_RESULTS.json: `819f6c6c723a87c21ee5a159ab9252667c76688aff0a0223b0014b7e219ce209`
+- INDEPENDENT_REVIEW_DATE_FINAL.md: `935ff773e04ae561105103bc06f8681bcaf0792c59461d9bca0b87f9b09c0b17`

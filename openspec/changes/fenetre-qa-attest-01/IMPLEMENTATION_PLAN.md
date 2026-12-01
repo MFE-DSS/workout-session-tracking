@@ -21,3 +21,6 @@ Consumes: canonical v2/v3 fixture/projection APIs. Produces: v4 policy/request/o
 - [ ] Canonical CI, archive and closeout; preserve hashes/RED/GREEN/review/OPS proposal and clean only this scope after ancestry checks.
 
 Pre-flight: Task1 produces version-bound observers; Task2 tests the exact same four-path HEAD. No remote runtime invocation required or authorized.
+
+## Amendement CI autorisé — date du1décembre2026
+Seul fichier additionnel : tests/test_train1d_epistemic_convergence.py. Ancienne garde regex confond la date01/12/2026 avec un compteur ; preuve CI et parent0d conservée. Ajouter huit témoins RED, appliquer le patch exact, module et broad ciblés, revue additionnelle puis CI du nouveau HEAD entier. Aucun autre fichier produit ni autorité opérationnelle ajoutée.
