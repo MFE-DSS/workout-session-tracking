@@ -45,21 +45,45 @@ def test_bounded_pipe_kills_waits_and_does_not_capture_unlimited_output():
     assert child.poll() is not None
 
 
-def test_wall_timeout_reaps_child_and_releases_slot():
-    m = module()
+def test_wall_timeout_reaps_child_and_releases_slot(worker_job, monkeypatch):
+    """The real 3s supervised timeout is distinct from injected SIGXCPU."""
+    import signal
     import time
+    from datetime import UTC, datetime
+    from types import SimpleNamespace
 
-    from app.services.muscle_observed_load.contracts import ObservedLoadReadError
+    from app.services.muscle_observed_load.contracts import ObservedLoadQuery, ObservedLoadReadError
 
-    child = subprocess.Popen(
-        [sys.executable, "-I", "-c", "import time;time.sleep(10)"],
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
-    )
+    m = module()
+    real_popen = subprocess.Popen
+    children = []
+
+    def child_factory(*args, **kwargs):
+        assert args[0][6] == "sqlite:///" + str(worker_job.db_path)
+        child = real_popen(
+            [sys.executable, "-I", "-c", "import time;time.sleep(10)"],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        )
+        children.append(child)
+        return child
+
+    monkeypatch.setattr(m.subprocess, "Popen", child_factory)
+    monkeypatch.setattr(m, "datetime", SimpleNamespace(
+        now=lambda _tz: datetime(2026, 11, 26, tzinfo=UTC)
+    ))
+    query = ObservedLoadQuery(datetime(2026, 11, 1, tzinfo=UTC), datetime(2026, 11, 25, tzinfo=UTC))
+    started = time.monotonic()
     with pytest.raises(ObservedLoadReadError):
-        m.collect_child(child, b"{}", max_bytes=1024, deadline=time.monotonic() + 0.1)
-    assert child.poll() is not None
+        m.read_owned_muscle_observed_load(
+            1, query, runtime_profile=("/synthetic/profile", "0" * 64),
+            database_url="sqlite:///" + str(worker_job.db_path),
+        )
+    assert time.monotonic() - started >= m.ReadLimits().wall_seconds
+    assert len(children) == 1
+    assert children[0].returncode == -signal.SIGKILL
+    assert children[0].poll() is not None
+    assert children[0].stdout.closed
+    assert children[0].stdin.closed
     assert m.WORKER_SLOT.acquire(blocking=False)
     m.WORKER_SLOT.release()
 
@@ -563,30 +587,40 @@ def test_worker_never_accepts_incomplete_output_write(worker_job, monkeypatch, f
     assert worker_job.run(output) != 0
 
 
-@pytest.mark.parametrize(
-    "fault", ["complete", "incomplete_json", "sigxcpu", "sigterm", "flush_after_dto"]
-)
-def test_parent_refuses_bad_child_output_reaps_and_releases_slot(
-    worker_job, tmp_path, monkeypatch, fault
-):
-    import signal
-    from datetime import UTC, datetime
-    from types import SimpleNamespace
-
-    from app.services.muscle_observed_load.contracts import ObservedLoadQuery, ObservedLoadReadError
-
-    assert worker_job.run() == 0
-    payload = tmp_path / "complete-response.json"
-    payload.write_bytes(worker_job.output.getvalue())
-    m = module()
-    real_popen = subprocess.Popen
-    children = []
-    worker = Path(__file__).resolve().parents[1] / "app/services/muscle_observed_load/worker.py"
-    code = r'''
-import hashlib, json, os, runpy, signal, sys
+@pytest.fixture
+def signal_child_code():
+    return r'''
+import hashlib, json, os, resource, runpy, signal, sys, time
 from pathlib import Path
-payload, fault, worker = sys.argv[1:]
+payload, fault, worker, phases = sys.argv[1:]
+trace = []
+def phase(name):
+    trace.append({'phase': name, 'at': time.monotonic()})
+    try:
+        Path(phases).write_text(json.dumps(trace))
+    except OSError:
+        pass  # An optional diagnostic failure must not change the injected fault.
+def core_pattern_kind():
+    try:
+        pattern = Path('/proc/sys/kernel/core_pattern').read_text().strip()
+    except OSError:
+        return 'unavailable'
+    if not pattern:
+        return 'empty'
+    if not pattern.startswith('|'):
+        return 'file'
+    collector = pattern[1:].split(maxsplit=1)[0] if pattern[1:].strip() else ''
+    return 'pipe_systemd_coredump' if Path(collector).name == 'systemd-coredump' else 'pipe_other'
+trace.append({
+    'phase': 'environment', 'at': time.monotonic(),
+    'python': list(sys.version_info[:3]), 'os': os.uname().sysname,
+    'core_limit': list(resource.getrlimit(resource.RLIMIT_CORE)),
+    'sigxcpu_disposition': int(signal.getsignal(signal.SIGXCPU)),
+    'core_pattern_kind': core_pattern_kind(),
+})
+phase('imports_complete')
 job = json.load(sys.stdin)
+phase("job_received")
 data = json.loads(Path(payload).read_bytes())
 data['owner_id'] = job['owner_id']
 data['as_of'] = job['as_of']
@@ -616,15 +650,107 @@ else:
     if fault == 'incomplete_json':
         raw = b'{"facts":'
     assert os.write(1, raw) == len(raw)
+    phase("output_written")
     if fault in ('sigxcpu', 'sigterm'):
+        phase("signal_requested")
         os.kill(os.getpid(), signal.SIGXCPU if fault == 'sigxcpu' else signal.SIGTERM)
 '''
 
+
+
+def assert_signal_child_cleanup(child, slot, expected):
+    # Inspect the supervisor's result, without wait()/poll() repairing its cleanup.
+    assert child.returncode is not None
+    assert child.stdout.closed
+    assert child.stdin.closed
+    assert slot.acquire(blocking=False)
+    slot.release()
+    assert child.returncode == expected
+
+
+class SignalProbeWarning(UserWarning):
+    """Only this bounded test telemetry is informational, even under -W error."""
+
+
+def report_signal_probe(evidence):
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("always", SignalProbeWarning)
+        warnings.warn(
+            "CI_SIGNAL_PROBE " + json.dumps(evidence, sort_keys=True),
+            SignalProbeWarning, stacklevel=2,
+        )
+
+
+@pytest.mark.parametrize(
+    "fault, signal_trial",
+    [pytest.param(fault, 0, id=fault) for fault in
+     ("complete", "incomplete_json", "sigxcpu", "sigterm", "flush_after_dto")]
+    + [pytest.param("sigxcpu", trial, id=f"sigxcpu-rep{trial}") for trial in range(1, 6)],
+)
+def test_parent_refuses_bad_child_output_reaps_and_releases_slot(
+    worker_job, tmp_path, monkeypatch, fault, signal_trial, signal_child_code
+):
+    import os
+    import signal
+    import time
+    from datetime import UTC, datetime
+    from types import SimpleNamespace
+
+    from app.services.muscle_observed_load.contracts import ObservedLoadQuery, ObservedLoadReadError
+
+    assert worker_job.run() == 0
+    payload = tmp_path / "complete-response.json"
+    payload.write_bytes(worker_job.output.getvalue())
+    m = module()
+    real_popen = subprocess.Popen
+    children = []
+    parent_events = []
+    phases = tmp_path / "signal-phases.json"
+    worker = Path(__file__).resolve().parents[1] / "app/services/muscle_observed_load/worker.py"
+    code = signal_child_code
+
     def child_factory(*args, **kwargs):
+        assert args[0][6] == "sqlite:///" + str(worker_job.db_path)
+        parent_events.append({"phase": "spawn_requested", "at": time.monotonic()})
         child = real_popen(
-            [sys.executable, "-I", "-c", code, str(payload), fault, str(worker)],
+            [sys.executable, "-I", "-c", code, str(payload), fault, str(worker), str(phases)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         )
+        parent_events.append({"phase": "spawn_returned", "at": time.monotonic()})
+        real_kill = child.kill
+        real_wait = child.wait
+
+        def tracked_wait(*wait_args, **wait_kwargs):
+            parent_events.append({"phase": "wait_called", "at": time.monotonic()})
+            try:
+                result = real_wait(*wait_args, **wait_kwargs)
+            except subprocess.TimeoutExpired:
+                parent_events.append({"phase": "wait_timeout", "at": time.monotonic()})
+                raise
+            parent_events.append({
+                "phase": "wait_returned", "at": time.monotonic(), "returncode": result,
+            })
+            return result
+
+        def tracked_kill():
+            status_path = Path(f"/proc/{child.pid}/status")
+            status = {}
+            try:
+                for line in status_path.read_text().splitlines():
+                    key, _, value = line.partition(":")
+                    if key in {"State", "CoreDumping", "VmRSS"}:
+                        status[key] = value.strip()
+            except OSError:
+                pass
+            parent_events.append({
+                "phase": "supervisor_kill", "at": time.monotonic(), "status": status,
+            })
+            return real_kill()
+
+        child.kill = tracked_kill
+        child.wait = tracked_wait
         children.append(child)
         return child
 
@@ -638,25 +764,38 @@ else:
     def read():
         return m.read_owned_muscle_observed_load(
             1, query, runtime_profile=("/synthetic/profile", "0" * 64),
-            database_url="sqlite:///synthetic",
+            database_url="sqlite:///" + str(worker_job.db_path),
         )
 
-    if fault == "complete":
-        response = read().model_dump()
-        assert response["owner_id"] == 1
-        assert response["facts"][0]["reps"] == 9
-    else:
-        with pytest.raises(ObservedLoadReadError):
-            read()
+    try:
+        if fault == "complete":
+            response = read().model_dump()
+            assert response["owner_id"] == 1
+            assert response["facts"][0]["reps"] == 9
+        else:
+            with pytest.raises(ObservedLoadReadError):
+                read()
+    finally:
+        # Bounded synthetic telemetry only; no argv, environment or DTO contents.
+        parent_events.append({"phase": "read_finished", "at": time.monotonic()})
+        try:
+            child_trace = json.loads(phases.read_text()) if phases.exists() else []
+        except (OSError, ValueError):
+            child_trace = [{"phase": "probe_unavailable"}]
+        evidence = {
+            "fault": fault, "trial": signal_trial, "parent_os": os.uname().sysname,
+            "parent_python": list(sys.version_info[:3]),
+            "parent": parent_events,
+            "child": child_trace,
+            "returncodes": [child.returncode for child in children],
+        }
+        report_signal_probe(evidence)
     assert len(children) == 1
     expected = {"sigxcpu": -signal.SIGXCPU, "sigterm": -signal.SIGTERM,
                 "flush_after_dto": 1}.get(fault, 0)
-    assert children[0].returncode == expected
-    assert children[0].poll() is not None
-    assert children[0].stdout.closed
-    assert children[0].stdin.closed
-    assert m.WORKER_SLOT.acquire(blocking=False)
-    m.WORKER_SLOT.release()
+    assert_signal_child_cleanup(children[0], m.WORKER_SLOT, expected)
+    assert any(event["phase"] == "wait_called" for event in parent_events)
+    assert any(event["phase"] == "wait_returned" for event in parent_events)
 
 
 def test_entry_refuses_flush_after_emitting_complete_valid_dto(worker_job, tmp_path):
@@ -693,3 +832,88 @@ runpy.run_path(worker, run_name='__main__')
     )
     assert child.stdout == raw
     assert child.returncode != 0
+
+
+@pytest.mark.skipif(not hasattr(__import__("os"), "waitid"), reason="WNOWAIT witness requires waitid")
+def test_cleanup_assertion_cannot_reap_an_uncollected_child():
+    import os
+    import time
+
+    child = subprocess.Popen(
+        [sys.executable, "-I", "-c", "pass"],
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+    )
+    try:
+        deadline = time.monotonic() + 3
+        while time.monotonic() < deadline:
+            if os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT):
+                break
+            time.sleep(0.005)
+        else:
+            pytest.fail("synthetic child did not exit within witness setup")
+        child.stdin.close()
+        child.stdout.close()
+        assert child.returncode is None
+        with pytest.raises(AssertionError):
+            assert_signal_child_cleanup(child, module().WORKER_SLOT, 0)
+        assert child.returncode is None, "cleanup assertion must not reap the child"
+    finally:
+        if child.poll() is None:
+            child.kill()
+        child.wait(timeout=1)
+        child.stdin.close()
+        child.stdout.close()
+
+
+def test_diagnostic_warning_cannot_replace_the_original_exception():
+    import warnings
+
+    with warnings.catch_warnings(record=True):
+        warnings.simplefilter("error")
+        with pytest.raises(RuntimeError, match="original synthetic failure"):
+            try:
+                raise RuntimeError("original synthetic failure")
+            finally:
+                report_signal_probe({"synthetic_probe": True})
+
+
+@pytest.mark.parametrize("probe_fault", ["phase_write", "core_read", "private_core_pattern"])
+def test_signal_probe_is_optional_and_redacts_collector_arguments(
+    worker_job, tmp_path, signal_child_code, probe_fault
+):
+    from datetime import UTC, datetime
+
+    from app.services.muscle_observed_load.contracts import ObservedLoadQuery
+
+    assert worker_job.run() == 0
+    payload = tmp_path / "probe-response.json"
+    payload.write_bytes(worker_job.output.getvalue())
+    phases = tmp_path / "optional-phases.json"
+    core_path = tmp_path / "synthetic-core-pattern"
+    if probe_fault == "phase_write":
+        phases.mkdir()
+        core_path.write_text("core")
+    elif probe_fault == "core_read":
+        core_path.mkdir()
+    else:
+        core_path.write_text("|/synthetic-private/collector synthetic-private-collector-argument")
+    code = signal_child_code.replace("/proc/sys/kernel/core_pattern", str(core_path))
+    worker = Path(__file__).resolve().parents[1] / "app/services/muscle_observed_load/worker.py"
+    m = module()
+    query = ObservedLoadQuery(datetime(2026, 11, 1, tzinfo=UTC), datetime(2026, 11, 25, tzinfo=UTC))
+    body = m.encode_job(1, query, datetime(2026, 11, 26, tzinfo=UTC))
+    child = subprocess.run(
+        [sys.executable, "-I", "-c", code, str(payload), "flush_after_dto", str(worker), str(phases)],
+        input=body, capture_output=True, timeout=5, check=False,
+    )
+    assert child.stdout, "optional probe must not prevent the complete DTO from being written"
+    result = m.ObservedLoadResponse.model_validate(json.loads(child.stdout)).model_dump()
+    assert result["owner_id"] == 1
+    assert result["facts"][0]["reps"] == 9
+    assert child.returncode == 1  # Actual flush fault after emitting a complete valid DTO.
+    if probe_fault != "phase_write":
+        trace = phases.read_text()
+        assert "synthetic-private" not in trace
+        assert json.loads(trace)[0]["core_pattern_kind"] == (
+            "unavailable" if probe_fault == "core_read" else "pipe_other"
+        )

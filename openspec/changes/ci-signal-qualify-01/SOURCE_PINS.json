@@ -1,0 +1,5 @@
+{
+  "tests/test_muscle_observed_load_worker.py": "3c7e392d424f8887ff0687e05cfcbdfca6d1e0bda27a92f5aaa38b59ea235849",
+  "app/services/muscle_observed_load/worker.py": "37fa143125fc1c3a7264c3ffa0a6c9ec0b2b28da4dc38bc2b5fd1ebfa41cade9",
+  "app/services/muscle_observed_load/supervisor.py": "52243cc5ec73cc148482e00e59dce89a2eaf58561f727d907831d1045b6f55f2"
+}

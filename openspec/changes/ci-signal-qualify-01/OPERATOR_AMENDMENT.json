@@ -1,0 +1,33 @@
+{
+  "id": "CI-SIGNAL-QUALIFY-01-PO-AMENDMENT-2026-12-02",
+  "date": "2026-12-02",
+  "decision": "AMENDMENT_APPROVED_FOR_DIAGNOSTIC_DELIVERY",
+  "reference": "conversation/operator/CI-SIGNAL-QUALIFY-01/PO-DECISION/2026-12-02",
+  "distinct_from_initial_go_build": "BUILD_AUTHORIZATION.json",
+  "admitted_result": "UNKNOWN_BOUNDED",
+  "authorized_candidate": "7d67d6c684d053582f4243427c375814233a7f29",
+  "authorized_test_sha256": "7571b7620bd4431106e7473858c76f84d4acad3c72f0c18e1120ce81284d3a01",
+  "authorization": "Livraison des seules sondes et gardes diagnostiques du candidat, et documents autorisation/preuve/clôture associés. Levée exclusive de l’exigence de cause historique démontrée pour cette livraison diagnostique.",
+  "conditions": [
+    "Constat historique SIGKILL(-9) contre SIGXCPU(-24) conservé, cause UNKNOWN",
+    "Assertions strictes et gardes refus/reap/pipes/slot/absence de mutation préservées",
+    "Aucun budget, timeout3s, produit ou workflow modifié",
+    "Deux findings Sonar python:S5778 conservés à leur statut exact sous GOV-SONAR-01",
+    "Acte distinct du GO BUILD initial",
+    "HEAD, empreintes, conflits et scopes reconfirmés",
+    "Gates obligatoires du véritable HEAD livré, base fraîche",
+    "GOV-MERGE-01 seulement si toutes conditions satisfaites",
+    "Rouge et preuves nouvelles sans requalification rétroactive",
+    "Clôture diagnostique distincte du risque causal résiduel"
+  ],
+  "no_automatic_retry": true,
+  "on_new_sigkill": "Investiguer avec les sondes disponibles et préserver la nouvelle occurrence ; aucun retry automatique.",
+  "not_authorized": [
+    "correction causale",
+    "validation runtime SCI",
+    "OPS",
+    "DATA",
+    "RELEASE"
+  ],
+  "next_priority": "Qualification OPS et recette physique, sans nouveau chantier de gouvernance non nécessaire."
+}
