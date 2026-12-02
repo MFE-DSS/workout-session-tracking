@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-02",
+  "scope": "CI-SIGNAL-QUALIFY-01",
+  "snapshot_status": "CODE_MERGED_FINAL_DELIVERY_GATES_PENDING",
+  "original_red": {
+    "run": 46724791156,
+    "job": 142919794563,
+    "expected": -24,
+    "observed": -9,
+    "cause": "UNKNOWN",
+    "historical_fact_unchanged": true
+  },
+  "operator_amendment": "CI-SIGNAL-QUALIFY-01-PO-AMENDMENT-2026-12-02",
+  "accepted_test_candidate": "7d67d6c684d053582f4243427c375814233a7f29",
+  "test_sha256": "7571b7620bd4431106e7473858c76f84d4acad3c72f0c18e1120ce81284d3a01",
+  "code_pr": 480,
+  "delivered_head": "7a3195ad8938226e5339e241a882a5dd900508d5",
+  "code_merge": "d0855aaffbc8000d4406b89199b83e1a2a0e4f5a",
+  "code_pr_ci": {
+    "run": 46907007456,
+    "attempt": 1,
+    "status": "completed/success",
+    "workflow_jobs": "11/11 SUCCESS"
+  },
+  "code_canonical_ci": {
+    "run": 46911391603,
+    "status": "PENDING_AT_SNAPSHOT"
+  },
+  "diagnostic_delivery_closure": "PENDING_FINAL_REQUIRED_GATES_AND_BOUNDED_CLEANUP",
+  "residual_causal_risk": "OPEN_UNKNOWN",
+  "causal_repair": false,
+  "core_limit_changed": false,
+  "automatic_retry_on_red": false,
+  "sonar": {
+    "gate": "ERROR",
+    "blocking": false,
+    "policy": "GOV-SONAR-01",
+    "findings": {
+      "total": 2,
+      "issues": [
+        {
+          "rule": "python:S5778",
+          "severity": "MAJOR",
+          "type": "CODE_SMELL",
+          "component": "MFE-DSS_workout-session-tracking:tests/test_muscle_observed_load_worker.py",
+          "line": 857,
+          "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+          "status": "OPEN"
+        },
+        {
+          "rule": "python:S5778",
+          "severity": "MAJOR",
+          "type": "CODE_SMELL",
+          "component": "MFE-DSS_workout-session-tracking:tests/test_muscle_observed_load_worker.py",
+          "line": 873,
+          "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+          "status": "OPEN"
+        }
+      ],
+      "public_reference": "https://sonarcloud.io/project/issues?id=MFE-DSS_workout-session-tracking&pullRequest=480"
+    }
+  },
+  "independent_review": {
+    "code": "original whole-diff review + single REDGREEN fix pass, accepted code frozen",
+    "amendment": "0Critical/0Important/1Minor deferred",
+    "minor": "Historical Verdict actuel heading retained; chronology is made explicit by subsequent amendment and this closeout snapshot"
+  },
+  "product_unchanged": true,
+  "budgets_and_wall3s_unchanged": true,
+  "sci_time01_workflow_data_unchanged": true,
+  "operations_or_release_authorized": false,
+  "public_final_receipt_location": "Post-merge closeout section of https://github.com/MFE-DSS/workout-session-tracking/pull/480",
+  "preparation_is_not_final_closure": true
+}
