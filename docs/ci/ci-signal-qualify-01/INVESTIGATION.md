@@ -24,3 +24,18 @@ Ce constat postérieur ne démontre ni les ressources ni le mécanisme de termin
 Six injections SIGXCPU indépendantes et strictes (cas initial + cinq répliques), chacune avec sa fixture synthétique. Chaque échec fait échouer la campagne ; aucune relance silencieuse ou tolérance de signal. Horodatage monotone de fin de lecture ajouté ; sonde incomplète qualifiée indisponible plutôt que masquant le résultat de terminaison. Le timeout distinct appelle réellement read_owned sous le wall3s existant, vérifie SIGKILL/refus/reap/fermeture stdin-stdout/slot et intégrité de la base par le teardown existant. Les checks cleanup sont exécutés avant l'assertion stricte de signal, pour ne pas perdre leur preuve en cas de mismatch. Local revérifié : 88 PASS / 4 SKIP, 10 warnings diagnostiques, 13,01s, avec le garde de lecture de sonde tronquée. Ruff, budget, protocole et OpenSpec strict PASS.
 
 Pas de correctif de convenance ni merge si la cause reste indéterminée après cette campagne.
+
+## Campagne de six injections — mismatch non reproduit
+Run 46846766752, HEAD 2c8b448827697528dd574b15717fa67d29d00c55 ; shard5 1630 PASS, 16 warnings, 716,01s. Les six cas SIGXCPU retournent strictement -24 ; aucun kill parent observé. Signal→fin de lecture : 0,087208 à 0,545195s. Le timeout distinct passe avec SIGKILL/refus/reap/pipes/slot. Même image runner ubuntu-26.04 20261122.9.1, Python3.11.18. Ces observations ne démontrent pas la cause du rouge historique.
+
+## Revue indépendante et un passage de correction des sondes
+Revue fraîche read-only du diff entier e2ca74c..2c8b448 : Critical0, Important5, Minor0. Les cinq constats concernent le dispositif de test, pas le produit ni la cause initiale : poll pouvant récolter l'enfant ; panne facultative de trace interrompant le stub ; warning masquant l'exception initiale sous -W error ; URL distincte de la base vérifiée ; core_pattern brut pouvant divulguer des arguments.
+
+Corrections test-only : vérifier returncode déjà renseigné sans poll/wait ; journaliser les appels/retours/TimeoutExpired de wait sans changer les exceptions ; rendre les accès facultatifs ; limiter le traitement informatif à la seule catégorie SignalProbeWarning (les autres warnings et assertions gardent leur politique) ; transmettre l'URL de la base réellement vérifiée ; classifier le collecteur sans chemin/arguments bruts.
+
+RED :16 échecs ciblés reproduisant les cinq gaps, puis témoins du wait absent ; GREEN ciblé16 PASS, broad93 PASS/4 SKIP, 10 warnings diagnostiques, 12,34s. Une commodité modèle inexistante dans les trois nouveaux tests a été corrigée vers l'API existante, et une substitution trop large dans un test non concerné a été rétablie ; ces échecs restent archivés, pas reclassés en défaut produit. Aucun autre test ancien hors fixture/cleanup autorisés n'est modifié.
+
+Aucun CORE=0, signal accepté supplémentaire, retry, skip d'un ancien cas, budget changé ou modification produit. Le nouveau témoin WNOWAIT n'est exécuté que si os.waitid existe (disponible sur le poste testé et Linux) ; aucune ancienne assertion n'est conditionnée. Les essais négatifs de sonde réutilisent un DTO canonique synthétique complet du vrai worker et vérifient son émission avant le défaut de flush.
+
+## Verdict actuel
+Cause historique UNKNOWN ; aucun correctif causal admis. PR #480 demeure draft/HOLD, malgré les nouvelles campagnes vertes. GOV-TRACE-01 n'est pas CLOSED+CLEANED. Le HEAD final des sondes doit encore passer la CI protégée ; aucune CI canonique de ce delta ni qualification SCI3.11.14 n'est prétendue. Selon BUILD_SCOPE.md, une cause indéterminée interdit la fusion ; une dérogation ne pourrait venir que d'un amendement opérateur explicite, jamais d'un vert de convenance.
