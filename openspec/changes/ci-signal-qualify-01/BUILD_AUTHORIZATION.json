@@ -1,0 +1,13 @@
+{
+  "change": "ci-signal-qualify-01",
+  "status": "GO_BUILD",
+  "operator_act": "oui go",
+  "recorded_date": "2026-12-02",
+  "reference": "conversation/operator/CI-SIGNAL-QUALIFY-01/2026-12-02",
+  "code_paths": [
+    "tests/test_muscle_observed_load_worker.py"
+  ],
+  "scope": "BUILD_SCOPE.md",
+  "routine_merge": "GOV-MERGE-01 conditions apply",
+  "ops_data_release": false
+}

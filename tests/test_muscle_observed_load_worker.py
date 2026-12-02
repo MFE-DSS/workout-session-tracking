@@ -569,7 +569,10 @@ def test_worker_never_accepts_incomplete_output_write(worker_job, monkeypatch, f
 def test_parent_refuses_bad_child_output_reaps_and_releases_slot(
     worker_job, tmp_path, monkeypatch, fault
 ):
+    import os
     import signal
+    import time
+    import warnings
     from datetime import UTC, datetime
     from types import SimpleNamespace
 
@@ -581,12 +584,28 @@ def test_parent_refuses_bad_child_output_reaps_and_releases_slot(
     m = module()
     real_popen = subprocess.Popen
     children = []
+    parent_events = []
+    phases = tmp_path / "signal-phases.json"
     worker = Path(__file__).resolve().parents[1] / "app/services/muscle_observed_load/worker.py"
     code = r'''
-import hashlib, json, os, runpy, signal, sys
+import hashlib, json, os, resource, runpy, signal, sys, time
 from pathlib import Path
-payload, fault, worker = sys.argv[1:]
+payload, fault, worker, phases = sys.argv[1:]
+trace = []
+def phase(name):
+    trace.append({'phase': name, 'at': time.monotonic()})
+    Path(phases).write_text(json.dumps(trace))
+core_pattern = Path('/proc/sys/kernel/core_pattern')
+trace.append({
+    'phase': 'environment', 'at': time.monotonic(),
+    'python': list(sys.version_info[:3]), 'os': os.uname().sysname,
+    'core_limit': list(resource.getrlimit(resource.RLIMIT_CORE)),
+    'sigxcpu_disposition': int(signal.getsignal(signal.SIGXCPU)),
+    'core_pattern': core_pattern.read_text().strip() if core_pattern.exists() else None,
+})
+phase('imports_complete')
 job = json.load(sys.stdin)
+phase("job_received")
 data = json.loads(Path(payload).read_bytes())
 data['owner_id'] = job['owner_id']
 data['as_of'] = job['as_of']
@@ -616,15 +635,37 @@ else:
     if fault == 'incomplete_json':
         raw = b'{"facts":'
     assert os.write(1, raw) == len(raw)
+    phase("output_written")
     if fault in ('sigxcpu', 'sigterm'):
+        phase("signal_requested")
         os.kill(os.getpid(), signal.SIGXCPU if fault == 'sigxcpu' else signal.SIGTERM)
 '''
 
     def child_factory(*args, **kwargs):
+        parent_events.append({"phase": "spawn_requested", "at": time.monotonic()})
         child = real_popen(
-            [sys.executable, "-I", "-c", code, str(payload), fault, str(worker)],
+            [sys.executable, "-I", "-c", code, str(payload), fault, str(worker), str(phases)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         )
+        parent_events.append({"phase": "spawn_returned", "at": time.monotonic()})
+        real_kill = child.kill
+
+        def tracked_kill():
+            status_path = Path(f"/proc/{child.pid}/status")
+            status = {}
+            try:
+                for line in status_path.read_text().splitlines():
+                    key, _, value = line.partition(":")
+                    if key in {"State", "CoreDumping", "VmRSS"}:
+                        status[key] = value.strip()
+            except OSError:
+                pass
+            parent_events.append({
+                "phase": "supervisor_kill", "at": time.monotonic(), "status": status,
+            })
+            return real_kill()
+
+        child.kill = tracked_kill
         children.append(child)
         return child
 
@@ -641,13 +682,24 @@ else:
             database_url="sqlite:///synthetic",
         )
 
-    if fault == "complete":
-        response = read().model_dump()
-        assert response["owner_id"] == 1
-        assert response["facts"][0]["reps"] == 9
-    else:
-        with pytest.raises(ObservedLoadReadError):
-            read()
+    try:
+        if fault == "complete":
+            response = read().model_dump()
+            assert response["owner_id"] == 1
+            assert response["facts"][0]["reps"] == 9
+        else:
+            with pytest.raises(ObservedLoadReadError):
+                read()
+    finally:
+        # Bounded synthetic telemetry only; no argv, environment or DTO contents.
+        evidence = {
+            "fault": fault, "parent_os": os.uname().sysname,
+            "parent_python": list(sys.version_info[:3]),
+            "parent": parent_events,
+            "child": json.loads(phases.read_text()) if phases.exists() else [],
+            "returncodes": [child.returncode for child in children],
+        }
+        warnings.warn("CI_SIGNAL_PROBE " + json.dumps(evidence, sort_keys=True), stacklevel=1)
     assert len(children) == 1
     expected = {"sigxcpu": -signal.SIGXCPU, "sigterm": -signal.SIGTERM,
                 "flush_after_dto": 1}.get(fault, 0)
