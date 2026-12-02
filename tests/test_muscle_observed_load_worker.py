@@ -45,21 +45,44 @@ def test_bounded_pipe_kills_waits_and_does_not_capture_unlimited_output():
     assert child.poll() is not None
 
 
-def test_wall_timeout_reaps_child_and_releases_slot():
-    m = module()
+def test_wall_timeout_reaps_child_and_releases_slot(worker_job, monkeypatch):
+    """The real 3s supervised timeout is distinct from injected SIGXCPU."""
+    import signal
     import time
+    from datetime import UTC, datetime
+    from types import SimpleNamespace
 
-    from app.services.muscle_observed_load.contracts import ObservedLoadReadError
+    from app.services.muscle_observed_load.contracts import ObservedLoadQuery, ObservedLoadReadError
 
-    child = subprocess.Popen(
-        [sys.executable, "-I", "-c", "import time;time.sleep(10)"],
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
-    )
+    m = module()
+    real_popen = subprocess.Popen
+    children = []
+
+    def child_factory(*args, **kwargs):
+        child = real_popen(
+            [sys.executable, "-I", "-c", "import time;time.sleep(10)"],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        )
+        children.append(child)
+        return child
+
+    monkeypatch.setattr(m.subprocess, "Popen", child_factory)
+    monkeypatch.setattr(m, "datetime", SimpleNamespace(
+        now=lambda _tz: datetime(2026, 11, 26, tzinfo=UTC)
+    ))
+    query = ObservedLoadQuery(datetime(2026, 11, 1, tzinfo=UTC), datetime(2026, 11, 25, tzinfo=UTC))
+    started = time.monotonic()
     with pytest.raises(ObservedLoadReadError):
-        m.collect_child(child, b"{}", max_bytes=1024, deadline=time.monotonic() + 0.1)
-    assert child.poll() is not None
+        m.read_owned_muscle_observed_load(
+            1, query, runtime_profile=("/synthetic/profile", "0" * 64),
+            database_url="sqlite:///synthetic",
+        )
+    assert time.monotonic() - started >= m.ReadLimits().wall_seconds
+    assert len(children) == 1
+    assert children[0].returncode == -signal.SIGKILL
+    assert children[0].poll() is not None
+    assert children[0].stdout.closed
+    assert children[0].stdin.closed
     assert m.WORKER_SLOT.acquire(blocking=False)
     m.WORKER_SLOT.release()
 
@@ -564,10 +587,13 @@ def test_worker_never_accepts_incomplete_output_write(worker_job, monkeypatch, f
 
 
 @pytest.mark.parametrize(
-    "fault", ["complete", "incomplete_json", "sigxcpu", "sigterm", "flush_after_dto"]
+    "fault, signal_trial",
+    [pytest.param(fault, 0, id=fault) for fault in
+     ("complete", "incomplete_json", "sigxcpu", "sigterm", "flush_after_dto")]
+    + [pytest.param("sigxcpu", trial, id=f"sigxcpu-rep{trial}") for trial in range(1, 6)],
 )
 def test_parent_refuses_bad_child_output_reaps_and_releases_slot(
-    worker_job, tmp_path, monkeypatch, fault
+    worker_job, tmp_path, monkeypatch, fault, signal_trial
 ):
     import os
     import signal
@@ -692,23 +718,28 @@ else:
                 read()
     finally:
         # Bounded synthetic telemetry only; no argv, environment or DTO contents.
+        parent_events.append({"phase": "read_finished", "at": time.monotonic()})
+        try:
+            child_trace = json.loads(phases.read_text()) if phases.exists() else []
+        except (OSError, ValueError):
+            child_trace = [{"phase": "probe_unavailable"}]
         evidence = {
-            "fault": fault, "parent_os": os.uname().sysname,
+            "fault": fault, "trial": signal_trial, "parent_os": os.uname().sysname,
             "parent_python": list(sys.version_info[:3]),
             "parent": parent_events,
-            "child": json.loads(phases.read_text()) if phases.exists() else [],
+            "child": child_trace,
             "returncodes": [child.returncode for child in children],
         }
         warnings.warn("CI_SIGNAL_PROBE " + json.dumps(evidence, sort_keys=True), stacklevel=1)
     assert len(children) == 1
     expected = {"sigxcpu": -signal.SIGXCPU, "sigterm": -signal.SIGTERM,
                 "flush_after_dto": 1}.get(fault, 0)
-    assert children[0].returncode == expected
     assert children[0].poll() is not None
     assert children[0].stdout.closed
     assert children[0].stdin.closed
     assert m.WORKER_SLOT.acquire(blocking=False)
     m.WORKER_SLOT.release()
+    assert children[0].returncode == expected
 
 
 def test_entry_refuses_flush_after_emitting_complete_valid_dto(worker_job, tmp_path):

@@ -14,3 +14,13 @@ Ces témoins ne reproduisent pas Linux ni ne qualifient Python SCI 3.11.14. Une 
 
 ## Frontières
 Produit, budgets, workflow et dépendances intacts. GOV-TRACE-01 reste HOLD sur son gate canonique. Aucun GO OPS/DATA/RELEASE, APK, OTA ou qualification opérationnelle.
+
+## Première CI Linux instrumentée — observation sans reproduction
+Run 46843379605, HEAD 55d402faeff7223128c6c04b6ab142254cf42456. Shard5 : 1625 PASS, 11 warnings, 1057,86s. Python 3.11.18 ; image runner ubuntu-26.04, version 20261122.9.1. Le stub hérite CORE=(-1,-1), SIGXCPU=SIG_DFL, et `core_pattern` transmet à systemd-coredump. Il atteint l'injection ; returncode=-24, aucun appel kill parent observé. Les autres contrôles requis sont verts ; Sonar suit séparément.
+
+Ce constat postérieur ne démontre ni les ressources ni le mécanisme de terminaison du runner historique. Cause : UNKNOWN. La piste core/timeout demeure une hypothèse, aucun CORE=0 n'est ajouté.
+
+## Campagne bornée suivante
+Six injections SIGXCPU indépendantes et strictes (cas initial + cinq répliques), chacune avec sa fixture synthétique. Chaque échec fait échouer la campagne ; aucune relance silencieuse ou tolérance de signal. Horodatage monotone de fin de lecture ajouté ; sonde incomplète qualifiée indisponible plutôt que masquant le résultat de terminaison. Le timeout distinct appelle réellement read_owned sous le wall3s existant, vérifie SIGKILL/refus/reap/fermeture stdin-stdout/slot et intégrité de la base par le teardown existant. Les checks cleanup sont exécutés avant l'assertion stricte de signal, pour ne pas perdre leur preuve en cas de mismatch. Local revérifié : 88 PASS / 4 SKIP, 10 warnings diagnostiques, 13,01s, avec le garde de lecture de sonde tronquée. Ruff, budget, protocole et OpenSpec strict PASS.
+
+Pas de correctif de convenance ni merge si la cause reste indéterminée après cette campagne.
