@@ -39,3 +39,11 @@ Aucun CORE=0, signal accepté supplémentaire, retry, skip d'un ancien cas, budg
 
 ## Verdict actuel
 Cause historique UNKNOWN ; aucun correctif causal admis. PR #480 demeure draft/HOLD, malgré les nouvelles campagnes vertes. GOV-TRACE-01 n'est pas CLOSED+CLEANED. Le HEAD final des sondes doit encore passer la CI protégée ; aucune CI canonique de ce delta ni qualification SCI3.11.14 n'est prétendue. Selon BUILD_SCOPE.md, une cause indéterminée interdit la fusion ; une dérogation ne pourrait venir que d'un amendement opérateur explicite, jamais d'un vert de convenance.
+
+
+## Décision opérateur ultérieure — admission diagnostique limitée
+Le2décembre2026, après lecture du CR, l’opérateur accorde AMENDMENT APPROVED FOR DIAGNOSTIC DELIVERY. Acte versionné distinct : `openspec/changes/ci-signal-qualify-01/OPERATOR_AMENDMENT.json`. Le HOLD historique du compte rendu reste un fait antérieur ; le nouveau jugement lève exclusivement l’exigence de cause démontrée pour livrer les sondes exactes du7d67d6c. Aucun fait antérieur ni code du candidat n’est réécrit.
+
+Dernière campagne7d67d6c /46849997838 :11jobs SUCCESS,9457backend PASS/3SKIP,1695mobile+TypeScript,77visuels. Sonar Quality Gate ERROR : deux CODE_SMELL MAJOR S5778 ouverts, conservés selon GOV-SONAR-01. Cause UNKNOWN et risque OPEN_UNKNOWN restent indépendants de la future clôture de livraison. Toute nouvelle occurrence rouge exige investigation, jamais retry automatique.
+
+Le vrai HEAD documentaire amendé doit encore obtenir ses gates exactes ; aucun merge n'est acquis par cette seule entrée. Le code de test doit rester empreinte7571b7620bd4431106e7473858c76f84d4acad3c72f0c18e1120ce81284d3a01, worker/superviseur et budgets inchangés.
