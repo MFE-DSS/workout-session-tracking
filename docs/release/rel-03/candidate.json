@@ -35,8 +35,8 @@
     "url": null
   },
   "target": {
-    "configuration_sha256": "179df83526e5fcb7594a74d65c7866fe70b2a1632514fdac5e84b8e765949cc7",
-    "deployment_reference": "ovh:auren-qa-rel03/sha256:30ce094fa174c02e3c7b032c05d919198f91e81f94b59743366c570f847c9ad7",
+    "configuration_sha256": "898f5247e924228ebf219ff061f0adec5ed8beb01e9c0935fdab91f8394485d0",
+    "deployment_reference": "ovh:auren-qa-rel03/sha256:b1163487638da5c57e1968be80eb285c017b38e0a46daeaa5abd68d65e9aee08",
     "environment_id": "qa-rel03-rc01-20261117",
     "feature_profiles": {
       "BODY": "body-measurements/1.0.0",
@@ -46,7 +46,7 @@
     },
     "ownership_anchor_sha256": "92d20ad7060b88a81b740e9f5c55e8d46ea351315215935f8fc2a79d75457a6f",
     "provider": "OVH",
-    "source_sha": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+    "source_sha": "0d3f9fdc41c31e3071309b448108d106d777892a",
     "url": "https://qa.spignos.com",
     "schema_version": "qa-target-attestation/2.0.0",
     "state": "ATTESTED",
