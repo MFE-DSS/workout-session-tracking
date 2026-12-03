@@ -1,0 +1,42 @@
+{
+  "decision": "GO_BUILD_METADATA_ONLY_PUBLICATION_NOT_AUTHORIZED",
+  "date": "2026-12-03",
+  "reference": "conversation:2026-12-03:PO-DECISION-REL03-METADATA-ALIGNMENT",
+  "parent": "f5797cee086009c2e78b6e5a632b2958498cd7ba",
+  "operator": "MFE-DSS",
+  "path": "docs/release/rel-03/candidate.json",
+  "authorized_target": {
+    "source_sha": "0d3f9fdc41c31e3071309b448108d106d777892a",
+    "deployment_reference": "ovh:auren-qa-rel03/sha256:b1163487638da5c57e1968be80eb285c017b38e0a46daeaa5abd68d65e9aee08",
+    "configuration_sha256": "898f5247e924228ebf219ff061f0adec5ed8beb01e9c0935fdab91f8394485d0"
+  },
+  "source_sha256": "35a45a22e93a7347e942ed5468a2fe1c11a4cf3255709f61315e04e1c4a7a830",
+  "accepted_patch_sha256": "a3d23e364b9c3b957961fd617b99dc23c44077cfb0f477c1038ae226d7dbf525",
+  "OPS_accepted_scoped": {
+    "verdict": "CUTOVER_VERIFIED",
+    "transaction": "3dc8a4281b798374086922a4a8ec5b76"
+  },
+  "documents": "Décision, autorisation, preuve et closeout strictement propres au delta",
+  "merge": "GOV-MERGE-01, sous toutes ses gates",
+  "publication_authorized": false,
+  "historical_continuity_refreshed": false,
+  "prohibited": [
+    "modification de tout autre champ du candidat",
+    "validateurs v2/v3/v4",
+    "budgets",
+    "client mobile",
+    "SCI",
+    "runtime",
+    "stockage",
+    "TIME-01",
+    "APK",
+    "build cloud",
+    "PREPARE_IMAGE",
+    "UPDATE",
+    "OTA",
+    "rollback",
+    "déploiement",
+    "DATA",
+    "pilote externe"
+  ]
+}
