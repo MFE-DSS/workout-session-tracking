@@ -85,6 +85,6 @@ rules:
     - Aucune tâche ne modifie une baseline sans approbation explicite de l'opérateur.
 
 # Exception esthétique bornée CARNET-R2-GO-BUILD-20261215 : A1–A6
-# Consumers et remplacements : openspec/changes/product-experience-reset/CONTRACT_RECONCILIATION.md
+# Consumers et remplacements : openspec/changes/archive/2026-12-16-product-experience-reset/CONTRACT_RECONCILIATION.md
 # Le nouveau parcours core suit ui/experience ; les anciennes obligations esthétiques
 # restent historiques pour ces seuls consumers. Domaine, preuves, gates et autres consumers inchangés.

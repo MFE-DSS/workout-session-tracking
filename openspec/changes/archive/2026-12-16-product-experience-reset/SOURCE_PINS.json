@@ -929,7 +929,7 @@
     "no_UI_commit_merge_release": true,
     "connected_test_sha256": "cd163c1bb9586fe1f5f8972747dbc307a7ce29d02ec605e85d1bf1655c38c3aa"
   },
-  "current_status": "LOCAL_GATES_PASS_EXACT_HEAD_CI_PENDING",
+  "current_status": "CODE_MERGED_CANONICAL_CI_PASS_CLOSEOUT_PENDING",
   "native_integration_fix_results": {
     "reference": "CARNET-R2-NATIVE-INTEGRATION-FIXES-20261215",
     "status": "HOLD_REVIEW_IMPORTANT_NATIVE_RELOAD_UNQUALIFIED",
@@ -1140,6 +1140,49 @@
       "source51": "ff2b332149491db9493f733c7df9d0129817bfb13164ff4f674ac3a9a861a87d",
       "source50_unchanged": true,
       "new_HEAD_CI": "PENDING"
+    }
+  },
+  "governed_delivery": {
+    "PR": 484,
+    "head": "f3813dbd85e7e97153e221d7c72fff88e6fed960",
+    "merge": "42a0da84235557535c563b4734ef844999d96ea6",
+    "method": "merge",
+    "base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "source51_matches": 51,
+    "tree_equals_tested_HEAD": true,
+    "PR_CI": 49821182375,
+    "required_checks": "ALL_SUCCESS",
+    "review_threads": 0,
+    "Sonar_gate": "ERROR",
+    "Sonar_PR_issues": {
+      "total": 6,
+      "S9073": 5,
+      "S5778": 1,
+      "status": "OPEN/MAJOR/CODE_SMELL",
+      "bugs": 0,
+      "vulnerabilities": 0,
+      "coverage": 92.1
+    },
+    "canonical_CI": {
+      "run": 49826274178,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": 11
+    },
+    "closeout_delivery": "PENDING_EXACT_HEAD_CI_AND_GOV_MERGE",
+    "cleanup": "PENDING_UNIQUE_EVIDENCE_PRESERVATION",
+    "physical_readers_comprehension": "UNKNOWN",
+    "native_font_2_143": "PARTIAL",
+    "release_DATA_OPS": false,
+    "Sonar_canonical": {
+      "analysis": "16657a61-6214-4a55-ba3c-76d9fea7daea",
+      "revision": "42a0da84235557535c563b4734ef844999d96ea6",
+      "gate": "ERROR",
+      "coverage": 92.1,
+      "bugs": 9,
+      "vulnerabilities": 9,
+      "code_smells": 806,
+      "issues_not_reclassified": true
     }
   }
 }

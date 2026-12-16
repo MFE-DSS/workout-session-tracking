@@ -8,7 +8,7 @@
 
 **Tech Stack:** React19.3 / React Native0.88 / Expo58 already pinned; native TextInput and application footer tools, no deprecated InputAccessoryView or new dependency.
 
-**Spec:** openspec/changes/product-experience-reset/direct-manipulation/DESIGN.md, ARCHITECTURE_AND_FOCUS.md, BUILD_SCOPE.md/json and STATE_AND_DATA_MAPPING.json.
+**Spec:** openspec/changes/archive/2026-12-16-product-experience-reset/direct-manipulation/DESIGN.md, ARCHITECTURE_AND_FOCUS.md, BUILD_SCOPE.md/json and STATE_AND_DATA_MAPPING.json.
 
 ## Global Constraints
 
