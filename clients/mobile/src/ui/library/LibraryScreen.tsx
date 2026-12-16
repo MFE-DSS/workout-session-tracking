@@ -9,16 +9,25 @@ import type { LibraryOpeningState } from '../../sync/libraryOpening';
 import { AurenMark } from '../brand/AurenMark';
 import { SessionBodyMap } from '../bodymap/BodyMapTriptych';
 import { presetForZone } from '../bodymap/viewPresets';
-import { EmbeddedAction as CalibrationAction } from '../body/EmbeddedAction';
+
 import { LibraryCountStructure, LibraryPrescription, LibraryProgramSequence, LibraryTechniqueSources } from '../cockpit/LibraryStructure';
-import { CalibrationChoices, CalibrationLink } from '../plan/calibrationControls';
-import { color, space, type } from '../theme';
+import {CalibrationChoices} from '../plan/calibrationControls';
+import {Action,type ActionProps} from '../experience/Action';
+import {palette,typography} from '../experience/tokens';
+const color={field:palette.canvas,plate:palette.surface,ink:palette.ink,ink2:palette.muted,ink3:palette.muted,line:palette.edge,signal:palette.action,system:palette.action};
+const type={body:typography.body,bodyStrong:{...typography.body,fontWeight:'600' as const},small:typography.label,eyebrow:typography.label,figure:{...typography.value,color:palette.ink}};
+const space={gutter:20};
+type LocalActionProps=Omit<ActionProps,'kind'>&{primary?:boolean;active?:boolean};
+function CalibrationAction(p:LocalActionProps){return <Action {...p} kind={p.primary?'primary':'secondary'} selected={p.active}/>;}
+function CalibrationLink(p:LocalActionProps){return <Action {...p} kind={p.expanded===undefined?'navigation':'disclosure'}/>;}
+
 
 export type LibraryScreenProps = {
   state: LibraryState;
   opening: LibraryOpeningState;
   query: LibraryQuery;
   existingSession?: LibrarySessionIdentity | null;
+  existingSessionPresentation?: Readonly<{ownerId:number;sessionId:number;sessionProfile:'PLAN_V3'|'LEGACY';name:string|null}> | null;
   onFilter: (section: LibraryQuery['section']) => void;
   onRefresh: () => void;
   onMore: () => void;
@@ -104,14 +113,16 @@ function LibrarySources({ detail, entry, width }: { detail: LibraryDetail; entry
   );
 }
 
-function OpeningControls({ opening, existingSession, onVerify, onResume, onCancel, onResumeExisting, onRefresh, sourceName }: {
+function OpeningControls({ opening, existingSession, onVerify, onResume, onCancel, onResumeExisting, onRefresh, sourceName, sessionName }: {
   opening: LibraryOpeningState;
   existingSession?: LibrarySessionIdentity | null;
+  existingSessionPresentation?: Readonly<{ownerId:number;sessionId:number;sessionProfile:'PLAN_V3'|'LEGACY';name:string|null}> | null;
   onVerify: () => void;
   onResume: () => void;
   onCancel: (confirmed: boolean) => void;
   onResumeExisting: () => void;
   sourceName?: string;
+  sessionName?: string|null;
   onRefresh: () => void;
 }) {
   const [cancelFor, setCancelFor] = useState<string | null>(null);
@@ -133,7 +144,7 @@ function OpeningControls({ opening, existingSession, onVerify, onResume, onCance
         {phase === 'owned_found' ? (
           <View style={{ gap: 4 }}>
             <Text accessibilityRole="header" style={type.bodyStrong}>Séance déjà ouverte</Text>
-            <CalibrationAction
+            <CalibrationAction primary
               testID="library-resume-found"
               label={owned ? `Reprendre la séance #${owned.session_id} · ${owned.session_profile === 'PLAN_V3' ? 'PLAN' : 'journal'}` : 'Reprendre cette séance'}
               onPress={onResume}
@@ -175,9 +186,10 @@ function OpeningControls({ opening, existingSession, onVerify, onResume, onCance
         </>
       ) : null}
       {existingSession ? (
-        <View style={{ gap: 4 }}>
-          <Text style={type.small}>Séance #{existingSession.session_id} déjà ouverte</Text>
-          <CalibrationAction testID="library-resume-existing" label="Reprendre" onPress={onResumeExisting} />
+        <View testID="library-open-session" style={{ gap: 12,backgroundColor:palette.paper,borderRadius:20,padding:20 }}>
+          <Text style={{...typography.label,color:palette.subPaper}}>Séance en cours</Text>
+          <Text accessibilityRole="header" style={{...typography.title,color:palette.onPaper}}>{sessionName||`Séance #${existingSession.session_id}`}</Text>
+          <CalibrationAction primary testID="library-resume-existing" label="Reprendre la séance" onPress={onResumeExisting} />
         </View>
       ) : null}
       {phase === 'refused' && code === 'session_open' ? (
@@ -233,7 +245,7 @@ export function LibraryScreen(p: LibraryScreenProps) {
         ) : null}
       </View>
       <OpeningControls
-        opening={opening} existingSession={p.existingSession} sourceName={pendingName}
+        opening={opening} existingSession={p.existingSession} sourceName={pendingName} sessionName={p.existingSessionPresentation?.name}
         onVerify={p.onVerify} onResume={p.onResume} onCancel={p.onCancel} onResumeExisting={p.onResumeExisting} onRefresh={p.onRefresh}
       />
     </View>
@@ -279,7 +291,7 @@ export function LibraryScreen(p: LibraryScreenProps) {
             {item.kind === 'OWNED_PROGRAM' ? <Text style={type.small}>{statuses[item.source_status]} · programme personnel</Text> : null}
             <CalibrationLink
               testID={`library-entry-${item.source_ref}`}
-              label={item.name}
+              label={`Voir ${item.name}`}
               disabled={index.status !== 'confirmed' || index.previous}
               onPress={() => p.onSelect(item.source_ref)}
             />
@@ -292,7 +304,7 @@ export function LibraryScreen(p: LibraryScreenProps) {
         ListFooterComponent={
           <View style={{ gap: 4 }}>
             {page?.next_cursor && index.status === 'confirmed' ? <CalibrationLink label="Suite de la bibliothèque" onPress={p.onMore} /> : null}
-            <CalibrationLink testID="library-refresh" label="Actualiser" disabled={index.status === 'pending'} onPress={p.onRefresh} />
+            <CalibrationLink testID="library-refresh" label={index.status==='confirmed'&&!index.previous?'Actualiser la bibliothèque':'Réessayer la bibliothèque'} disabled={index.status === 'pending'} onPress={p.onRefresh} />
           </View>
         }
       />
@@ -333,7 +345,7 @@ export function LibraryScreen(p: LibraryScreenProps) {
         <View testID="library-selected-session" style={{ gap: 12 }}>
           <View style={{
             flexDirection: 'column',
-            alignItems: 'stretch', gap: 8, paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: color.signal,
+            alignItems: 'stretch', gap: 8, paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: palette.selected,
           }}>
             <View style={{ minWidth: 0, gap: 4 }}>
               <Text style={type.small}>

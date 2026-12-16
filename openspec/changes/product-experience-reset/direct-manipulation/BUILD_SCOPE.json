@@ -1,0 +1,97 @@
+{
+  "id": "CARNET-DIRECT-MANIPULATION-SCOPE-20261215",
+  "status": "BUILD_AUTHORIZED",
+  "build_authorized": true,
+  "design_authorized": true,
+  "parent_canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "working_candidate_fingerprint": "ea18d524a71a45b22cde04ba43fc856ae6d8ed89c2c3b9d7c66d994780b355ea",
+  "working_candidate_commit": null,
+  "product_paths": [
+    "clients/mobile/src/ui/experience/ValuePair.tsx",
+    "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+    "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx"
+  ],
+  "test_paths": [
+    "clients/mobile/src/ui/experience/ValuePair.test.ts",
+    "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+    "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+    "clients/mobile/src/ui/plan/planV3RecordTime.test.ts"
+  ],
+  "test_scope_extensions_vs_R2": [
+    "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+    "clients/mobile/src/ui/plan/planV3RecordTime.test.ts"
+  ],
+  "bench_edits": [],
+  "new_modules": [],
+  "new_dependencies": [],
+  "canonical_visual_amendments_now": [],
+  "visual_amendment_proposed": "DM-01 local direct-manipulation presentation in three ValuePair consumers; existing tokens preserved",
+  "scope_counts": {
+    "product": 4,
+    "tests": 5,
+    "bench": 0,
+    "new_baselines": 0
+  },
+  "input_tools": "one local InputEditingTools export inside ValuePair.tsx, consumes existing end/cancel ports; no save or storage port",
+  "lease_status": "bounded own-register transfer recorded; old lease/source untouched",
+  "important_notice": "separate proposed patch unchanged, no authorization inferred",
+  "reload_SIGSEGV": "UNKNOWN unchanged",
+  "integration_evidence": "385/385 historical current code; not proof of unbuilt direct manipulation",
+  "plan": "docs/superpowers/plans/2026-12-15-carnet-direct-manipulation.md",
+  "excluded": [
+    "controllers",
+    "command semantics",
+    "TIME01",
+    "SCI",
+    "API",
+    "storage",
+    "canonical visual master",
+    "shared LOCKED components",
+    "release",
+    "DATA",
+    "new contextTarget",
+    "new native dependency",
+    "new input store",
+    "UI commits before pixels"
+  ],
+  "parent_allowlist_not_changed": false,
+  "governance_paths_after_future_go": [
+    "openspec/changes/product-experience-reset/BUILD_SCOPE.json",
+    "openspec/changes/product-experience-reset/BUILD_SCOPE.md",
+    "openspec/changes/product-experience-reset/CONTRACT_RECONCILIATION.md",
+    "openspec/changes/product-experience-reset/AUTHORIZATION.json",
+    "openspec/changes/product-experience-reset/FILE_LEASES.json",
+    "openspec/changes/product-experience-reset/SOURCE_PINS.json",
+    "openspec/changes/product-experience-reset/VISUAL_ACCEPTANCE.json",
+    "openspec/changes/product-experience-reset/direct-manipulation/",
+    "docs/superpowers/plans/2026-12-15-carnet-direct-manipulation.md"
+  ],
+  "prior_review_status": "PROPOSED_FOR_DIRECT_MANIPULATION_SCOPE_REVIEW",
+  "admission_reference": "CARNET-DM01-ADMISSION-20261215",
+  "visual_amendment_admitted": true,
+  "canonical_visual_amendment_applied": false,
+  "parent_counts_after_future_go_apply": {
+    "product": 22,
+    "tests": 23,
+    "bench": 3,
+    "conditional_references": 16
+  },
+  "build_act": {
+    "reference": "CARNET-DM01-GO-BUILD-FINAL-20261215",
+    "date": "2026-12-15",
+    "source": "operator exact GO BUILD in conversation",
+    "proposed_act_sha256": "7c5b5ada4156978ad5cc84c4aad2ec7a82023694a183aa9d507010b86b96dab1",
+    "scope_fingerprint": "4befdd365a2ec1755163385573f6743f3c462b1316587ccfd703523821355a2e",
+    "source9_fingerprint": "b6990cf96c40d9d840d06dad8325d6871bd1378b6ef6d967a338d16d61dcad5a",
+    "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "candidate_commit": null,
+    "build": true,
+    "UI_commit_before_pixels": false,
+    "release": false,
+    "DATA": false
+  },
+  "parent_allowlist_change": "Only the two admitted test extensions; current22/23/3/16",
+  "execution_status": "BUILD_VERIFIED_NATIVE_PARTIAL_PIXELS_PENDING_INTEGRATION_HOLD"
+}

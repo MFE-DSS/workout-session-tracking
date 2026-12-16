@@ -1,0 +1,3 @@
+import {palette} from './tokens';
+function lum(hex:string){const x=hex.replace('#','').match(/../g)!.map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return x[0]*.2126+x[1]*.7152+x[2]*.0722;}
+test.each([['ink','canvas'],['muted','surface'],['onPaper','paper'],['subPaper','paper'],['onAction','action'],['edit','paper']] as const)('%s remains readable on %s', (fg,bg)=>{expect(palette[fg]).toMatch(/^#[0-9a-f]{6}$/i);expect(palette[bg]).toMatch(/^#[0-9a-f]{6}$/i);const l=[lum(palette[fg]),lum(palette[bg])].sort((a,b)=>b-a);expect((l[0]+.05)/(l[1]+.05)).toBeGreaterThanOrEqual(4.5);});

@@ -1,0 +1,1145 @@
+{
+  "date": "2026-12-15",
+  "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "canonical_ref": "claude/sprint-reporting-fitness-app-V7Qr6",
+  "decision": "DESIGN_DIRECTION_ACCEPTED_WITH_AMENDMENTS_BUILD_NOT_AUTHORIZED",
+  "canonical_sources": [
+    {
+      "path": "CLAUDE.md",
+      "sha256": "0a355d0624fb7579cb9c733f5a973daed09a8415fa5015d1841090fa0b290df6"
+    },
+    {
+      "path": "docs/strategy/STANDING_MERGE_AUTHORIZATION.md",
+      "sha256": "d94483866c4aba88768579d08dcb63a4bea1434211d33a11a9ed4e521f2e46ee"
+    },
+    {
+      "path": "docs/strategy/AUREN_MANIFESTO_V1.md",
+      "sha256": "dc735ecb97f647d118c920648d4502e30c21275b1fbcbca508e924614a3d37a0"
+    },
+    {
+      "path": "docs/strategy/AUREN_UI_BLUEPRINT.md",
+      "sha256": "e7e433701be9670cbeb9dc8d502427bfb5dbbfaf8de18346e6cc3ccc6b603bc4"
+    },
+    {
+      "path": "docs/strategy/AUREN_VISUAL_BACKBONE.md",
+      "sha256": "0f86defb2fb538328a2609f8ace870b70d35cd209ffb04f34a8cb70e78fc1810"
+    },
+    {
+      "path": "docs/strategy/AUREN_VISUAL_CONTRACT.md",
+      "sha256": "1ee34d06d9dfdcb53596ac67fc752c9007bb26af883cf77fab8a4db1da35ce81"
+    },
+    {
+      "path": "openspec/config.yaml",
+      "sha256": "00adadab9fd91877f21e3c9c67f0cf20040a484f34dc492a6d7fffc3fae71a05"
+    },
+    {
+      "path": "clients/mobile/ConnectedApp.tsx",
+      "sha256": "a30302a0656bfa3a523ce8f7025757a5f1b38e79ca0a829038097314d681d362"
+    },
+    {
+      "path": "clients/mobile/src/ui/library/LibraryHost.tsx",
+      "sha256": "0764005ced8c539426d3160a86275a6801ff44bf4ca3eba2bc75327488c82cd6"
+    },
+    {
+      "path": "clients/mobile/src/ui/contextual/referenceModel.ts",
+      "sha256": "1f953de9222179d8d23a66db11b9a06ad5186bc75b5987f850430188bfcf418f"
+    },
+    {
+      "path": "clients/mobile/src/domain/planV3Types.ts",
+      "sha256": "8474a19c5604902cc8f885026ffdfcf1f3897d906dc9d8ab827a6741f4f043f6"
+    },
+    {
+      "path": "clients/mobile/src/domain/planV3Workout.ts",
+      "sha256": "d0979fddc7451bd17321839a7c35b41b4a96279d0352696457ecd2e1ac1413bd"
+    },
+    {
+      "path": "clients/mobile/src/ui/plan/settingV3.ts",
+      "sha256": "5d431b8cd0187e623c8470ad8664bf14728d9fdc380ee092ddf28f78e2ab6d56"
+    },
+    {
+      "path": "clients/mobile/src/api/firstUseV3.ts",
+      "sha256": "dcd80e0fddcdb700f2522f0b8320016c73ddc800553384810f0e9580d8e640c4"
+    },
+    {
+      "path": "clients/mobile/src/storage/planV3Journal.ts",
+      "sha256": "dff2aee1aa224f45c1143f98d60e46c75bd26b2a19f268bd7732cfd8b4e1b48b"
+    },
+    {
+      "path": "clients/mobile/src/routes/_layout.tsx",
+      "sha256": "8f28c54c096389186e592846dae18a2eab4ad1130ac2ea59d92ee22cd0259201"
+    },
+    {
+      "path": "clients/mobile/test/libraryWitness.json",
+      "sha256": "bcda26dd8978feb2747d3b5d15cb6a8efc17757e7f6f84a3063a6939c9d7d370"
+    },
+    {
+      "path": "clients/mobile/src/api/missionAction.ts",
+      "sha256": "d35c79d80cadd154066b77553e8b78e3e4550007735d8675e094d13108e83c06"
+    }
+  ],
+  "CP4": {
+    "accepted_source_set": "c46ac993525f6333eac5392cb11dd9ffd43d1e1ad2194c8af2d92873bdce7bc0",
+    "six_sources": {
+      "clients/mobile/src/ui/library/LibraryScreen.tsx": "921db2a31f8d6a00f7a71d4613748fa480cfdc7cb3439943bb873e6c915d736d",
+      "clients/mobile/src/ui/library/LibraryActionSurface.tsx": "932900c84dbdb83eb72c761461a165f48177dd8f34606415598a9909b8b84655",
+      "clients/mobile/src/ui/library/libraryPresentation.ts": "d2350f087e86aa5f07f3d03f5e9f06d1d9ff36a3bedf827b70c184c80d2c32fe",
+      "clients/mobile/src/ui/library/LibraryScreen.test.ts": "f17418c3d17a1423ab7dc72749565e9876fae837ef3e0e20e79adcb98dc7ede3",
+      "clients/mobile/src/ui/library/libraryPresentation.test.ts": "17822bf2365a28ce3fb4f867517ae7ab893b92b98079187cb92f30cf2b087ba3",
+      "clients/mobile/src/ui/library/LibraryHost.test.ts": "de98c56a1da6ede059e3b2c5f54d7ab17cc85872deeb981908f301ab478f5905"
+    },
+    "preserved": true,
+    "commit_sha": null,
+    "pixels": "PENDING",
+    "merge": "HOLD"
+  },
+  "Active_Set_V2": {
+    "worktree": "/Users/martinfeldmann/auren-review/active-set-v2-build-20261209",
+    "base_sha": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "protected_24": [
+      {
+        "path": "clients/mobile/src/ui/sessionV2/tokens.ts",
+        "sha256": "486a8b02f14e7945488d2a02c8bbb1d4de647aa6e3506367c6f8a0fb241814bc"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/controls.tsx",
+        "sha256": "3b5aab2e7a1072bf90ec64ccd950cf20e00d1109828b7064d7d3299f6ae291ce"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/SetReadoutV2.tsx",
+        "sha256": "e092d8a0ea7f0849acb0033b90acdf493db3b0e10f1fac1a785dff820f247f88"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/receiptPresentation.ts",
+        "sha256": "be5647e33cfa5db603ddc1f7ee89a02384cedb14dc5f896c2822b6d5154601aa"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/ActiveSetInstrumentV2.tsx",
+        "sha256": "fe9c4a2dc519657035ef9f3c529babf3b2a310473542d06b986200d23f6d7272"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/SessionStructureV2.tsx",
+        "sha256": "bd5d5bf4aa14abd770373295087c748a8f60a04c38321b307fd463572eb2b0f9"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/SessionJournalV2.tsx",
+        "sha256": "445e269af09c79d5d73d026ad08e8cc0b751372587fc22057a310af46935d033"
+      },
+      {
+        "path": "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx",
+        "sha256": "ac58b7ea5a068e43ac426ad789599eaab62d3f89f3390434bc16bca05e9d800e"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/tokens.test.ts",
+        "sha256": "8897db95836d4a2c3fbbb4adf3e22817f042047010a814616a1bca82e0a27120"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/SetReadoutV2.test.ts",
+        "sha256": "64df8f7578d68ad8800b1f3d053c367d2fbcb98c233ed82545ec09b949f53060"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/receiptPresentation.test.ts",
+        "sha256": "8f7886d7507d906380046d9f653e2d11d3dc60c3b027bd155cf82c33fd906108"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/ActiveSetInstrumentV2.test.ts",
+        "sha256": "51d59c17040eb0496c015d0cdc3321651d797bdd525e8569b99d3d225f26276d"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/SessionStructureV2.test.ts",
+        "sha256": "286154898ff5a5ff4b38bbe97913b7488040b0cd247a64692915cba785ac4a32"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/SessionJournalV2.test.ts",
+        "sha256": "aec970cf01ad39eaf84a08f69b910f0077633862ce52997842c1512ccdcab541"
+      },
+      {
+        "path": "clients/mobile/src/ui/sessionV2/journeyContinuityV2.test.ts",
+        "sha256": "17ab69f7781ca5148980efe7a9c17deff106f09ffbd2c0d24ab450a94711d2cf"
+      },
+      {
+        "path": "clients/mobile/src/ui/contract/sessionV2.fixture.json",
+        "sha256": "53b2c96c64f0216d0fcb03a1719fd848a429084945e5354d768a1c0396d607f5"
+      },
+      {
+        "path": "clients/mobile/src/ui/contract/SessionV2Fixture.tsx",
+        "sha256": "1ca674459c463a007fa57aa51a8fca9fd8b5aef28d529d84682f3857971ed80d"
+      },
+      {
+        "path": "clients/mobile/src/ui/contract/ContractFixture.tsx",
+        "sha256": "2f05b042095487364175b852f8863d42b10dd64671b1c67e953282e0ee02929c"
+      },
+      {
+        "path": "clients/mobile/visual-contract/session-v2.spec.ts",
+        "sha256": "fba325af1accd45eb3de8786c756fb5bf04027fc2b7e208d0f5b7469bf253f51"
+      },
+      {
+        "path": "clients/mobile/visual-contract/visual.spec.ts",
+        "sha256": "f2b46fb6d59c9c0458bddf0ae35a99be262219a0b5a9722d8b906c28c68cab65"
+      },
+      {
+        "path": "clients/mobile/src/api/firstUseV3.ts",
+        "sha256": "d4d1a244c6024443ed4a5556f1c7702c25c62cd0a7a910e910c60ab5049cb327"
+      },
+      {
+        "path": "clients/mobile/src/storage/planV3Journal.ts",
+        "sha256": "01a84acf3bc22b96d05e9bac14cd297ee6c9bdfc99edcf71e3d972ba71f6ba84"
+      },
+      {
+        "path": "clients/mobile/src/api/firstUseV3.test.ts",
+        "sha256": "a1cd5b00632017736be8af42b640360b2ebade6e8eea2091a54731d7f362c75c"
+      },
+      {
+        "path": "clients/mobile/src/storage/planV3Journal.test.ts",
+        "sha256": "95606ca4c610c703401a98c6cc9cc9ccfde2d043c9a1498c399b810718717072"
+      }
+    ],
+    "preserved": true,
+    "qualification": "V2_SLICE_HOLD; 121.353s and stale_identity open"
+  },
+  "ontology": {
+    "objects": "O01-O16",
+    "source_sha256": "3e6fbec43a801eb2f78f45775f05420120157f23a4447850c1d6487c57d2a92f",
+    "persistent_changes": false
+  },
+  "design_facts": {
+    "provenance": "existing synthetic fixture; chronology reconstructed for design, not native or server execution",
+    "fixture_sha256": "1a16749ebf61595ff7bc67fb0f37662e7b033f8abc30e8395193362ba9fee2a8",
+    "owner_id": 3,
+    "session_id": 3,
+    "session_profile": "PLAN_V3",
+    "session_name": "Première séance",
+    "se_id": 15,
+    "canonical_exercise_id": "leg-extensions-assises",
+    "display_name": "Leg extension assis machine",
+    "set_id": 29,
+    "set_index": 1,
+    "total_sets": 2,
+    "revision": 1,
+    "observed_setting": {
+      "kind": "MASS_KG",
+      "unit": "kg",
+      "value": 17.5
+    },
+    "context": {
+      "canonical_exercise_id": "leg-extensions-assises",
+      "context_ref": "UX-COMPREHENSION-01 synthetic qualification",
+      "equipment_ref": "UX-COMPREHENSION-01 synthetic device 0",
+      "load_semantics": "MACHINE_DISPLAY_KG",
+      "realization_ref": "initial-candidate-realisation/1.0.0@c05c6596f8f5578bad0b322db8644ebd8f37e319e733d8099a1f4ea18934bdda",
+      "side": "BILATERAL"
+    },
+    "reps": 9,
+    "performed_at": "2026-12-05T22:27:00.687751+00:00",
+    "performed_at_estimated": false,
+    "started_at": "2026-12-05T22:26:50.956814+00:00",
+    "dose": {
+      "evidence_refs": [
+        "EV-01",
+        "EV-04",
+        "EV-11",
+        "EV-14",
+        "EV-15",
+        "EV-16",
+        "EV-54",
+        "EV-55",
+        "EV-80"
+      ],
+      "max_reps": 12,
+      "min_reps": 8,
+      "rest_seconds": 90,
+      "rir_target": 2.0,
+      "source_ref": "initial-hypertrophy-policy/0.2.0-partially-admitted",
+      "work_sets": 2
+    },
+    "exercises": [
+      {
+        "se_id": 15,
+        "canonical_exercise_id": "leg-extensions-assises",
+        "name": "Leg extension assis machine",
+        "sets": 2,
+        "min_reps": 8,
+        "max_reps": 12
+      },
+      {
+        "se_id": 16,
+        "canonical_exercise_id": "chest-press-machine",
+        "name": "Chest press machine",
+        "sets": 2,
+        "min_reps": 8,
+        "max_reps": 12
+      },
+      {
+        "se_id": 17,
+        "canonical_exercise_id": "rowing-chest-supported",
+        "name": "Rowing chest-supported",
+        "sets": 2,
+        "min_reps": 8,
+        "max_reps": 12
+      },
+      {
+        "se_id": 18,
+        "canonical_exercise_id": "romanian-deadlift-halteres",
+        "name": "Soulevé de terre roumain haltères",
+        "sets": 2,
+        "min_reps": 8,
+        "max_reps": 12
+      },
+      {
+        "se_id": 19,
+        "canonical_exercise_id": "tirage-poulie-haute-prise-neutre",
+        "name": "Tirage poulie haute prise neutre",
+        "sets": 2,
+        "min_reps": 8,
+        "max_reps": 12
+      },
+      {
+        "se_id": 20,
+        "canonical_exercise_id": "elevations-laterales-machine",
+        "name": "Élévations latérales machine",
+        "sets": 2,
+        "min_reps": 8,
+        "max_reps": 12
+      },
+      {
+        "se_id": 21,
+        "canonical_exercise_id": "releves-mollets-debout-machine",
+        "name": "Mollets debout machine",
+        "sets": 2,
+        "min_reps": 8,
+        "max_reps": 12
+      }
+    ],
+    "source_observation_currently_completed": true,
+    "prototype_before_states": "reconstruction before the same observed fact, not actual current state",
+    "next_set_id": 30,
+    "next_set_current_completed": false,
+    "op_id": "not supplied by this fixture; prototype creates no UUID",
+    "session_name_source": {
+      "field": "workout_sessions.template_name_snapshot",
+      "session_id": 3,
+      "fixture_sha256": "e208c05ffb131dabcb529287a6943e81738ee462074aeeec0059ddefaaf51ef9",
+      "native_API_observation": false,
+      "product_display_requires": "same-owner/session/profile confirmed MissionAction.payload.session.name; otherwise ID only"
+    }
+  },
+  "external_references": [
+    {
+      "id": "R1",
+      "title": "Hevy - Previous Workout Values",
+      "url": "https://www.hevyapp.com/features/track-exercises/",
+      "adopt": "previous/current separation and reusable template vs live session",
+      "exclude": "no auto-copy into performed values or volume/1RM inference"
+    },
+    {
+      "id": "R2",
+      "title": "Strong - My first workout",
+      "url": "https://help.strongapp.io/article/229-my-first-workout",
+      "adopt": "ordered exercises, explicit set fields and completion, history",
+      "exclude": "checkbox does not prove server readback"
+    },
+    {
+      "id": "R3",
+      "title": "Gravl - official product",
+      "url": "https://gravl.ai/",
+      "adopt": "public plan/log/progress continuity",
+      "exclude": "no prefilling, recovery percentage, strength score or automatic advice imported"
+    },
+    {
+      "id": "R4",
+      "title": "Apple HIG - Buttons",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/buttons.md",
+      "adopt": "explicit action label and primary role",
+      "exclude": "no literal graphical imitation"
+    },
+    {
+      "id": "R5",
+      "title": "Apple HIG - Accessibility",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility.md",
+      "adopt": "200% text, contrast, non-color states",
+      "exclude": "prototype does not qualify native accessibility"
+    },
+    {
+      "id": "R6",
+      "title": "Android - Touch target size",
+      "url": "https://support.google.com/accessibility/android/answer/7101858?hl=en",
+      "adopt": "48dp targets and separation guidance",
+      "exclude": "native measurements pending"
+    }
+  ],
+  "research_limits": "Public documentation inspected 2026-12-15. No installed competitor test or benchmark usability rating claimed.",
+  "design_contrast": {
+    "tokens": {
+      "canvas": "121418",
+      "surface": "1D2026",
+      "surface2": "282D35",
+      "ink": "F4F1EB",
+      "muted": "B2B6BE",
+      "paper": "F1EFEA",
+      "onPaper": "181B20",
+      "subPaper": "535B67",
+      "action": "BAD7F2",
+      "onAction": "121418",
+      "edge": "707887",
+      "edit": "225984",
+      "selected": "C4C9D1",
+      "pending": "F1C788",
+      "error": "F2B3AD",
+      "confirmed": "B9D8BF"
+    },
+    "pairs": [
+      {
+        "foreground": "ink",
+        "background": "canvas",
+        "ratio": 16.36,
+        "minimum": 4.5
+      },
+      {
+        "foreground": "muted",
+        "background": "canvas",
+        "ratio": 9.07,
+        "minimum": 4.5
+      },
+      {
+        "foreground": "muted",
+        "background": "surface",
+        "ratio": 8.03,
+        "minimum": 4.5
+      },
+      {
+        "foreground": "onPaper",
+        "background": "paper",
+        "ratio": 15.02,
+        "minimum": 4.5
+      },
+      {
+        "foreground": "subPaper",
+        "background": "paper",
+        "ratio": 5.97,
+        "minimum": 4.5
+      },
+      {
+        "foreground": "onAction",
+        "background": "action",
+        "ratio": 12.37,
+        "minimum": 4.5
+      },
+      {
+        "foreground": "edit",
+        "background": "paper",
+        "ratio": 6.46,
+        "minimum": 4.5
+      },
+      {
+        "foreground": "edge",
+        "background": "canvas",
+        "ratio": 4.15,
+        "minimum": 3
+      },
+      {
+        "foreground": "edge",
+        "background": "surface",
+        "ratio": 3.67,
+        "minimum": 3
+      },
+      {
+        "foreground": "selected",
+        "background": "surface",
+        "ratio": 9.81,
+        "minimum": 3
+      },
+      {
+        "foreground": "pending",
+        "background": "canvas",
+        "ratio": 11.65,
+        "minimum": 4.5
+      },
+      {
+        "foreground": "error",
+        "background": "canvas",
+        "ratio": 10.38,
+        "minimum": 4.5
+      },
+      {
+        "foreground": "confirmed",
+        "background": "canvas",
+        "ratio": 11.97,
+        "minimum": 4.5
+      }
+    ],
+    "method": "WCAG relative luminance, exact hex, opaque surfaces only; not native conformance"
+  },
+  "historical_preparation_checks_R1": {
+    "status": "READY_FOR_EXPERIENCE_DIRECTION_AND_MIGRATION_REVIEW",
+    "canonical_remote_fresh": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "code_product_changed": false,
+    "CP4_6_sources_unchanged": true,
+    "V2_24_sources_unchanged": true,
+    "check_scope": "ISOLATED (16 documentary paths at final check)",
+    "spec_protocol": "PASS",
+    "OpenSpec_strict": "PASS",
+    "documentation_targeted_broad_tests": {
+      "pass": 25,
+      "fail": 0,
+      "files": [
+        "tests/test_spec_protocol.py",
+        "tests/test_scope_guard.py",
+        "tests/test_ui_iteration_protocol.py"
+      ]
+    },
+    "ruff_new_python": "N/A no new Python source",
+    "ruff_budget": {
+      "warnings": 260,
+      "budget": 548,
+      "result": "PASS"
+    },
+    "prototype": {
+      "scope": "prototype HTML design only; no native/build or human acceptance",
+      "page_errors": [],
+      "external_http_requests": 0,
+      "flow": "programmes -> editing -> pending -> pending journal -> pending -> ACK -> readback -> journal",
+      "same_values": true,
+      "no_false_pending_confirmation": true,
+      "rendered_design_screens": 17
+    },
+    "secret_scan_handoff": "PASS_0_FINDINGS_REDACTED",
+    "independent_builder_check": "no important questions left; onPressIn port and bound resume-label passthrough incorporated",
+    "native_acceptance": "UNKNOWN_NOT_EXECUTED",
+    "user_comprehension": "UNKNOWN_NOT_EXECUTED",
+    "operator_direction": "PENDING",
+    "build_authorized": false,
+    "commit_push_PR_CI_merge": "NOT_EXECUTED",
+    "release_DATA": "NOT_AUTHORIZED"
+  },
+  "current_revision": {
+    "revision": "R2_PO_AMENDMENTS_A_E_20261215",
+    "state": "READY_FOR_REVISION_ADMISSION_BUILD_NOT_AUTHORIZED",
+    "direction": "DESIGN_DIRECTION_ACCEPTED_WITH_AMENDMENTS",
+    "canonical_remote_fresh": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "allowlist_unchanged": true,
+    "coverage_unique": {
+      "product": 22,
+      "tests": 20,
+      "bench": 3,
+      "future_references": 16
+    },
+    "preserved": {
+      "CP4_6": true,
+      "V2_24": true,
+      "G1A_pre_post_9": true,
+      "R1_packet_7": true,
+      "canonical_contracts_and_sources": true
+    },
+    "check_scope": "ISOLATED documentary delta",
+    "targeted_broad_documentation_guards": {
+      "pass": 25,
+      "fail": 0
+    },
+    "OpenSpec_strict": "PASS",
+    "spec_protocol": "PASS",
+    "ruff_budget": {
+      "warnings": 260,
+      "budget": 548,
+      "result": "PASS"
+    },
+    "ruff_new_python": "N/A no new Python product source",
+    "prototype": {
+      "scope": "R2 design prototype only; not product/native/human acceptance",
+      "checks": [
+        {
+          "name": "source tuple S1 not S2",
+          "result": true
+        },
+        {
+          "name": "entry starts empty",
+          "result": true
+        },
+        {
+          "name": "chronology visibly labelled",
+          "result": true
+        },
+        {
+          "name": "save enabled 17,5",
+          "result": true
+        },
+        {
+          "name": "verify does not manufacture ACK",
+          "result": true
+        },
+        {
+          "name": "pending journal not relu",
+          "result": true
+        },
+        {
+          "name": "read action alone does not manufacture readback",
+          "result": true
+        },
+        {
+          "name": "same illustrated fact and version",
+          "result": true
+        },
+        {
+          "name": "prescribed vs observed vs permission",
+          "result": true
+        },
+        {
+          "name": "no timer glyph and no enabled continuation",
+          "result": true
+        },
+        {
+          "name": "S2 not prefilled from S1",
+          "result": true
+        },
+        {
+          "name": "UNKNOWN verify preserves issue",
+          "result": true
+        },
+        {
+          "name": "back from UNKNOWN not known session",
+          "result": true
+        },
+        {
+          "name": "retry library distinct and conservative",
+          "result": true
+        },
+        {
+          "name": "retry not known session/catalogue",
+          "result": true
+        },
+        {
+          "name": "owner verification distinct from retry",
+          "result": true
+        },
+        {
+          "name": "save enabled 18,5",
+          "result": true
+        },
+        {
+          "name": "different values cannot acquire source F1/v1",
+          "result": true
+        },
+        {
+          "name": "no business countdown in prototype",
+          "result": true
+        },
+        {
+          "name": "no JavaScript errors",
+          "result": true
+        },
+        {
+          "name": "zero network calls",
+          "result": true
+        }
+      ],
+      "pass": 21,
+      "fail": 0,
+      "page_errors": [],
+      "external_http_requests": 0,
+      "human_results": "UNKNOWN",
+      "native": "NOT_EXECUTED"
+    },
+    "prototype_sha256": "c5fafcbb3b9783066a571974bf898f57cfdb785f28015c8cb6f533ecd63e8968",
+    "revision_fingerprint_sha256": "f18fb8733015cdb07399e38dbc216bab0352e66bf4f45d5d49c5956b4487b0c8",
+    "revision_fingerprint_scope": "02-05 external documents/prototype plus proposed BUILD_SCOPE.json, excludes self-referential receipt and PDF",
+    "files_fingerprints": {
+      "02_BUILD_SCOPE_CONSOLIDE.md": "9d363e2b40d95e85cfc755f770fe9766ad974c0f56d4e13be6389e5ef594706e",
+      "03_AMENDEMENTS_A1_A6_CONSOLIDES.md": "2579eb020693ff3fafc9c95925a76c1d45cf3a063a6c1e3da4a878a2e7720f1c",
+      "04_PLAN_EXECUTION_CONSOLIDE.md": "c5eacac874f5de41eb83fad0236716ba9e71a2dd201a2a46ce181c4d5a941fd8",
+      "05_PROTOTYPE_CORRIGE.html": "c5fafcbb3b9783066a571974bf898f57cfdb785f28015c8cb6f533ecd63e8968",
+      "openspec/BUILD_SCOPE.json": "0e0221ab469893790a96e5420eff43f8e536592ae58b28e40385bc38a68a7d9d"
+    },
+    "initial_harness_observation": "one disabled-save timeout; targeted preconditions and current21assertions passed; initial cause UNKNOWN, no product correction inferred",
+    "new_independent_review_R2": "NOT_CLAIMED; documentary self-review, historical builder checks preserved",
+    "human_native_physical": "UNKNOWN_NOT_EXECUTED",
+    "product_code_changes": false,
+    "canonical_visual_unlock_applied": false,
+    "commit_push_PR_CI_merge": "NOT_EXECUTED",
+    "APK_OTA_release_DATA": "NOT_AUTHORIZED"
+  },
+  "current_admission": {
+    "reference": "PO DECISION / R2 ADMISSION",
+    "date": "2026-12-15",
+    "source": "operator message in conversation",
+    "verdict": "R2_ADMITTED_BUILD_NOT_AUTHORIZED",
+    "admitted_revision_fingerprint": "f18fb8733015cdb07399e38dbc216bab0352e66bf4f45d5d49c5956b4487b0c8",
+    "allowlist_fingerprint_sha256": "5c0c449a35db6d4236703c9df49655f1b221f3f3c464fe19199ee6749f7bbd59",
+    "counts": {
+      "product": 22,
+      "tests": 20,
+      "bench": 3,
+      "conditional_references": 16
+    },
+    "amendments_A_E": "TREATED",
+    "A1_A6": "ACCEPTED_CONSOLIDATED_SUBJECT_TO_EXISTING_GOVERNANCE",
+    "organization": "I0-I5_SINGLE_DELIVERY",
+    "build": false,
+    "canonical_application": false,
+    "commit_merge_data_deploy": false
+  },
+  "build_authorized": true,
+  "canonical_application": "A1-A6 additive scoped visual exceptions only; domain contracts unchanged",
+  "build_act": {
+    "reference": "CARNET-R2-GO-BUILD-20261215",
+    "date": "2026-12-15",
+    "source": "operator GO in conversation, in reply to exact proposed act",
+    "proposed_act_sha256": "5a68e62a729f90b354f80f3926f12526b4421af2a38c7d8613a2ac9fcb261666",
+    "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "allowlist_sha256": "5c0c449a35db6d4236703c9df49655f1b221f3f3c464fe19199ee6749f7bbd59",
+    "build": true,
+    "release": false,
+    "DATA": false,
+    "pixels": "PENDING",
+    "lease_transfer": "8 named edit rights only; old worktrees unchanged"
+  },
+  "current_build": {
+    "date": "2026-12-15",
+    "status": "HOLD_INTEGRATION_TEST_SCOPE_NATIVE_PARTIAL",
+    "base_sha": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "candidate_commit_sha": null,
+    "source_fingerprint_sha256": "b55a12a37be8fc9e3e845e3ca31acc4b85ed606c27bb07cfd0e395aebaa94025",
+    "scope": {
+      "product": 22,
+      "tests": 20,
+      "bench": 3,
+      "future_references": 16,
+      "unchanged": true
+    },
+    "local": {
+      "scoped_mobile_broad": {
+        "suites": 37,
+        "passed": 295,
+        "failed": 0
+      },
+      "additional_connected_broad": {
+        "suites": 6,
+        "passed": 63,
+        "failed": 37,
+        "failed_suite": "clients/mobile/src/sync/connectedApp.test.ts",
+        "cause": "test doubles still intercept old presentation imports; actual candidate imports new scoped consumers",
+        "source_unchanged": true
+      },
+      "typescript": "PASS",
+      "governance_tests": {
+        "passed": 37,
+        "failed": 0
+      },
+      "openspec_strict": "PASS",
+      "spec_protocol": "PASS",
+      "ruff_budget": "260<=548 PASS",
+      "gitleaks": "PASS, zero findings, final bounded source scan"
+    },
+    "independent_review": {
+      "critical": 0,
+      "important": 3,
+      "minor": 2,
+      "minor_regraded_for_user_effect": 2,
+      "fixes": "RED_TO_GREEN; final fix evidence in ledger, no independent re-review claimed",
+      "native_header_fix": "RED_TO_GREEN after exact native observation",
+      "legacy_detail_parity": "RED_TO_GREEN with unchanged SessionSetDetails"
+    },
+    "integrity": {
+      "real_SQLite_cold_reopen": true,
+      "logical_commands": 1,
+      "transport_attempts": 2,
+      "logical_applications": 1,
+      "new_UUID_count": 1,
+      "historical_commands_replayed": false,
+      "CP4_V2_prior_sources_unchanged": true,
+      "protected_authorities_unchanged": true,
+      "historical_baselines_unchanged": true
+    },
+    "native": {
+      "platform": "iOS26.3 simulator, installed ExpoGo58.0.7",
+      "device": "F741E94A-50B6-4430-9E2F-1A33E97D4358",
+      "physical": false,
+      "actual_window": {
+        "width": 390,
+        "height": 844,
+        "scale": 3
+      },
+      "layout_container_width": 360,
+      "fonts_observed": [
+        1,
+        1.786,
+        2.143
+      ],
+      "exact_fonts_160_200": "NOT_OBSERVED",
+      "width480": "UNKNOWN / no full native viewport proof",
+      "bundle_identity": "Hermes executed bytes equals HTTP; source-map bytes verified; exact exported consumers mounted",
+      "fixture": "read-only archived synthetic owner3/session3/S1set29, not fresh server action or a live QA observation",
+      "native_interaction": "HOLD: CUA Simulator capture -10005, input unavailable; no keyboard/focus/clicked journey claimed",
+      "TalkBack_VoiceOver": "UNKNOWN",
+      "Linux_renderer": "HOLD: Docker daemon unavailable; no workflow or baseline changed",
+      "large_text_reservation": "First viewport dominated by large heading; reachability by scrolling/IME not qualified, no full reflow PASS.",
+      "bundle_sha256": "4a7c1f1630a28afaeb2e95d7f1fb88bc9538450a522b8c88e8a250cee7bfda54",
+      "bundle_bytes": 8759996,
+      "matched_sources": 10
+    },
+    "delivery": {
+      "pixels": "PENDING",
+      "16_references": "CONDITIONAL_NOT_CREATED",
+      "commit": false,
+      "push": false,
+      "PR": null,
+      "CI_candidate": "NOT_EXECUTED_BEFORE_PIXELS",
+      "merge": false,
+      "release": false,
+      "DATA": false
+    },
+    "next_decision": {
+      "action": "AUTHORIZE_ONE_TEST_SCOPE_EXTENSION",
+      "path": "clients/mobile/src/sync/connectedApp.test.ts",
+      "patch": "CONNECTED_TEST_SCOPE_AMENDMENT.patch",
+      "patch_sha256": "0adfc86fed44548ee2be81ae0e47b92efad0ab9413025d58e6c772d01a850752",
+      "source_sha256": "1e762ec7f89b4482ee7c1556608b6fa05246f70436ff9a1ed295b34ff6988b45",
+      "change": "three mock/requireActual bindings only; no test assertion or product change; not yet applied"
+    }
+  },
+  "test_scope_amendment": {
+    "reference": "CARNET-R2-TEST-SCOPE-AMENDMENT-20261215",
+    "date": "2026-12-15",
+    "source": "PO DECISION / TEST SCOPE AMENDMENT in conversation",
+    "verdict": "TEST_SCOPE_EXTENSION_AUTHORIZED_INTEGRATION_HOLD",
+    "path": "clients/mobile/src/sync/connectedApp.test.ts",
+    "patch_sha256": "0adfc86fed44548ee2be81ae0e47b92efad0ab9413025d58e6c772d01a850752",
+    "before_sha256": "1e762ec7f89b4482ee7c1556608b6fa05246f70436ff9a1ed295b34ff6988b45",
+    "after_sha256": "cd163c1bb9586fe1f5f8972747dbc307a7ce29d02ec605e85d1bf1655c38c3aa",
+    "only_change": "three mock/requireActual bindings",
+    "assertions_fixtures_product_changes": false,
+    "allowlist_before": "5c0c449a35db6d4236703c9df49655f1b221f3f3c464fe19199ee6749f7bbd59",
+    "allowlist_after": "069195f56bcb14d4c05a769a2c8914afaeaeb6932dc3043d06e4640e604c36d8",
+    "current_counts": {
+      "product": 22,
+      "tests": 21,
+      "bench": 3,
+      "conditional_references": 16
+    }
+  },
+  "test_scope_verification": {
+    "reference": "CARNET-R2-TEST-SCOPE-AMENDMENT-20261215",
+    "status": "HOLD_REMAINING_INTEGRATION_FAIL_NATIVE_PARTIAL",
+    "act": {
+      "reference": "CARNET-R2-TEST-SCOPE-AMENDMENT-20261215",
+      "date": "2026-12-15",
+      "source": "PO DECISION / TEST SCOPE AMENDMENT in conversation",
+      "verdict": "TEST_SCOPE_EXTENSION_AUTHORIZED_INTEGRATION_HOLD",
+      "path": "clients/mobile/src/sync/connectedApp.test.ts",
+      "patch_sha256": "0adfc86fed44548ee2be81ae0e47b92efad0ab9413025d58e6c772d01a850752",
+      "before_sha256": "1e762ec7f89b4482ee7c1556608b6fa05246f70436ff9a1ed295b34ff6988b45",
+      "after_sha256": "cd163c1bb9586fe1f5f8972747dbc307a7ce29d02ec605e85d1bf1655c38c3aa",
+      "only_change": "three mock/requireActual bindings",
+      "assertions_fixtures_product_changes": false,
+      "allowlist_before": "5c0c449a35db6d4236703c9df49655f1b221f3f3c464fe19199ee6749f7bbd59",
+      "allowlist_after": "069195f56bcb14d4c05a769a2c8914afaeaeb6932dc3043d06e4640e604c36d8",
+      "current_counts": {
+        "product": 22,
+        "tests": 21,
+        "bench": 3,
+        "conditional_references": 16
+      }
+    },
+    "checks": {
+      "connected_exact": {
+        "pass": 68,
+        "fail": 1,
+        "total": 69
+      },
+      "affected_broad": {
+        "pass": 111,
+        "fail": 1,
+        "total": 112,
+        "suites_pass": 9,
+        "suites_fail": 1
+      },
+      "typescript": "PASS",
+      "scope": "ISOLATED; scoped broad executed; no full sweep",
+      "spec_protocol": "PASS",
+      "openspec_strict": "PASS",
+      "ruff_budget": "PASS260<=548; no new Python",
+      "gitleaks_amended_test_and_supplement": "PASS0findings",
+      "diff_whitespace": "PASS"
+    },
+    "failure": {
+      "test": "le vrai bilan ne réutilise pas un ancien ACK pour une commande plus récente en attente",
+      "path": "clients/mobile/src/sync/connectedApp.test.ts:576",
+      "expected_series_labels": 1,
+      "actual_series_labels": 2,
+      "pending_assertion": "PASS",
+      "no_old_ACK_assertion": "PASS",
+      "mechanism": "summary FactRow remains mounted while canonical SessionSetDetails Modal is open; both render Série1",
+      "native_visible_duplicate": "NOT_QUALIFIED",
+      "product_fix_applied": false,
+      "assertions_relaxed": false
+    },
+    "native": {
+      "device": "F741E94A-50B6-4430-9E2F-1A33E97D4358",
+      "platform": "iOS26.3 simulator / installed ExpoGo58.0.7",
+      "window": {
+        "width": 390,
+        "height": 844,
+        "scale": 3
+      },
+      "layout_container_width": 360,
+      "fonts": [
+        1,
+        1.786
+      ],
+      "scenario": "experience-entry-ready-360",
+      "owner": 3,
+      "session": 3,
+      "set": 29,
+      "source": "pinned archived synthetic readonly fixture",
+      "bundle_sha256": "4a7c1f1630a28afaeb2e95d7f1fb88bc9538450a522b8c88e8a250cee7bfda54",
+      "executed_equals_http": true,
+      "source_map_parity": "25/25",
+      "actual_system_keyboard": "native numeric keypad9 pressed",
+      "load_to_reps": "17,5 kg affichés retained",
+      "cancel": "repetitions restored empty; load17,5 retained",
+      "close_reopen": "9 repetitions retained",
+      "submit": "enabled after both values; never pressed",
+      "screenreader_focus": "UNKNOWN; AX focus reports simulator window",
+      "screenreader_speech": "UNKNOWN",
+      "large_font": "field/unit and primary action reachable after native scroll; content passes behind status bar, reservation retained",
+      "keyboard_harness": "hardware typeText17,5 produced17m5; corrected through native AX value, then actual keypad9; no save",
+      "real_journal_navigation": "UNKNOWN; fixture journal callback intentionally noop",
+      "physical": "UNKNOWN",
+      "Android_480": "UNKNOWN",
+      "font_restored": "large / observed1.0",
+      "metro_listener": "own pid53121 stopped after cwd/port revalidation"
+    },
+    "delivery": {
+      "product_changed_this_act": false,
+      "fixtures_changed_this_act": false,
+      "assertions_changed_this_act": false,
+      "UI_commit": false,
+      "CI": "NOT_RUN",
+      "merge": false,
+      "baselines_created": 0,
+      "pixels": "PENDING",
+      "release": false
+    },
+    "next": "Disposition of remaining completion-detail presentation FAIL; preserve strict test and native layout reservation before pixels/integration gate"
+  },
+  "native_integration_fix_act": {
+    "reference": "CARNET-R2-NATIVE-INTEGRATION-FIXES-20261215",
+    "source": "PO DECISION / R2 NATIVE INTEGRATION in conversation",
+    "date": "2026-12-15",
+    "decision": "TWO_BOUNDED_FIXES_AUTHORIZED_INTEGRATION_HOLD_PIXELS_PENDING",
+    "completion_behavior_only": "clients/mobile/src/ui/TrainingCompleteScreen.tsx",
+    "safe_area_scope": "diagnose first; only already-authorized presentation components and their scoped tests",
+    "no_UI_commit_merge_release": true,
+    "connected_test_sha256": "cd163c1bb9586fe1f5f8972747dbc307a7ce29d02ec605e85d1bf1655c38c3aa"
+  },
+  "current_status": "LOCAL_GATES_PASS_EXACT_HEAD_CI_PENDING",
+  "native_integration_fix_results": {
+    "reference": "CARNET-R2-NATIVE-INTEGRATION-FIXES-20261215",
+    "status": "HOLD_REVIEW_IMPORTANT_NATIVE_RELOAD_UNQUALIFIED",
+    "checks": {
+      "connected_exact": {
+        "pass": 69,
+        "fail": 0
+      },
+      "affected_broad_final": {
+        "pass": 385,
+        "fail": 0,
+        "suites": 42
+      },
+      "typescript": "PASS",
+      "completion_red_to_green": "70pass/3fail ->73pass0fail combined existing strict ConnectedApp and two new completion regressions",
+      "safe_area_Jest_red_to_green": "3pass1fail ->4pass0fail",
+      "hot_reflow_red_to_green": "4pass1fail ->5pass0fail",
+      "native_geometry": "RED unit+top viewport ->GREEN exact final geometry",
+      "old_assertions": "PRESERVED",
+      "spec_protocol": "PASS",
+      "openspec_strict": "PASS",
+      "ruff_budget": "260<=548 PASS",
+      "gitleaks_code_and_packet": "PASS0findings",
+      "diff_whitespace": "PASS",
+      "proposed_patch_applicability": "PASS_check_only_NOT_APPLIED"
+    },
+    "current_diff": "3presentation components +3scoped tests from46file manifest; connectedApp.test hash unchanged",
+    "native": {
+      "platform": "iOS26.3 simulator / existing ExpoGo58.0.7",
+      "physical": false,
+      "owner": 3,
+      "session": 3,
+      "set": 29,
+      "facts": "same pinned archived synthetic fixture;17,5kg affichés and9repetitions, never submitted",
+      "actual_window": [
+        390,
+        844
+      ],
+      "review_container_width": 360,
+      "font_scales": [
+        1,
+        1.786
+      ],
+      "exact_160_200": "NOT_CLAIMED",
+      "keyboard": "system decimal/number pad;9 native key; loadAXvalue",
+      "editing_and_close": "values retained; no commands sent",
+      "hot_cycle": "1 ->1.786 ->1; final widths130/130",
+      "safe_area": "scroll viewporty47; active field and unit inside visible area; native scroll remains clipped",
+      "source_parity": "25/25 product and bench; Hermes full bundle equalsHTTP after final cold opening",
+      "bilan_native": "UNKNOWN:no existing admitted native fixture of new Legacy completion used",
+      "real_journal_navigation": "UNKNOWN:structural fixture callbacknoop",
+      "VoiceOver_TalkBack_focus_speech": "UNKNOWN",
+      "Android_480_and_physical": "UNKNOWN",
+      "reload_exit": "SIGSEGV11 on explicit Expo development Reload; causeUNKNOWN; one cold reopening succeeded, no reclassification"
+    },
+    "review": {
+      "reviewer": "carnet_r2_native_final_review",
+      "mode": "independent read-only whole candidate and final narrow width addendum",
+      "critical": 0,
+      "important": 1,
+      "minor": 1,
+      "latest_corrected_components_new_critical_important": 0,
+      "important_finding": {
+        "path": "clients/mobile/src/ui/contextual/ContextualInstrument.tsx:82",
+        "trigger": "Default collapsed options; primary Verify -> onSync or refreshExecution rejection",
+        "effect": "failedVerify and controller notice are only rendered inside optionsOpen; no error/live announcement",
+        "source_preexisting_current_act": true,
+        "status": "OPEN_OUTSIDE_TWO_BOUNDED_FIXES",
+        "proposed_patch": "IMPORTANT_NOTICE_PROPOSED.patch"
+      },
+      "minor_finding": {
+        "path": "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts:30",
+        "effect": "Any-tree20 assertion is weaker than primary context-recorded-value carrier assertion",
+        "status": "DEFERRED_NOT_CHANGED"
+      },
+      "addendum": "No Critical/Important in final measured pairWidth delta; values/callbacks remain controlled. Native final hot130/130 and large viewport47 accepted only as observed configuration evidence. Reload SIGSEGV causalUNKNOWN preserved. No review verdict of delivery."
+    },
+    "delivery": {
+      "pixels": "PENDING",
+      "baseline_created": 0,
+      "UI_commit": false,
+      "CI": "NOT_EXECUTED",
+      "merge": false,
+      "release": false,
+      "DATA": false
+    },
+    "next": "Authorize/dispose exact two-path verification-notice fix; keep independent reload incident and native/physical gates open",
+    "actual_delta_paths": [
+      "clients/mobile/src/ui/experience/ExperienceScreen.tsx",
+      "clients/mobile/src/ui/experience/ValuePair.tsx",
+      "clients/mobile/src/ui/TrainingCompleteScreen.tsx",
+      "clients/mobile/src/ui/experience/ExperienceScreen.test.ts",
+      "clients/mobile/src/ui/experience/ValuePair.test.ts",
+      "clients/mobile/src/ui/TrainingCompleteScreen.test.ts"
+    ],
+    "final_product_bench_fingerprint": "ea18d524a71a45b22cde04ba43fc856ae6d8ed89c2c3b9d7c66d994780b355ea",
+    "final_source_hashes_verified": true
+  },
+  "direct_manipulation_directive": {
+    "reference": "PO DIRECTIVE / DIRECT MANIPULATION RESET",
+    "date": "2026-12-15",
+    "decision": "CURRENT_INPUT_AFFORDANCES_REJECTED_DIRECT_MANIPULATION_DIRECTION_ACCEPTED_BUILD_NOT_AUTHORIZED",
+    "design": true,
+    "build": false,
+    "merge": false,
+    "release": false,
+    "DATA": false,
+    "next_gate": "DIRECT_MANIPULATION_SCOPE_REVIEW",
+    "product_code_changed": false,
+    "scope_proposal": "openspec/changes/product-experience-reset/direct-manipulation/BUILD_SCOPE.json"
+  },
+  "current_directive_build_authorized": true,
+  "historical_R2_authorization_scope": "Original R2 build only, does not authorize direct-manipulation proposal",
+  "direct_manipulation_admission": {
+    "reference": "CARNET-DM01-ADMISSION-20261215",
+    "date": "2026-12-15",
+    "source": "PO DECISION / DIRECT_MANIPULATION_SCOPE_REVIEW, operator message in conversation",
+    "verdict": "DESIGN_ADMITTED_DM01_SCOPE_ADMITTED_BUILD_NOT_AUTHORIZED",
+    "product_paths": [
+      "clients/mobile/src/ui/experience/ValuePair.tsx",
+      "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+      "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx"
+    ],
+    "test_paths": [
+      "clients/mobile/src/ui/experience/ValuePair.test.ts",
+      "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+      "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+      "clients/mobile/src/ui/plan/planV3RecordTime.test.ts"
+    ],
+    "visual_amendment": "DM-01_ADMITTED_LOCAL_NOT_APPLIED",
+    "legacy_cycle": "closure -> commitEdit -> canonical echo -> explicit recording; recording unavailable during commit transaction; no queued submit",
+    "source_fingerprint": "ea18d524a71a45b22cde04ba43fc856ae6d8ed89c2c3b9d7c66d994780b355ea",
+    "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "build": false,
+    "commit_PR_merge_release_DATA": false,
+    "next_gate": "GO_BUILD_DIRECT_MANIPULATION"
+  },
+  "direct_manipulation_build_act": {
+    "reference": "CARNET-DM01-GO-BUILD-FINAL-20261215",
+    "date": "2026-12-15",
+    "source": "operator exact GO BUILD in conversation",
+    "proposed_act_sha256": "7c5b5ada4156978ad5cc84c4aad2ec7a82023694a183aa9d507010b86b96dab1",
+    "scope_fingerprint": "4befdd365a2ec1755163385573f6743f3c462b1316587ccfd703523821355a2e",
+    "source9_fingerprint": "b6990cf96c40d9d840d06dad8325d6871bd1378b6ef6d967a338d16d61dcad5a",
+    "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "candidate_commit": null,
+    "build": true,
+    "UI_commit_before_pixels": false,
+    "release": false,
+    "DATA": false
+  },
+  "i5_visual_bench_build": {
+    "reference": "CARNET-I5-VISUAL-BENCH-GO-BUILD-20261216",
+    "base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "source48": "792add3b230fa0c191c01890bef3031510d2f913e94021e345c5ce6fc353132b",
+    "DM01": "94503ff1ccfa8e878c14a64d5a6236c3192e609f92d3906d0fe1114f88ee6391",
+    "source49": "9b5f563a6be6db6e134afb9491e0adae32462e63410003297c0235c191486609",
+    "scope": "one additional visual test path only; sources48 frozen",
+    "pixels": "PENDING",
+    "new_baselines": "NOT_AUTHORIZED_BEFORE_PO",
+    "CI": "NOT_RUN",
+    "execution_status": "EXPLICIT_TRANSFER_RESOLVED_LOCAL_GATES_PASS",
+    "external_visual_spec_preserved_sha256": "f2b46fb6d59c9c0458bddf0ae35a99be262219a0b5a9722d8b906c28c68cab65"
+  },
+  "i5_visual_admission": {
+    "act": "CARNET-I5-VISUAL-ACCEPTANCE-20261216",
+    "source50": "d5f632379287dcf294d733494be4f2759ed9225bacfc414023924092127a0ff1",
+    "source49_unchanged": "9b5f563a6be6db6e134afb9491e0adae32462e63410003297c0235c191486609",
+    "source48_unchanged": "792add3b230fa0c191c01890bef3031510d2f913e94021e345c5ce6fc353132b",
+    "pixels": "ACCEPT_SCOPED_NORMAL14",
+    "normal_ref_count": 14,
+    "rejected200": 2,
+    "physical_readers": "UNKNOWN",
+    "status": "LOCAL_GATES_PASS_REVIEW_NO_CRITICAL_IMPORTANT_CI_PENDING"
+  },
+  "rel03_test_scope_amendment": {
+    "reference": "CARNET-R2-REL03-TEST-SCOPE-GO-20261216",
+    "date": "2026-12-16",
+    "source": "operator reply: Oui go path et conitnue sur ton critical path",
+    "verdict": "EXACT_TEST_PATCH_AUTHORIZED",
+    "base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "candidate_before": "7755d2e2fb66ef4a8be3e3601fad1222f6cf7969",
+    "only_added_path": "tests/test_qa_delivery_pipeline.py",
+    "patch_sha256": "976f708011c2e9e82c20235f740ef61a406e65a6759dc8fc175dce4df3ce210d",
+    "before_sha256": "4392788d0cba994bbde43ba679cc2b93a987aca7b7c9e57a6b5de8f7b2f95304",
+    "after_sha256": "26ec53aa0c5168afd8a6bf869b313c91dab71bec24d0a986defa523009399f7a",
+    "only_change": "strict expected source SHA updated to already-admitted canonical target; no assertion removed or relaxed",
+    "historical_red": {
+      "run": 49814563660,
+      "job": 153480392694,
+      "test": "tests/test_qa_delivery_pipeline.py:78",
+      "expected": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+      "actual": "0d3f9fdc41c31e3071309b448108d106d777892a"
+    },
+    "product_manifest_changes": false,
+    "retry_red_run": false,
+    "release_DATA_OPS": false,
+    "local_verification": {
+      "red": "1 FAIL, old strict SHA expectation reproduced",
+      "targeted": "168 PASS",
+      "broad": "358 PASS, release/OVH/shared-host/visual governance",
+      "ruff": "PASS",
+      "budget": "260<=548 PASS",
+      "spec_protocol": "PASS",
+      "openspec_strict": "39 PASS",
+      "source51": "ff2b332149491db9493f733c7df9d0129817bfb13164ff4f674ac3a9a861a87d",
+      "source50_unchanged": true,
+      "new_HEAD_CI": "PENDING"
+    }
+  }
+}

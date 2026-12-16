@@ -4,10 +4,18 @@ import React,{useRef,useState} from 'react';
 import {Text,View} from 'react-native';
 import type {MissionAction,MissionPath} from '../../api/missionAction';
 import type {MissionResourceState} from '../../api/missionActionResource';
-import {InstrumentSurface} from '../body/InstrumentSurface';
+
 import {MissionCockpitFrame} from './MissionCockpitFrame';
-import {CalibrationAction,CalibrationLink} from '../plan/calibrationControls';
-import {type} from '../theme';
+
+import {Action,type ActionProps} from '../experience/Action';
+import {palette,typography} from '../experience/tokens';
+const color={field:palette.canvas,plate:palette.surface,ink:palette.ink,ink2:palette.muted,ink3:palette.muted,line:palette.edge,signal:palette.action,system:palette.action};
+const type={body:typography.body,bodyStrong:{...typography.body,fontWeight:'600' as const},small:typography.label,eyebrow:typography.label,figure:{...typography.value,color:palette.ink}};
+const space={gutter:20};
+type LocalActionProps=Omit<ActionProps,'kind'>&{primary?:boolean;active?:boolean};
+function CalibrationAction(p:LocalActionProps){return <Action {...p} kind={p.primary?'primary':'secondary'} selected={p.active}/>;}
+function CalibrationLink(p:LocalActionProps){return <Action {...p} kind={p.expanded===undefined?'navigation':'disclosure'}/>;}
+
 
 export type MissionActionHostProps={
  read:MissionResourceState;path:MissionPath;checking?:boolean;refusal?:string|null;offline?:boolean;onReadOwned?:()=>Promise<void>;
@@ -62,14 +70,14 @@ function MissionOrientation(p:MissionActionHostProps){
  };
  const owned=!p.local&&!p.refusal&&p.read.state==='confirmed'&&(p.read.value.state==='RESUME'||p.read.value.state==='FIRST_SESSION_HISTORY')?p.read.value.payload:null;
  return <MissionCockpitFrame identity={p.notice?<Text testID="library-pending-today" style={type.small}>{p.notice}</Text>:null} footer={<>
-  <CalibrationAction testID="mission-action-primary" label={view.label} busy={busy||view.pending||p.checking} onPress={()=>void submit()}/>
+  <CalibrationAction primary testID="mission-action-primary" label={view.label} busy={busy||view.pending||p.checking} onPress={()=>void submit()}/>
   {!p.local?<CalibrationLink testID="mission-action-other" label={p.path==='FIRST_USE'?'Autres parcours':'Premier parcours'} onPress={()=>p.onSelectPath(p.path==='FIRST_USE'?'HISTORICAL':'FIRST_USE')} disabled={busy}/>:null}
   {p.onReadOwned?<CalibrationLink testID="mission-action-read-owned" label="Lire la séance enregistrée" onPress={()=>void p.onReadOwned?.()}/>:null}
   <CalibrationLink testID="mission-action-journal" label="Journal" onPress={p.onOpenJournal}/>
  </>}>
-  <InstrumentSurface label={view.title} state={p.local?'À vérifier':p.read.state==='confirmed'?'Lecture reçue':'Lecture à vérifier'}>
-   <Text accessibilityLiveRegion="polite" style={type.bodyStrong}>{view.fact}</Text>
-  </InstrumentSurface>
+  <View style={{backgroundColor:palette.paper,borderRadius:20,padding:20,gap:8}}><Text style={{...typography.label,color:palette.subPaper}}>{view.title}</Text>
+   <Text accessibilityLiveRegion="polite" accessibilityRole="header" style={{...typography.title,color:palette.onPaper}}>{view.fact}</Text>
+  </View>
   {p.onMuscleWork?<MuscleWorkCommand id="mission-work-open" label="Travail documenté" onPress={p.onMuscleWork} focusVersion={p.muscleWorkFocus}/>:null}
   <CalibrationLink testID="mission-action-details" label={owned?'Préparer la reprise':'Détails'} expanded={details} onPress={()=>setDetails(!details)}/>
   {details?<View testID="mission-action-detail" style={{gap:12}}>

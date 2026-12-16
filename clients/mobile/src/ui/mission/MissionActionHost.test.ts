@@ -17,7 +17,7 @@ async function press(id:string){const p=byId(id);expect(p).toBeDefined();await a
 test('first-use orientation has one compact action; details and alternate path are subordinate',async()=>{
  const p=props(confirmed(firstUse())),actions:unknown[]=[];p.onAction=async(a)=>{actions.push(a);};
  await act(async()=>root.render(React.createElement(MissionActionHost,p)));
- expect(root.container.queryAll((n:any)=>n.props.testID==='calibration-primary-action')).toHaveLength(1);
+ expect(root.container.queryAll((n:any)=>n.props.testID==='mission-action-primary'&&n.props.accessibilityRole==='button')).toHaveLength(1);
  expect(byId('mission-action-detail')).toBeUndefined();await press('mission-action-details');expect(byId('mission-action-detail')).toBeDefined();
  await press('mission-action-primary');expect(actions).toEqual([firstUse()]);
  const paths:string[]=[];p.onSelectPath=(path)=>paths.push(path);await act(async()=>root.render(React.createElement(MissionActionHost,p)));

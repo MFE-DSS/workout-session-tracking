@@ -1,0 +1,121 @@
+{
+  "reference": "PO DIRECTIVE / DIRECT MANIPULATION RESET",
+  "date": "2026-12-15",
+  "decision": "CURRENT_INPUT_AFFORDANCES_REJECTED_DIRECT_MANIPULATION_DIRECTION_ACCEPTED_BUILD_NOT_AUTHORIZED",
+  "design": true,
+  "build": true,
+  "merge": false,
+  "release": false,
+  "DATA": false,
+  "next_gate": "NATIVE_PIXELS_AND_VERIFICATION",
+  "product_code_changed": false,
+  "scope_proposal": "openspec/changes/product-experience-reset/direct-manipulation/BUILD_SCOPE.json",
+  "prior_directive": {
+    "reference": "PO DIRECTIVE / DIRECT MANIPULATION RESET",
+    "date": "2026-12-15",
+    "decision": "CURRENT_INPUT_AFFORDANCES_REJECTED_DIRECT_MANIPULATION_DIRECTION_ACCEPTED_BUILD_NOT_AUTHORIZED",
+    "design": true,
+    "build": false,
+    "merge": false,
+    "release": false,
+    "DATA": false,
+    "next_gate": "DIRECT_MANIPULATION_SCOPE_REVIEW",
+    "product_code_changed": false,
+    "scope_proposal": "openspec/changes/product-experience-reset/direct-manipulation/BUILD_SCOPE.json"
+  },
+  "admission": {
+    "reference": "CARNET-DM01-ADMISSION-20261215",
+    "date": "2026-12-15",
+    "source": "PO DECISION / DIRECT_MANIPULATION_SCOPE_REVIEW, operator message in conversation",
+    "verdict": "DESIGN_ADMITTED_DM01_SCOPE_ADMITTED_BUILD_NOT_AUTHORIZED",
+    "product_paths": [
+      "clients/mobile/src/ui/experience/ValuePair.tsx",
+      "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+      "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx"
+    ],
+    "test_paths": [
+      "clients/mobile/src/ui/experience/ValuePair.test.ts",
+      "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+      "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+      "clients/mobile/src/ui/plan/planV3RecordTime.test.ts"
+    ],
+    "visual_amendment": "DM-01_ADMITTED_LOCAL_NOT_APPLIED",
+    "legacy_cycle": "closure -> commitEdit -> canonical echo -> explicit recording; recording unavailable during commit transaction; no queued submit",
+    "source_fingerprint": "ea18d524a71a45b22cde04ba43fc856ae6d8ed89c2c3b9d7c66d994780b355ea",
+    "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "build": false,
+    "commit_PR_merge_release_DATA": false,
+    "next_gate": "GO_BUILD_DIRECT_MANIPULATION"
+  },
+  "admission_reference": "CARNET-DM01-ADMISSION-20261215",
+  "status": "BUILD_AUTHORIZED_IN_PROGRESS",
+  "build_act": {
+    "reference": "CARNET-DM01-GO-BUILD-FINAL-20261215",
+    "date": "2026-12-15",
+    "source": "operator exact GO BUILD in conversation",
+    "proposed_act_sha256": "7c5b5ada4156978ad5cc84c4aad2ec7a82023694a183aa9d507010b86b96dab1",
+    "scope_fingerprint": "4befdd365a2ec1755163385573f6743f3c462b1316587ccfd703523821355a2e",
+    "source9_fingerprint": "b6990cf96c40d9d840d06dad8325d6871bd1378b6ef6d967a338d16d61dcad5a",
+    "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "candidate_commit": null,
+    "build": true,
+    "UI_commit_before_pixels": false,
+    "release": false,
+    "DATA": false
+  },
+  "build_authorized": true,
+  "dm01_execution_status": "BUILD_VERIFIED_NATIVE_PARTIAL_PIXELS_PENDING_INTEGRATION_HOLD",
+  "dm01_ax_followup_20261216": {
+    "diagnostic_authorized_by": "PO REVIEW / DM-01 NATIVE PIXELS",
+    "label_fix_under": "CARNET-DM01-GO-BUILD-FINAL-20261215",
+    "label_fix_paths": [
+      "clients/mobile/src/ui/experience/ValuePair.tsx",
+      "clients/mobile/src/ui/experience/ValuePair.test.ts"
+    ],
+    "new_scope_build": false,
+    "notice_build": false,
+    "integration": "HOLD",
+    "merge": false,
+    "current_source9": "3fa95191d3fa5c631293c4894720a2116f37c4c638813af822930f52104a54db"
+  },
+  "notice_closure_20261216": {
+    "reference": "PO DECISION / DM01 NOTICE CLOSURE",
+    "recorded": "2026-12-16",
+    "source": "explicit operator message in conversation, J’autorise le correctif de visibilité de notice",
+    "patch_sha256": "5cada86472f65ea66e9f59b1a51890efa5df6475b17f6a8298cb6db99987c9b9",
+    "paths": [
+      "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts"
+    ],
+    "source_pins": {
+      "clients/mobile/src/ui/contextual/ContextualInstrument.tsx": "89e87354e6128b21c9d70cfef607516e5b1891f50a17dad4de3ea2cdad1d95af",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts": "309f496d5c5b15fbc0df30ed3cae4c26709b537a089b7538b54dc8f084aef68c"
+    },
+    "base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "candidate48_before": "7d78246fe395f36e2e1c98895d44ee460b75c658fcd852d84125750ee0f0a289",
+    "candidate9_before": "3fa95191d3fa5c631293c4894720a2116f37c4c638813af822930f52104a54db",
+    "build": true,
+    "AX": "HOLD_PRESERVED",
+    "integration": "HOLD_UNTIL_EXISTING_GATES",
+    "VoiceOver": "UNKNOWN",
+    "release_DATA_OPS": false,
+    "verification": {
+      "source9": "94503ff1ccfa8e878c14a64d5a6236c3192e609f92d3906d0fe1114f88ee6391",
+      "source48": "104b45ab470d032d19eac47dfe4085c2173e6ecf7080c6b2ae677a8fcd06c16f",
+      "local": "VERIFIED",
+      "Important": "CORRECTED_LOCAL_DELIVERY_PENDING",
+      "AX": "HOLD",
+      "integration": "HOLD",
+      "VoiceOver": "UNKNOWN",
+      "UI_commit": false
+    }
+  },
+  "label_fix_acceptance_20261216": {
+    "reference": "PO DECISION / DM01 NOTICE CLOSURE",
+    "status": "ACCEPTED_SCOPED",
+    "source9_before_notice": "3fa95191d3fa5c631293c4894720a2116f37c4c638813af822930f52104a54db",
+    "scope": "ValuePair accessible label + its test, not global AX acceptance"
+  }
+}

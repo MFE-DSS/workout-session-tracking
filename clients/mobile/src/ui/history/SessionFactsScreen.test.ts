@@ -1,4 +1,5 @@
 import React,{act} from 'react';
+import {StyleSheet} from 'react-native';
 import {createRoot,type Root} from 'test-renderer';
 import {legacyFacts,scienceHistory} from '../../../test/trainingHistoryHarness';
 import {SessionFactsScreen} from './SessionFactsScreen';
@@ -30,7 +31,7 @@ test('Legacy sources identify a completed set whose journal timestamp is absent'
 });
 test('detail back and disclosures keep 48dp touch targets',async()=>{
  await legacy();const controls=root.container.queryAll((n:any)=>n.props.accessibilityRole==='button');expect(controls.length).toBeGreaterThan(1);
- for(const c of controls)expect(c.props.style.minHeight).toBeGreaterThanOrEqual(48);
+ for(const c of controls)expect(StyleSheet.flatten(c.props.style).minHeight).toBeGreaterThanOrEqual(48);
 });
 test('zero, absent and invalid facts stay distinct without substituting a prescription',async()=>{
  const f=legacyFacts();f.exercises[0].sets[0]={...f.exercises[0].sets[0],weight_kg:0,reps:0};await legacy(f);

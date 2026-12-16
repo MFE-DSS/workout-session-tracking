@@ -17,7 +17,10 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from datetime import date
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 MOBILE = ROOT / "clients" / "mobile"
@@ -43,6 +46,55 @@ def _fixture_ids() -> set[str]:
     return set(re.findall(r"\{ id: '([a-z0-9-]+)', contract:", FIXTURES_TS))
 
 
+def _manifest_ids() -> set[str]:
+    rows = MANIFEST["baselines"]
+    assert isinstance(rows, list), "baseline rows must be a list"
+    assert all(isinstance(row, dict) and isinstance(row.get("id"), str) for row in rows)
+    identities = [row["id"] for row in rows]
+    assert len(identities) == len(set(identities)), "duplicate baseline identity"
+    return set(identities)
+
+
+def _declared_experience_ids(source: str, name: str) -> set[str]:
+    block = re.search(rf"\b{name}\s*=\s*\[(.*?)\]\s+as const", source, re.S)
+    assert block, f"{name} declaration absent"
+    identities = re.findall(r"['\"](experience-[a-z0-9-]+)['\"]", block.group(1))
+    assert len(identities) == len(set(identities)), f"duplicate in {name}"
+    return set(identities)
+
+
+def _admitted_carnet_ids() -> set[str]:
+    """Validate receipt coherence; this function grants no human authority."""
+    _manifest_ids()
+    rows = [row for row in MANIFEST["baselines"]
+            if row["id"].startswith("experience-") or row.get("visual_id") == "CARNET-R2"]
+    if not rows:
+        return set()
+    identities = {row["id"] for row in rows}
+    assert not identities & CARNET_REJECTED_200, "rejected Linux200 cannot be admitted"
+    assert identities == CARNET_R2_NORMAL_IDS, "Carnet admission requires the exact complete normal lot"
+    assert _declared_experience_ids(FIXTURES_TS, "EXPERIENCE_CANDIDATES") == (
+        CARNET_R2_NORMAL_IDS | CARNET_REJECTED_200
+    )
+    assert _declared_experience_ids((GATE / "visual.spec.ts").read_text(), "CARNET_IDS") == CARNET_R2_NORMAL_IDS
+    for row in rows:
+        identity = row["id"]
+        width = int(identity[-3:])
+        assert row.get("visual_id") == "CARNET-R2", identity
+        assert row.get("file") == f"{identity}.png", identity
+        assert row.get("width") == width and row.get("height") == 844, identity
+        assert row.get("pixels") == f"{width}x844", identity
+        assert isinstance(row.get("authority"), str) and row["authority"].strip(), identity
+        assert isinstance(row.get("approved_by"), str) and row["approved_by"].startswith("operator"), identity
+        assert isinstance(row.get("approved_on"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["approved_on"])
+        try:
+            assert date.fromisoformat(row["approved_on"]).isoformat() == row["approved_on"]
+        except ValueError as error:
+            raise AssertionError(f"invalid admission date: {identity}") from error
+        assert isinstance(row.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", row["sha256"]), identity
+    return identities
+
+
 def test_every_baseline_png_is_in_the_manifest_with_its_exact_hash():
     on_disk = {p.name for p in BASELINES.glob("*.png")}
     listed = {b["file"] for b in MANIFEST["baselines"]}
@@ -55,16 +107,21 @@ def test_every_baseline_png_is_in_the_manifest_with_its_exact_hash():
 
 
 def test_every_baseline_records_its_approval():
+    _manifest_ids()
+    carnet = _admitted_carnet_ids()
     for b in MANIFEST["baselines"]:
         assert b["approved_by"].startswith("operator"), b["id"]
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", b["approved_on"]), b["id"]
-        assert b["visual_id"] in LOCKED_IDS, b["id"]
+        if b["id"] in carnet:
+            assert b["visual_id"] == "CARNET-R2", b["id"]
+        else:
+            assert b["visual_id"] in LOCKED_IDS, b["id"]
 
 
 def test_fixtures_and_baselines_are_the_same_set():
-    ids = _fixture_ids()
+    ids = _fixture_ids() | _admitted_carnet_ids()
     assert ids, "no fixture parsed from fixtures.ts"
-    assert ids == {b["id"] for b in MANIFEST["baselines"]}
+    assert ids == _manifest_ids()
     assert all(b["file"] == f"{b['id']}.png" for b in MANIFEST["baselines"])
 
 
@@ -142,3 +199,100 @@ def test_no_raster_baseline_lives_under_design_auren():
     """The design tree forbids rasters (test_auren_asset_governance); baselines live elsewhere."""
     assert not any((ROOT / "design" / "auren").rglob("*.png"))
     assert BASELINES.is_dir()
+
+# CARNET-I5-VISUAL-ACCEPTANCE-20261216. These controls validate coherence only.
+CARNET_R2_NORMAL_IDS = frozenset({
+    "experience-programmes-resume-360", "experience-programmes-resume-480",
+    "experience-entry-ready-360", "experience-entry-ready-480",
+    "experience-entry-editing-360", "experience-entry-editing-480",
+    "experience-entry-local-pending-360", "experience-entry-ack-unread-360",
+    "experience-entry-readback-360", "experience-entry-refused-360",
+    "experience-structure-360", "experience-journal-360",
+    "experience-journal-480", "experience-next-360",
+})
+CARNET_REJECTED_200 = frozenset({
+    "experience-entry-editing-360-200", "experience-journal-480-200",
+})
+
+
+def _synthetic_carnet_manifest():
+    """In-memory metadata control, never an operator act or an image baseline."""
+    manifest = json.loads(json.dumps(MANIFEST))
+    manifest["baselines"] = [
+        row for row in manifest["baselines"] if row["id"] not in CARNET_R2_NORMAL_IDS
+    ]
+    for identity in sorted(CARNET_R2_NORMAL_IDS):
+        width = int(identity[-3:])
+        manifest["baselines"].append({
+            "id": identity, "file": identity + ".png", "visual_id": "CARNET-R2",
+            "width": width, "height": 844, "pixels": f"{width}x844", "sha256": "1" * 64,
+            "approved_by": "operator - SYNTHETIC METADATA CONTROL, NOT A PO ACT",
+            "approved_on": "2026-12-16", "authority": "Coherence control only; no authority granted.",
+        })
+    return manifest
+
+
+def test_carnet_closed_family_extends_the_real_approval_guard(monkeypatch):
+    monkeypatch.setitem(globals(), "MANIFEST", _synthetic_carnet_manifest())
+    test_every_baseline_records_its_approval()
+
+
+def test_carnet_complete_union_extends_the_real_fixture_guard(monkeypatch):
+    monkeypatch.setitem(globals(), "MANIFEST", _synthetic_carnet_manifest())
+    test_fixtures_and_baselines_are_the_same_set()
+
+
+def test_historical_metadata_without_carnet_remains_admissible(monkeypatch):
+    historical = json.loads(json.dumps(MANIFEST))
+    historical["baselines"] = [
+        row for row in historical["baselines"] if row["id"] not in CARNET_R2_NORMAL_IDS
+    ]
+    monkeypatch.setitem(globals(), "MANIFEST", historical)
+    test_every_baseline_records_its_approval()
+    test_fixtures_and_baselines_are_the_same_set()
+
+
+def test_duplicate_historical_identity_is_not_hidden_by_set_equality(monkeypatch):
+    manifest = json.loads(json.dumps(MANIFEST))
+    manifest["baselines"].append(dict(manifest["baselines"][0]))
+    monkeypatch.setitem(globals(), "MANIFEST", manifest)
+    with pytest.raises(AssertionError):
+        test_fixtures_and_baselines_are_the_same_set()
+
+
+@pytest.mark.parametrize("mutation", [
+    "missing", "duplicate", "unknown", "wrong-family", "wrong-file", "wrong-size",
+    "missing-authority", "missing-approver", "invalid-date", "invalid-hash",
+    "editing-200", "journal-200",
+])
+def test_carnet_cannot_be_admitted_with_incomplete_or_divergent_metadata(monkeypatch, mutation):
+    manifest = _synthetic_carnet_manifest()
+    rows = manifest["baselines"]
+    row = next(row for row in rows if row["id"] == "experience-entry-ready-360")
+    if mutation == "missing":
+        rows.remove(row)
+    elif mutation == "duplicate":
+        rows.append(dict(row))
+    elif mutation == "unknown":
+        rows.append({**row, "id": "experience-uncovered-360", "file": "experience-uncovered-360.png"})
+    elif mutation == "wrong-family":
+        row["visual_id"] = "FRAME-C-V1"
+    elif mutation == "wrong-file":
+        row["file"] = "../unrelated.png"
+    elif mutation == "wrong-size":
+        row["width"] = 480
+    elif mutation == "missing-authority":
+        row["authority"] = ""
+    elif mutation == "missing-approver":
+        row["approved_by"] = ""
+    elif mutation == "invalid-date":
+        row["approved_on"] = "2026-02-30"
+    elif mutation == "invalid-hash":
+        row["sha256"] = "not-a-sha256"
+    else:
+        identity = "experience-entry-editing-360-200" if mutation == "editing-200" else "experience-journal-480-200"
+        rows.append({**row, "id": identity, "file": identity + ".png"})
+    monkeypatch.setitem(globals(), "MANIFEST", manifest)
+    with pytest.raises(AssertionError):
+        test_every_baseline_records_its_approval()
+        test_fixtures_and_baselines_are_the_same_set()

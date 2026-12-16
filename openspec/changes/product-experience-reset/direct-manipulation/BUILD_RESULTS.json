@@ -1,0 +1,51 @@
+{
+  "status": "BUILD_VERIFIED_NATIVE_PARTIAL_PIXELS_PENDING_INTEGRATION_HOLD",
+  "build_act": "CARNET-DM01-GO-BUILD-FINAL-20261215",
+  "base_canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "candidate_commit": null,
+  "source48_fingerprint": "5669608eff08121457947f889ff162ba8c141cc9a244afe5d49d1e24763f37f2",
+  "source9_fingerprint": "2c6b3838064c1ada3ca73638cb7f693eb0c472575830eb6d299b1954fddfbd34",
+  "scope": "4 product +5 tests;39 other sources unchanged",
+  "checks": {
+    "broad": "43 suites /395 PASS",
+    "TypeScript": "PASS",
+    "scope": "isolated; scoped broad applied; no full sweep",
+    "spec_protocol": "PASS",
+    "openspec_strict": "PASS",
+    "ruff_budget": "260<=548 PASS",
+    "gitleaks_dm9": "PASS no leak",
+    "UI_commit": "NOT_CREATED",
+    "CI": "NOT_RUN_NO_UI_COMMIT",
+    "merge": "HOLD",
+    "V1_baselines": "UNCHANGED",
+    "V2_16_future_references": "CONDITIONAL_NOT_CREATED"
+  },
+  "review": {
+    "reviewer": "/root/dm01_final_review",
+    "mode": "read-only; no tests rerun; code unchanged after review",
+    "critical": 0,
+    "new_important_dm01": 0,
+    "existing_important": [
+      {
+        "path": "clients/mobile/src/ui/contextual/ContextualInstrument.tsx:82",
+        "finding": "failedVerify and notice hidden by collapsed options",
+        "status": "OPEN_SEPARATE_NOT_AUTHORIZED"
+      }
+    ],
+    "minor": [
+      {
+        "path": "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts:31",
+        "finding": "global contains20 assertion weaker than exact primary value",
+        "status": "PRESERVED"
+      }
+    ],
+    "outside_dm_unchanged": 39,
+    "source9_parity": "9/9",
+    "readiness": "native/pixel review only, not delivery"
+  },
+  "native": "READ_ONLY iOS simulator context consumer at360,font1/1.786; actual pending/confirmed fixtures, native input gestures; fallback and Legacy native UNKNOWN",
+  "physical": "UNKNOWN",
+  "pixels": "PENDING_OPERATOR",
+  "operational": "No APK/OTA/DATA/backend activity",
+  "next": "PO pixels review of single DM01 board; Important notice needs its separate authorization; no routine GO build requested"
+}

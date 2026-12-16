@@ -90,9 +90,9 @@ import { summaryContext } from './src/sync/summaryContext';
 import { reconcileSubstitutions, substitutionStates } from './src/sync/substitutionState';
 import { routeFor } from './src/sync/routes';
 import { IDLE, SyncEngine, SyncStatus } from './src/sync/syncEngine';
-import { CompleteScreen } from './src/ui/CompleteScreen';
+import { TrainingCompleteScreen as CompleteScreen } from './src/ui/TrainingCompleteScreen';
 import { Sheet, SheetRow } from './src/ui/components';
-import { ExecutionScreen } from './src/ui/ExecutionScreen';
+import { TrainingExecutionScreen as ExecutionScreen } from './src/ui/TrainingExecutionScreen';
 import { LabSheet } from './src/ui/LabSheet';
 import { LoginScreen } from './src/ui/LoginScreen';
 import { SignupScreen, PasswordScreen } from './src/ui/account/AccountForms';
@@ -1216,7 +1216,7 @@ export default function ConnectedApp() {
         onAction={openMissionAction} onVerify={verifyMission} onSelectPath={path=>{setMissionRefusal(null);missionResource.selectPath(path);setMission(null);void loadMission();}}
         onOpenJournal={openJournalSheet} historical={historical}/></View>{muscleWorkOpen?<MuscleWorkHost auth={auth} client={muscleWorkClient} backendScope={API_URL} onClose={()=>{setMuscleWorkOwner(null);setMuscleWorkFocus(n=>n+1);}}/>:null}</View>;
       body = (
-        <ShellProvider value={{ today, openJournal: openJournalSheet, siteUrl: API_URL, account: bodyInShell&&bodyOrigin==='profile'?bodySurface:accountSettings, programmes:libraryPorts?(onOpened,active)=><LibraryHost active={active} ports={libraryPorts} builderPorts={builderPorts??undefined} onOpened={()=>{libraryPorts.present();onOpened();}} onResumeExisting={()=>{void resume();}} existingSession={missionResource.state.state==='confirmed'&&missionResource.state.value.state==='RESUME'?{session_id:missionResource.state.value.primary_action.session_id,session_profile:missionResource.state.value.primary_action.kind==='RESUME_V3'?'PLAN_V3':'LEGACY'}:null}/>:undefined, progress:nutritionInShell?nutritionSurface:bodyInShell&&bodyOrigin==='progress'?bodySurface:<TrainingHistoryHost auth={auth} call={transport} typed={historicalSessions} bodyClient={bodyRuntime?.client} onBody={bodyRuntime?()=>{setBodyOrigin('progress');setAccountView('body');}:undefined} onNutrition={nutritionRuntime?()=>setAccountView('nutrition'):undefined}/> }}>
+        <ShellProvider value={{ today, openJournal: openJournalSheet, siteUrl: API_URL, account: bodyInShell&&bodyOrigin==='profile'?bodySurface:accountSettings, programmes:libraryPorts?(onOpened,active)=><LibraryHost active={active} ports={libraryPorts} builderPorts={builderPorts??undefined} onOpened={()=>{libraryPorts.present();onOpened();}} onResumeExisting={()=>{void resume();}} existingSessionPresentation={missionResource.state.state==='confirmed'&&missionResource.state.value.state==='RESUME'?{ownerId:missionResource.state.value.owner_id,sessionId:missionResource.state.value.primary_action.session_id,sessionProfile:missionResource.state.value.primary_action.kind==='RESUME_V3'?'PLAN_V3':'LEGACY',name:missionResource.state.value.payload.session.name}:null} existingSession={missionResource.state.state==='confirmed'&&missionResource.state.value.state==='RESUME'?{session_id:missionResource.state.value.primary_action.session_id,session_profile:missionResource.state.value.primary_action.kind==='RESUME_V3'?'PLAN_V3':'LEGACY'}:null}/>:undefined, progress:nutritionInShell?nutritionSurface:bodyInShell&&bodyOrigin==='progress'?bodySurface:<TrainingHistoryHost auth={auth} call={transport} typed={historicalSessions} bodyClient={bodyRuntime?.client} onBody={bodyRuntime?()=>{setBodyOrigin('progress');setAccountView('body');}:undefined} onNutrition={nutritionRuntime?()=>setAccountView('nutrition'):undefined}/> }}>
           <ExpoRoot context={shellRoutes} linking={SHELL_LINKING} />
         </ShellProvider>
       );

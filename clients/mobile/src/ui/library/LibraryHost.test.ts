@@ -88,3 +88,13 @@ test('a background adoption remains durable but waits for Programmes focus befor
  expect(s.adopted).toBe(1);expect(await s.ports.pending.unresolved(()=>true)).toBeNull();expect(navigate).not.toHaveBeenCalled();
  await act(async()=>{active=true;render();await flush();});expect(navigate).toHaveBeenCalledTimes(1);expect(s.posts).toBe(1);
 });
+
+test.each([['match',null],['owner',999],['session',999],['profile','LEGACY']])('Carnet: RESUME metadata is descriptive and rejected on %s mismatch',async(kind,mismatch)=>{
+ const s=await setup(),resume=jest.fn();const meta:any={ownerId:s.ports.pending.ownerId,sessionId:42,sessionProfile:'PLAN_V3',name:'Séance synthétique reconnue'};
+ if(kind==='owner')meta.ownerId=mismatch;if(kind==='session')meta.sessionId=mismatch;if(kind==='profile')meta.sessionProfile=mismatch;
+ await act(async()=>{root.render(React.createElement(LibraryHost,{ports:s.ports,existingSession:{session_id:42,session_profile:'PLAN_V3'},existingSessionPresentation:meta,onResumeExisting:resume} as any));await flush();});
+ const text=(x:any):string=>Array.isArray(x)?x.map(text).join(''):typeof x==='string'||typeof x==='number'?String(x):x?.props?text(x.props.children):'';
+ const shown=root.container.queryAll(()=>true).map(n=>text(n.props.children)).join(' ');
+ if(kind==='match')expect(shown).toContain(meta.name);else expect(shown).not.toContain(meta.name);
+ await press('library-resume-existing');expect(resume).toHaveBeenCalledTimes(1);expect(s.posts).toBe(0);
+});

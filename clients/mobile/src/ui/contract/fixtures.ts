@@ -283,3 +283,614 @@ export function selectedPositionOf(f: { selectedValue: number }): number {
 export function fixtureById(id: string | null | undefined): ContractFixture | undefined {
   return CONTRACT_FIXTURES.find((f) => f.id === id);
 }
+
+
+/** Carnet R2 structural candidates, NOT governed baselines, commands or current QA states.
+ * Archived synthetic source SHA256 1a16749ebf61595ff7bc67fb0f37662e7b033f8abc30e8395193362ba9fee2a8.
+ * Before states reconstruct S1/set29 prior to that source fact; S2/set30 is distinct. */
+export const EXPERIENCE_ARCHIVED_SOURCE = {
+  "contract_version": "first-session-runtime/3.0.0",
+  "versions": {
+    "runtime": "first-session-runtime/3.0.0",
+    "request": "first-plan-request/3.0.0",
+    "result": "first-plan-recommendation/3.0.0",
+    "execution": "first-plan-execution/3.0.0",
+    "calibration": "first-calibration-encounter/1.0.0"
+  },
+  "owner_id": 3,
+  "execution": {
+    "contract_version": "first-plan-execution/3.0.0",
+    "server_now": "2026-12-05T22:27:01.902529+00:00",
+    "session_id": 3,
+    "status": "in_progress",
+    "started_at": "2026-12-05T22:26:50.956814+00:00",
+    "ended_at": null,
+    "excluded_from_stats": false,
+    "cursor": {
+      "exercise_index": 0,
+      "set_index": 1,
+      "set_id": 30
+    },
+    "exercises": [
+      {
+        "se_id": 15,
+        "slot_id": "session-1-slot-1",
+        "canonical_exercise_id": "leg-extensions-assises",
+        "intent_id": "initial_quad_v1",
+        "prescription": {
+          "acceptance_event_id": "41297bc7-3139-40f2-ad13-96a96bf4ea48",
+          "context": {
+            "canonical_exercise_id": "leg-extensions-assises",
+            "context_ref": "UX-COMPREHENSION-01 synthetic qualification",
+            "equipment_ref": "UX-COMPREHENSION-01 synthetic device 0",
+            "load_semantics": "MACHINE_DISPLAY_KG",
+            "realization_ref": "initial-candidate-realisation/1.0.0@c05c6596f8f5578bad0b322db8644ebd8f37e319e733d8099a1f4ea18934bdda",
+            "side": "BILATERAL"
+          },
+          "dose": {
+            "evidence_refs": [
+              "EV-01",
+              "EV-04",
+              "EV-11",
+              "EV-14",
+              "EV-15",
+              "EV-16",
+              "EV-54",
+              "EV-55",
+              "EV-80"
+            ],
+            "max_reps": 12,
+            "min_reps": 8,
+            "rest_seconds": 90,
+            "rir_target": 2.0,
+            "source_ref": "initial-hypertrophy-policy/0.2.0-partially-admitted",
+            "work_sets": 2
+          },
+          "episode_id": "a4f4bb27-b2f9-403c-b098-b2de3208ac6f",
+          "event_id": "74ebcd73-d651-4f29-bf86-f391ef017ba5",
+          "mode": "OBSERVED_SETTING",
+          "setting": {
+            "kind": "MASS_KG",
+            "unit": "kg",
+            "value": 17.5
+          }
+        },
+        "sets": [
+          {
+            "set_id": 29,
+            "set_index": 1,
+            "kind": "work",
+            "completed": true,
+            "reps": 9,
+            "completed_at": "2026-12-05T22:27:00.687751+00:00",
+            "observation": {
+              "completed": true,
+              "context": {
+                "canonical_exercise_id": "leg-extensions-assises",
+                "context_ref": "UX-COMPREHENSION-01 synthetic qualification",
+                "equipment_ref": "UX-COMPREHENSION-01 synthetic device 0",
+                "load_semantics": "MACHINE_DISPLAY_KG",
+                "realization_ref": "initial-candidate-realisation/1.0.0@c05c6596f8f5578bad0b322db8644ebd8f37e319e733d8099a1f4ea18934bdda",
+                "side": "BILATERAL"
+              },
+              "performed_at": "2026-12-05T22:27:00.687751+00:00",
+              "performed_at_estimated": false,
+              "reps": 9,
+              "setting": {
+                "kind": "MASS_KG",
+                "unit": "kg",
+                "value": 17.5
+              }
+            },
+            "revision": 1,
+            "transition_after_set": {
+              "kind": "REST_THEN_SET",
+              "duration_seconds": 90
+            }
+          },
+          {
+            "set_id": 30,
+            "set_index": 2,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": null
+          }
+        ],
+        "transition_after_exercise": {
+          "kind": "SETUP_NEXT_EXERCISE",
+          "duration_seconds": null
+        }
+      },
+      {
+        "se_id": 16,
+        "slot_id": "session-1-slot-2",
+        "canonical_exercise_id": "chest-press-machine",
+        "intent_id": "initial_press_v1",
+        "prescription": {
+          "acceptance_event_id": "76e934d2-afb2-4a3e-9cc4-91375faad88b",
+          "context": {
+            "canonical_exercise_id": "chest-press-machine",
+            "context_ref": "UX-COMPREHENSION-01 synthetic qualification",
+            "equipment_ref": "UX-COMPREHENSION-01 synthetic device 1",
+            "load_semantics": "MACHINE_DISPLAY_KG",
+            "realization_ref": "initial-candidate-realisation/1.0.0@477c8e570e9260cdf20a3b6502490d68c7243059d526d0734ae68568f5ef9642",
+            "side": "BILATERAL"
+          },
+          "dose": {
+            "evidence_refs": [
+              "EV-01",
+              "EV-04",
+              "EV-11",
+              "EV-14",
+              "EV-15",
+              "EV-16",
+              "EV-54",
+              "EV-55",
+              "EV-80"
+            ],
+            "max_reps": 12,
+            "min_reps": 8,
+            "rest_seconds": 120,
+            "rir_target": 2.0,
+            "source_ref": "initial-hypertrophy-policy/0.2.0-partially-admitted",
+            "work_sets": 2
+          },
+          "episode_id": "38debc04-868b-4631-bd20-d225e7feb70e",
+          "event_id": "ff4dfccc-14c1-4274-bcef-1c1c9c8cd931",
+          "mode": "OBSERVED_SETTING",
+          "setting": {
+            "kind": "MASS_KG",
+            "unit": "kg",
+            "value": 18.5
+          }
+        },
+        "sets": [
+          {
+            "set_id": 31,
+            "set_index": 1,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": {
+              "kind": "REST_THEN_SET",
+              "duration_seconds": 120
+            }
+          },
+          {
+            "set_id": 32,
+            "set_index": 2,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": null
+          }
+        ],
+        "transition_after_exercise": {
+          "kind": "SETUP_NEXT_EXERCISE",
+          "duration_seconds": null
+        }
+      },
+      {
+        "se_id": 17,
+        "slot_id": "session-1-slot-3",
+        "canonical_exercise_id": "rowing-chest-supported",
+        "intent_id": "initial_row_v1",
+        "prescription": {
+          "acceptance_event_id": "c27c5e64-629e-4de3-9f51-c75d6648fa77",
+          "context": {
+            "canonical_exercise_id": "rowing-chest-supported",
+            "context_ref": "UX-COMPREHENSION-01 synthetic qualification",
+            "equipment_ref": "UX-COMPREHENSION-01 synthetic device 2",
+            "load_semantics": "MACHINE_DISPLAY_KG",
+            "realization_ref": "initial-candidate-realisation/1.0.0@f65ee15f870e8d6c57dafa5bc9afa359ec2d774272f704a2cfd6884c61a6f773",
+            "side": "BILATERAL"
+          },
+          "dose": {
+            "evidence_refs": [
+              "EV-01",
+              "EV-04",
+              "EV-11",
+              "EV-14",
+              "EV-15",
+              "EV-16",
+              "EV-54",
+              "EV-55",
+              "EV-80"
+            ],
+            "max_reps": 12,
+            "min_reps": 8,
+            "rest_seconds": 120,
+            "rir_target": 2.0,
+            "source_ref": "initial-hypertrophy-policy/0.2.0-partially-admitted",
+            "work_sets": 2
+          },
+          "episode_id": "2d97ce28-2e1c-40e7-9348-3c36fbbd7033",
+          "event_id": "f2c01722-348a-4490-b8af-98dd63994288",
+          "mode": "OBSERVED_SETTING",
+          "setting": {
+            "kind": "MASS_KG",
+            "unit": "kg",
+            "value": 19.5
+          }
+        },
+        "sets": [
+          {
+            "set_id": 33,
+            "set_index": 1,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": {
+              "kind": "REST_THEN_SET",
+              "duration_seconds": 120
+            }
+          },
+          {
+            "set_id": 34,
+            "set_index": 2,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": null
+          }
+        ],
+        "transition_after_exercise": {
+          "kind": "SETUP_NEXT_EXERCISE",
+          "duration_seconds": null
+        }
+      },
+      {
+        "se_id": 18,
+        "slot_id": "session-1-slot-4",
+        "canonical_exercise_id": "romanian-deadlift-halteres",
+        "intent_id": "initial_hinge_v1",
+        "prescription": {
+          "acceptance_event_id": "e16ef6a3-1ad4-4558-9104-b0a30033d1e8",
+          "context": {
+            "canonical_exercise_id": "romanian-deadlift-halteres",
+            "context_ref": "UX-COMPREHENSION-01 synthetic qualification",
+            "equipment_ref": "UX-COMPREHENSION-01 synthetic device 3",
+            "load_semantics": "PER_IMPLEMENT",
+            "realization_ref": "initial-candidate-realisation/1.0.0@b857f3bdb563e90e2a84f17403d407d3eb4936fa183bddf05c2d7cd7f15d29f1",
+            "side": "BILATERAL"
+          },
+          "dose": {
+            "evidence_refs": [
+              "EV-01",
+              "EV-04",
+              "EV-11",
+              "EV-14",
+              "EV-15",
+              "EV-16",
+              "EV-54",
+              "EV-55",
+              "EV-80"
+            ],
+            "max_reps": 12,
+            "min_reps": 8,
+            "rest_seconds": 120,
+            "rir_target": 2.0,
+            "source_ref": "initial-hypertrophy-policy/0.2.0-partially-admitted",
+            "work_sets": 2
+          },
+          "episode_id": "08d8873e-af86-4b69-89e3-4f117fa07325",
+          "event_id": "07098e8b-f357-437f-a103-99d12290d5d7",
+          "mode": "OBSERVED_SETTING",
+          "setting": {
+            "kind": "MASS_KG",
+            "unit": "kg",
+            "value": 20.5
+          }
+        },
+        "sets": [
+          {
+            "set_id": 35,
+            "set_index": 1,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": {
+              "kind": "REST_THEN_SET",
+              "duration_seconds": 120
+            }
+          },
+          {
+            "set_id": 36,
+            "set_index": 2,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": null
+          }
+        ],
+        "transition_after_exercise": {
+          "kind": "SETUP_NEXT_EXERCISE",
+          "duration_seconds": null
+        }
+      },
+      {
+        "se_id": 19,
+        "slot_id": "session-1-slot-5",
+        "canonical_exercise_id": "tirage-poulie-haute-prise-neutre",
+        "intent_id": "initial_vertical_pull_v1",
+        "prescription": {
+          "acceptance_event_id": "2803e335-2e7b-46d3-abf4-87ac1037564d",
+          "context": {
+            "canonical_exercise_id": "tirage-poulie-haute-prise-neutre",
+            "context_ref": "UX-COMPREHENSION-01 synthetic qualification",
+            "equipment_ref": "UX-COMPREHENSION-01 synthetic device 4",
+            "load_semantics": "MACHINE_DISPLAY_KG",
+            "realization_ref": "initial-candidate-realisation/1.0.0@0e07dc7086decdddf1411bc1821ef3a1dc987b227fa43ef43396c1dd4c50a234",
+            "side": "BILATERAL"
+          },
+          "dose": {
+            "evidence_refs": [
+              "EV-01",
+              "EV-04",
+              "EV-11",
+              "EV-14",
+              "EV-15",
+              "EV-16",
+              "EV-54",
+              "EV-55",
+              "EV-80"
+            ],
+            "max_reps": 12,
+            "min_reps": 8,
+            "rest_seconds": 120,
+            "rir_target": 2.0,
+            "source_ref": "initial-hypertrophy-policy/0.2.0-partially-admitted",
+            "work_sets": 2
+          },
+          "episode_id": "ccb2a521-6b46-4e88-a892-5a369eb0c187",
+          "event_id": "d7d632c2-7bb7-4257-9334-4c0bba5d04d0",
+          "mode": "OBSERVED_SETTING",
+          "setting": {
+            "kind": "MASS_KG",
+            "unit": "kg",
+            "value": 21.5
+          }
+        },
+        "sets": [
+          {
+            "set_id": 37,
+            "set_index": 1,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": {
+              "kind": "REST_THEN_SET",
+              "duration_seconds": 120
+            }
+          },
+          {
+            "set_id": 38,
+            "set_index": 2,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": null
+          }
+        ],
+        "transition_after_exercise": {
+          "kind": "SETUP_NEXT_EXERCISE",
+          "duration_seconds": null
+        }
+      },
+      {
+        "se_id": 20,
+        "slot_id": "session-1-slot-6",
+        "canonical_exercise_id": "elevations-laterales-machine",
+        "intent_id": "initial_lateral_delt_v1",
+        "prescription": {
+          "acceptance_event_id": "21bd6711-c2e9-4ad4-9ac9-0ea1e0df1379",
+          "context": {
+            "canonical_exercise_id": "elevations-laterales-machine",
+            "context_ref": "UX-COMPREHENSION-01 synthetic qualification",
+            "equipment_ref": "UX-COMPREHENSION-01 synthetic device 5",
+            "load_semantics": "MACHINE_DISPLAY_KG",
+            "realization_ref": "initial-candidate-realisation/1.0.0@07e1300036de7f302e8b2c76303f731a9cd050f11658487f215659e0ec8eb5cf",
+            "side": "BILATERAL"
+          },
+          "dose": {
+            "evidence_refs": [
+              "EV-01",
+              "EV-04",
+              "EV-11",
+              "EV-14",
+              "EV-15",
+              "EV-16",
+              "EV-54",
+              "EV-55",
+              "EV-80"
+            ],
+            "max_reps": 12,
+            "min_reps": 8,
+            "rest_seconds": 90,
+            "rir_target": 2.0,
+            "source_ref": "initial-hypertrophy-policy/0.2.0-partially-admitted",
+            "work_sets": 2
+          },
+          "episode_id": "78f61a93-fa54-4bb2-84d8-f4ac0d884b2f",
+          "event_id": "04f988fc-73ea-4cbd-8ec8-156b410da8d9",
+          "mode": "OBSERVED_SETTING",
+          "setting": {
+            "kind": "MASS_KG",
+            "unit": "kg",
+            "value": 22.5
+          }
+        },
+        "sets": [
+          {
+            "set_id": 39,
+            "set_index": 1,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": {
+              "kind": "REST_THEN_SET",
+              "duration_seconds": 90
+            }
+          },
+          {
+            "set_id": 40,
+            "set_index": 2,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": null
+          }
+        ],
+        "transition_after_exercise": {
+          "kind": "SETUP_NEXT_EXERCISE",
+          "duration_seconds": null
+        }
+      },
+      {
+        "se_id": 21,
+        "slot_id": "session-1-slot-7",
+        "canonical_exercise_id": "releves-mollets-debout-machine",
+        "intent_id": "initial_calf_v1",
+        "prescription": {
+          "acceptance_event_id": "326848f5-3243-464c-a1c3-8cd9198be873",
+          "context": {
+            "canonical_exercise_id": "releves-mollets-debout-machine",
+            "context_ref": "UX-COMPREHENSION-01 synthetic qualification",
+            "equipment_ref": "UX-COMPREHENSION-01 synthetic device 6",
+            "load_semantics": "MACHINE_DISPLAY_KG",
+            "realization_ref": "initial-candidate-realisation/1.0.0@650be74db4ab9e31eb4fabdf21e99637159e345ebd8be40bd89287dcb94da1cc",
+            "side": "BILATERAL"
+          },
+          "dose": {
+            "evidence_refs": [
+              "EV-01",
+              "EV-04",
+              "EV-11",
+              "EV-14",
+              "EV-15",
+              "EV-16",
+              "EV-54",
+              "EV-55",
+              "EV-80"
+            ],
+            "max_reps": 12,
+            "min_reps": 8,
+            "rest_seconds": 90,
+            "rir_target": 2.0,
+            "source_ref": "initial-hypertrophy-policy/0.2.0-partially-admitted",
+            "work_sets": 2
+          },
+          "episode_id": "48eb4869-53b3-4d7e-9814-a8513fb0ded3",
+          "event_id": "3ae2370f-65dc-48ec-a6ec-2adaedeee6e9",
+          "mode": "OBSERVED_SETTING",
+          "setting": {
+            "kind": "MASS_KG",
+            "unit": "kg",
+            "value": 23.5
+          }
+        },
+        "sets": [
+          {
+            "set_id": 41,
+            "set_index": 1,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": {
+              "kind": "REST_THEN_SET",
+              "duration_seconds": 90
+            }
+          },
+          {
+            "set_id": 42,
+            "set_index": 2,
+            "kind": "work",
+            "completed": false,
+            "reps": null,
+            "completed_at": null,
+            "observation": null,
+            "revision": 0,
+            "transition_after_set": null
+          }
+        ],
+        "transition_after_exercise": {
+          "kind": "BILAN",
+          "duration_seconds": null
+        }
+      }
+    ],
+    "applicability": {
+      "state": "CURRENT",
+      "reason": null,
+      "authority_generation": 1,
+      "source_revision": 50
+    },
+    "observation_only": false,
+    "allowed_actions": [
+      "RECORD_FACT",
+      "FINISH",
+      "PAUSE",
+      "ABANDON",
+      "NEXT_WORK_SET"
+    ],
+    "evaluation_ref": "1f1a15d9-a1ed-44b6-a4bd-8fd0b9e2c913",
+    "binding_digest": "fc466787ea591444d308768258759af5b860a7160a2ea1c83d1d2c08a52322f9",
+    "scientific_session_id": "session-1",
+    "derived_metrics": "NON_EVALUABLE"
+  }
+} as const;
+export const EXPERIENCE_CANDIDATES = [
+  'experience-programmes-resume-360',
+  'experience-programmes-resume-480',
+  'experience-entry-ready-360',
+  'experience-entry-ready-480',
+  'experience-entry-editing-360',
+  'experience-entry-editing-480',
+  'experience-entry-local-pending-360',
+  'experience-entry-ack-unread-360',
+  'experience-entry-readback-360',
+  'experience-entry-refused-360',
+  'experience-structure-360',
+  'experience-journal-360',
+  'experience-journal-480',
+  'experience-next-360',
+  'experience-entry-editing-360-200',
+  'experience-journal-480-200',
+] as const;

@@ -13,7 +13,7 @@ test('system IME keeps the confirmed reference visible; cancelling one field ret
  await act(async()=>{root.render(React.createElement(ContextualInstrument,props));await flush();});
  await act(async()=>by('context-edit-load').props.onClick(event));await act(async()=>by('context-load').props.onChangeText('18,5'));
  await act(async()=>handlers.keyboardDidShow());expect(by('context-reference-value')).toBeDefined();
- await act(async()=>by('context-edit-reps').props.onClick(event));await act(async()=>by('context-reps').props.onChangeText('8'));await act(async()=>by('context-cancel').props.onClick(event));
+ await act(async()=>by('context-edit-reps').props.onClick(event));await act(async()=>by('context-reps').props.onChangeText('8'));await act(async()=>by('dm-cancel-editing').props.onClick(event));
  expect(c.recordFact).not.toHaveBeenCalled();await act(async()=>by('context-edit-load').props.onClick(event));expect(by('context-load').props.value).toBe('18,5');
  await act(async()=>root.unmount());spy.mockRestore();
 });

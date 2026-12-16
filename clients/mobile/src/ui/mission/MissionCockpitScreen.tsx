@@ -4,12 +4,21 @@ import {StyleSheet,Text,View,useWindowDimensions} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import type {HistoricalMission} from '../../api/missionAction';
 import {scheme} from '../../domain/format';
-import {EmbeddedAction} from '../body/EmbeddedAction';
+
 import {BodyMapTriptych} from '../bodymap/BodyMapTriptych';
 import {zoneGridHeight} from '../bodymap/triptychLayout';
 import {presetForZone,type BodyMapViewPreset} from '../bodymap/viewPresets';
-import {NumericReadout} from '../instrument/NumericReadout';
-import {color,space,type} from '../theme';
+
+import {Action,type ActionProps} from '../experience/Action';
+import {palette,typography} from '../experience/tokens';
+const color={field:palette.canvas,plate:palette.surface,ink:palette.ink,ink2:palette.muted,ink3:palette.muted,line:palette.edge,signal:palette.action,system:palette.action};
+const type={body:typography.body,bodyStrong:{...typography.body,fontWeight:'600' as const},small:typography.label,eyebrow:typography.label,figure:{...typography.value,color:palette.ink}};
+const space={gutter:20};
+type LocalActionProps=Omit<ActionProps,'kind'>&{primary?:boolean;active?:boolean};
+function CalibrationAction(p:LocalActionProps){return <Action {...p} kind={p.primary?'primary':'secondary'} selected={p.active}/>;}
+function CalibrationLink(p:LocalActionProps){return <Action {...p} kind={p.expanded===undefined?'navigation':'disclosure'}/>;}
+
+const EmbeddedAction=CalibrationAction;
 import {MissionCockpitFrame} from './MissionCockpitFrame';
 
 type Props={mission:HistoricalMission;busy?:boolean;onStart:(slug:string)=>void;onOpenLab:()=>void;onSecondaryOpened:()=>void;onMuscleWork?:()=>void;muscleWorkFocus?:number};
@@ -40,7 +49,7 @@ function ReadyInstrument(p:Props){
     <Scope value={m.scope.work_set_count} label="séries de travail"/>
    </View>
   </View>
-  {presets.length?<View testID="mission-zones" style={{marginHorizontal:-space.gutter}}>
+  {why&&presets.length?<View testID="mission-zones" style={{marginHorizontal:-space.gutter}}>
    <BodyMapTriptych width={Math.max(1,width-insets.left-insets.right)} height={zoneGridHeight(presets.length)} presets={presets}/>
   </View>:null}
   <View style={styles.reason}><Text style={[type.bodyStrong,{color:color.system}]}>{historicalPhrase(m.reason.phrase)}</Text>
@@ -82,7 +91,7 @@ function mappingProvenance(value:string){
 }
 function Scope(p:{value:number;label:string}){
  return <View style={{flexDirection:'row',alignItems:'baseline',gap:8,flexWrap:'wrap',flexShrink:1,maxWidth:'100%'}} accessible accessibilityLabel={`${p.value} ${p.label}`}>
-  <NumericReadout value={String(p.value)} role={type.figure}/><Text style={type.small}>{p.label}</Text>
+  <Text style={type.figure}>{p.value}</Text><Text style={type.small}>{p.label}</Text>
  </View>;
 }
 const styles=StyleSheet.create({

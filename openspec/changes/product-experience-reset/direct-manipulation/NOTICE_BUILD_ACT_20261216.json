@@ -1,0 +1,22 @@
+{
+  "reference": "PO DECISION / DM01 NOTICE CLOSURE",
+  "recorded": "2026-12-16",
+  "source": "explicit operator message in conversation, J’autorise le correctif de visibilité de notice",
+  "patch_sha256": "5cada86472f65ea66e9f59b1a51890efa5df6475b17f6a8298cb6db99987c9b9",
+  "paths": [
+    "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts"
+  ],
+  "source_pins": {
+    "clients/mobile/src/ui/contextual/ContextualInstrument.tsx": "89e87354e6128b21c9d70cfef607516e5b1891f50a17dad4de3ea2cdad1d95af",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts": "309f496d5c5b15fbc0df30ed3cae4c26709b537a089b7538b54dc8f084aef68c"
+  },
+  "base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "candidate48_before": "7d78246fe395f36e2e1c98895d44ee460b75c658fcd852d84125750ee0f0a289",
+  "candidate9_before": "3fa95191d3fa5c631293c4894720a2116f37c4c638813af822930f52104a54db",
+  "build": true,
+  "AX": "HOLD_PRESERVED",
+  "integration": "HOLD_UNTIL_EXISTING_GATES",
+  "VoiceOver": "UNKNOWN",
+  "release_DATA_OPS": false
+}

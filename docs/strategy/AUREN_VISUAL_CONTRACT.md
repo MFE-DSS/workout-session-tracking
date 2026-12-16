@@ -551,3 +551,36 @@ Acceptation limitée aux pixels Android examinés à360/480dp. Grande fonte/refl
 
 **MUST PRESERVE** : des séries faites, comptées, jamais estimées ; une zone une fois ; tout ce que §21 préserve.
 **MUST NEVER** : une intensité, un pourcentage, une couleur graduée par le volume ; une zone devinée ; tout ce que §21 interdit.
+
+
+## Exception bornée — Carnet de séance R2 (2026-12-15)
+
+Acte CARNET-R2-GO-BUILD-20261215 et change `product-experience-reset`, amendements consolidés A1–A6 admis. Pour les seuls consumers et chemins de son BUILD_SCOPE, la famille `ui/experience` remplace l’obligation esthétique FRAME-C/RECESSED-WINDOW (A1), NUMERIC-READOUT (A2), tokens V1 (A3), consumers Execution/Complete/MISSION (A4), apparence D4 (A5) et compositions locales CP4/G1-A/V2 (A6). Ports, domaines, permissions, temporalité et niveaux de preuve restent souverains.
+
+Remplacements et conditions de retrait : `openspec/changes/product-experience-reset/CONTRACT_RECONCILIATION.md` et `MIGRATION.csv`. Aucun nouveau consumer core des anciennes présentations ; retrait seulement après zéro consumer restant et préservation explicite des témoins historiques. V1, ses 77 baselines et les candidats V2 restent inchangés. BodyMap, CalibrationRail, marque et SCI ne changent pas. Les autres consumers restent régis par leurs contrats existants.
+
+La palette charbon/objet actif clair/bleu pâle est la direction admise de cette famille. Les ratios effectifs et reflow restent à vérifier. Aucun rendu accepté, baseline nouvelle ou acceptation native/physique n’est déduit du GO BUILD. Les gates pixels avant commit UI, renderer épinglé, CI exacte et release/DATA distinctes restent obligatoires.
+
+
+## CARNET-R2 — acceptation visuelle scindée du16décembre2026
+
+**ACCEPT_SCOPED**, acte `openspec/changes/product-experience-reset/I5_VISUAL_ACCEPTANCE_20261216.json`. Ces14références Linux normales constituent la garde des consumers Carnet admis, pas un nouveau master universel. Source48=792add3b230fa0c191c01890bef3031510d2f913e94021e345c5ce6fc353132b etsource49=9b5f563a6be6db6e134afb9491e0adae32462e63410003297c0235c191486609 acceptées. Régénération après acte dansl'imagePlaywright1.63.0-noble épinglée parbc6ab0d6d44ff4826e4cb8c1e6d801e185bfc42bb0753f8e2a30efc70db054c7 ; parité exacte des14SHA PNG.
+
+Les76imageshistoriques restent byte-identiques ; lecontrôle de routeinconnue reste actif. Les deuxvariantes Linux200 sont rejetées etarchivées, jamais promues. Réserves explicites : fonte native2,143 PARTIAL, identité de série simultanée/focus lecteursinconnus, VoiceOver/TalkBack/appareils physiques/compréhension autonome UNKNOWN. Cetteacceptation nequalifie aucunecommande, permission, science, donnée réelle ourelease.
+
+| ID | Pixels CSS | SHA-256 |
+|---|---|---|
+| `experience-programmes-resume-360` | 360x844 | `4f491a803e17ea4e9eadeaf4bf782bb5a44f708121b0ced9e25f8e993e207ee2` |
+| `experience-programmes-resume-480` | 480x844 | `95e15613e024adb1695ea2160f63223a768dc6a9bc6f0236b10080d679f89e99` |
+| `experience-entry-ready-360` | 360x844 | `5b24c208d7d0d74732cda545993fe116bd42b2d3817e5bd49135b7373c75192d` |
+| `experience-entry-ready-480` | 480x844 | `217c8306425b4f9a423c7cc5be0cf7e0932779c52072f994f5b6a394e162ce6e` |
+| `experience-entry-editing-360` | 360x844 | `368a6736ddff9f8bd8d4ec6fb3d4b4b1dbe41075531faea807983b939b0ff5d0` |
+| `experience-entry-editing-480` | 480x844 | `f8d9e0fd5c6aa40127152a46218044337c8438e7b00326169aee11f3625978ab` |
+| `experience-entry-local-pending-360` | 360x844 | `b5282bc31e338a9e54f756d97a3057ac2875d152348f6fe0b5ffedfc084b6d01` |
+| `experience-entry-ack-unread-360` | 360x844 | `3c00107182ea27dbc15268c6ed32bab088f93038549176f8e45918c139d5c6c8` |
+| `experience-entry-readback-360` | 360x844 | `56c79b204c621c269ff8b0335c4c91c280463a2a9e262b6becc292d394d08b56` |
+| `experience-entry-refused-360` | 360x844 | `0a5cb75b3a0e4ddd3cd8cdade5d6e30eb3588a140a54c02374df54eff86c150d` |
+| `experience-structure-360` | 360x844 | `dd4145200d36ba880d838a62f81aa7952c7b7363b291de5f15d4fa94b6ddb9a2` |
+| `experience-journal-360` | 360x844 | `64a4880fcd6cace607a057bfd368760b04daf48c2dd1c03966b1016f25de28da` |
+| `experience-journal-480` | 480x844 | `312593d90b2c3d6444459aa99a74e65cae3e3173040945d8fe92fd3dbb6f944d` |
+| `experience-next-360` | 360x844 | `32fec4ba2a0614408bf448d378240c72c68629ed6751a72b61858f3fa5608df9` |

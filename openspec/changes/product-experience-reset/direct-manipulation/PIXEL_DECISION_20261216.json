@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-16",
+  "decision": "DM01_VISUAL_ACCEPTED_WITH_RESERVATIONS",
+  "source": "PO REVIEW / DM-01 NATIVE PIXELS, operator message",
+  "accepted_source9_fingerprint": "2c6b3838064c1ada3ca73638cb7f693eb0c472575830eb6d299b1954fddfbd34",
+  "accessibility": "HOLD",
+  "integration": "HOLD",
+  "merge": false,
+  "release": false,
+  "DATA": false,
+  "scope": "direct manipulation, general geometry, visible focus, redundant visible instructions removed",
+  "reservations": [
+    "native AX readonly roles",
+    "repeated repetitions label",
+    "transitions and accessible focus",
+    "separate notice Important",
+    "Expo Reload SIGSEGV UNKNOWN; Android and physical UNKNOWN"
+  ]
+}

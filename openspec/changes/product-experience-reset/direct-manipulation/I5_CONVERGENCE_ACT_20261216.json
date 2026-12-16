@@ -1,0 +1,12 @@
+{
+  "reference": "PO REVIEW / CARNET R2 DM-01 convergence",
+  "date": "2026-12-16",
+  "decision": "NOTICE_ACCEPTED_LOCAL_AX_UNKNOWN_BOUNDED_INTEGRATION_HOLD_PRESERVED",
+  "base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "source48": "104b45ab470d032d19eac47dfe4085c2173e6ecf7080c6b2ae677a8fcd06c16f",
+  "source9": "94503ff1ccfa8e878c14a64d5a6236c3192e609f92d3906d0fe1114f88ee6391",
+  "scope": "existing I5 native and pinnedLinux candidates, reviews and existing gates; no new design",
+  "AX": "no repeated diagnostic or speculative product fix",
+  "merge": "only existing satisfied gates, no bypass",
+  "OPS_DATA_APK_OTA_release": false
+}

@@ -59,11 +59,11 @@ jest.mock('../native/restNotification', () => ({ restNotification: {
 } }));
 jest.mock('../native/feedback', () => ({ feedback: new Proxy({}, { get: () => () => undefined }) }));
 // Écrans aux frontières : on vérifie les données et callbacks réellement fournis par ConnectedApp.
-jest.mock('../ui/ExecutionScreen', () => ({ ExecutionScreen: (p: object) => require('react').createElement('Execution', p) }));
+jest.mock('../ui/TrainingExecutionScreen', () => ({ TrainingExecutionScreen: (p: object) => require('react').createElement('Execution', p) }));
 jest.mock('../ui/ResumeScreen', () => ({ ResumeScreen: (p: object) => require('react').createElement('Resume', p) }));
 let mockRealSummary = false;
-jest.mock('../ui/CompleteScreen', () => ({ CompleteScreen: (p: object) => mockRealSummary
-  ? require('react').createElement(jest.requireActual('../ui/CompleteScreen').CompleteScreen, p)
+jest.mock('../ui/TrainingCompleteScreen', () => ({ TrainingCompleteScreen: (p: object) => mockRealSummary
+  ? require('react').createElement(jest.requireActual('../ui/TrainingCompleteScreen').TrainingCompleteScreen, p)
   : require('react').createElement('Complete', p) }));
 jest.mock('../ui/bodymap/BodyMapTriptych', () => ({ SessionBodyMap: () => null }));
 jest.mock('../ui/mission/MissionCockpitScreen', () => ({ MissionCockpitScreen: (p: object) => require('react').createElement('Mission', p) }));

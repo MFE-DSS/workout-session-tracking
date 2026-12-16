@@ -2,8 +2,14 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AurenMark } from '../brand/AurenMark';
-import { CalibrationLink } from '../plan/calibrationControls';
-import { color, space, type } from '../theme';
+
+import {Action,type ActionProps} from '../experience/Action';
+import {palette,typography} from '../experience/tokens';
+const color={field:palette.canvas,plate:palette.surface,ink:palette.ink,ink2:palette.muted,ink3:palette.muted,line:palette.edge,signal:palette.action,system:palette.action};
+const type={body:typography.body,bodyStrong:{...typography.body,fontWeight:'600' as const},small:typography.label,eyebrow:typography.label,title:typography.title,tabular:{fontVariant:['tabular-nums'] as ('tabular-nums')[]}};
+const space={gutter:20};
+function CalibrationLink(p:Omit<ActionProps,'kind'>){return <Action {...p} kind={p.expanded===undefined?'navigation':'disclosure'}/>;}
+
 import { numeric } from './historyView';
 
 export function HistoricalFactsFrame(p: { name: string; status?: string; onBack?: () => void; previous?: boolean; children: React.ReactNode }) {
@@ -117,11 +123,11 @@ const styles = StyleSheet.create({
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   heading: { gap: 4 },
   title: { ...type.title, fontSize: 22, lineHeight: 28 },
-  entry: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, borderBottomColor: color.line,
-    borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 8 },
+  entry: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 8, borderBottomColor: color.line,
+    borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 16 },
   entryText: { flex: 1, gap: 4 },
   exercise: { gap: 8, borderTopColor: color.line, borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 12 },
-  ledger: { backgroundColor: color.plate, paddingHorizontal: 12, paddingVertical: 4 },
+  ledger: { backgroundColor: color.plate, borderRadius:16, paddingHorizontal:16, paddingVertical:8 },
   fact: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between',
     columnGap: 8, rowGap: 4, paddingVertical: 8, borderBottomColor: color.line, borderBottomWidth: StyleSheet.hairlineWidth },
   factIndex: { minWidth: 48, borderLeftWidth: 2, borderLeftColor: color.ink3, paddingLeft: 8, gap: 2 },
