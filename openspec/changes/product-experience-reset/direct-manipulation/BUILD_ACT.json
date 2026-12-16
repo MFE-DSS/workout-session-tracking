@@ -1,0 +1,14 @@
+{
+  "reference": "CARNET-DM01-GO-BUILD-FINAL-20261215",
+  "date": "2026-12-15",
+  "source": "operator exact GO BUILD in conversation",
+  "proposed_act_sha256": "7c5b5ada4156978ad5cc84c4aad2ec7a82023694a183aa9d507010b86b96dab1",
+  "scope_fingerprint": "4befdd365a2ec1755163385573f6743f3c462b1316587ccfd703523821355a2e",
+  "source9_fingerprint": "b6990cf96c40d9d840d06dad8325d6871bd1378b6ef6d967a338d16d61dcad5a",
+  "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "candidate_commit": null,
+  "build": true,
+  "UI_commit_before_pixels": false,
+  "release": false,
+  "DATA": false
+}

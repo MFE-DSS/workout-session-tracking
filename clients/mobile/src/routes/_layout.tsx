@@ -8,14 +8,7 @@ import React, { useEffect } from 'react';
 import { BackHandler } from 'react-native';
 
 import { backInShell, Space } from '../native/shellNav';
-import { color } from '../ui/theme';
-
-const ICONS = {
-  today: { default: require('../../assets/tabs/today_default.png'), selected: require('../../assets/tabs/today_selected.png') },
-  programs: { default: require('../../assets/tabs/programs_default.png'), selected: require('../../assets/tabs/programs_selected.png') },
-  progress: { default: require('../../assets/tabs/progress_default.png'), selected: require('../../assets/tabs/progress_selected.png') },
-  profile: { default: require('../../assets/tabs/profile_default.png'), selected: require('../../assets/tabs/profile_selected.png') },
-};
+import {palette} from '../ui/experience/tokens';
 
 const SPACE_OF: Record<string, Space> = { '/': 'today', '/programmes': 'programs', '/progres': 'progress', '/profil': 'profile' };
 
@@ -42,26 +35,26 @@ export default function ShellLayout() {
 
   return (
     <NativeTabs
-      backgroundColor={color.plate}
-      iconColor={{ default: color.ink3, selected: color.ink }}
-      labelStyle={{ default: { color: color.ink3 }, selected: { color: color.ink } }}
-      indicatorColor={color.line}
+      backgroundColor={palette.canvas}
+      iconColor={{ default: palette.muted, selected: palette.action }}
+      labelStyle={{ default: { color: palette.muted }, selected: { color: palette.action } }}
+      indicatorColor={palette.surface2}
       labelVisibilityMode="labeled"
     >
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Icon src={ICONS.today} />
+        <NativeTabs.Trigger.Icon sf="house" md="home" />
         <NativeTabs.Trigger.Label>Aujourd’hui</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="programmes">
-        <NativeTabs.Trigger.Icon src={ICONS.programs} />
+        <NativeTabs.Trigger.Icon sf="list.bullet.rectangle" md="list_alt" />
         <NativeTabs.Trigger.Label>Programmes</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="progres">
-        <NativeTabs.Trigger.Icon src={ICONS.progress} />
+        <NativeTabs.Trigger.Icon sf="chart.xyaxis.line" md="show_chart" />
         <NativeTabs.Trigger.Label>Progrès</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="profil">
-        <NativeTabs.Trigger.Icon src={ICONS.profile} />
+        <NativeTabs.Trigger.Icon sf="person.crop.circle" md="account_circle" />
         <NativeTabs.Trigger.Label>Profil</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
     </NativeTabs>

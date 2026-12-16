@@ -1,0 +1,86 @@
+{
+  "status": "DESIGN_RECONSTRUCTION_NOT_RUNTIME",
+  "source": "EXPERIENCE_ARCHIVED_SOURCE and experienceScenario, unchanged",
+  "identity": {
+    "owner_id": 3,
+    "session_id": 3,
+    "se_id": 15,
+    "canonical_exercise_id": "leg-extensions-assises",
+    "set_id": 29,
+    "set_index": 1,
+    "set_count": 2
+  },
+  "setting": {
+    "kind": "MASS_KG",
+    "unit": "kg",
+    "value": 17.5,
+    "load_semantics": "MACHINE_DISPLAY_KG",
+    "display_unit": "kg affichés"
+  },
+  "reps": 9,
+  "source_observation": {
+    "performed_at": "2026-12-05T22:27:00.687751+00:00",
+    "performed_at_estimated": false,
+    "server_revision": 1
+  },
+  "states": [
+    {
+      "id": "READY",
+      "values": {
+        "load": "",
+        "reps": ""
+      },
+      "editable_source": "ContextualInstrument !readOnly&&!busy",
+      "receipt": "À déclarer",
+      "primary": "Consigner un fait déjà réalisé",
+      "primary_enabled": false,
+      "note": "same PAUSED observation-only structural context, no current training permission invented"
+    },
+    {
+      "id": "EDITING",
+      "values": {
+        "load": "17,5",
+        "reps": "9"
+      },
+      "editing": "reps",
+      "editable_source": "same current parent permission, never glyph-derived",
+      "primary": "Consigner un fait déjà réalisé",
+      "primary_enabled": "existing valid/busy guards",
+      "keyboard": "native number-pad; design sheet reserves footprint, no simulated keys"
+    },
+    {
+      "id": "PENDING",
+      "values": {
+        "load": "17,5",
+        "reps": "9"
+      },
+      "editable": false,
+      "local_operation": "design-only reconstruction, no command issued",
+      "receipt": "Sur cet appareil · envoi à vérifier",
+      "primary": "Vérifier l’enregistrement"
+    },
+    {
+      "id": "CONFIRMED",
+      "values": {
+        "load": "17,5",
+        "reps": "9"
+      },
+      "editable": false,
+      "receipt": "Enregistrée et relue",
+      "authority": "qualified current server readback, not ACK alone",
+      "primary": "Continuer la séance",
+      "effect": "same existing onContinue; no START/SET/FINISH"
+    }
+  ],
+  "additional_guard_states": {
+    "ACK": "receipt only; no Enregistrée et relue without current qualified read",
+    "REFUSED": "no edit by cosmetics; existing examine/recovery port",
+    "UNKNOWN_PARTIAL_NULL": "no zeros, no fictitious confirmation, no new permission",
+    "Legacy_editing": "canonical draft not updated until endEditing; record stays unavailable until actual parent draft echo, no deferred submit"
+  },
+  "native_fonts_historical": [
+    1,
+    1.786
+  ],
+  "design_scales_are_not_native_observations": true
+}

@@ -64,7 +64,7 @@ test('a limiting fact already carried by the server explanation is not repeated 
 test('a repeated server zone cannot draw two windows for the same location',async()=>{
  const mission=fixture();mission.zones=[{zone:'pecs',label:'Pectoraux'},{zone:'pecs',label:'Pectoraux'},{zone:'unmapped',label:'Absent'}];
  await act(async()=>root.render(React.createElement(MissionCockpitScreen,{mission,...ports()})));
- expect(root.container.queryAll((n:any)=>n.props.testID==='window-bodymap')).toHaveLength(1);
+ await press('mission-why');expect(root.container.queryAll((n:any)=>n.props.testID==='window-bodymap')).toHaveLength(1);
 });
 
 test('template novelty is scoped to its retained completed history, never to all muscles',async()=>{

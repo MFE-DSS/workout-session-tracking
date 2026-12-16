@@ -1,0 +1,112 @@
+{
+  "reference": "CARNET-I5-VISUAL-ACCEPTANCE-20261216",
+  "source": "PO DECISION / I5 VISUAL ACCEPTANCE, operator message16December2026",
+  "date": "2026-12-16",
+  "verdict": "ACCEPT_SCOPED_GO_BUILD_BOUNDED_INTEGRATION_HOLD",
+  "source48": "792add3b230fa0c191c01890bef3031510d2f913e94021e345c5ce6fc353132b",
+  "source49": "9b5f563a6be6db6e134afb9491e0adae32462e63410003297c0235c191486609",
+  "DM01": "94503ff1ccfa8e878c14a64d5a6236c3192e609f92d3906d0fe1114f88ee6391",
+  "base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "accepted_normal_references": [
+    {
+      "id": "experience-programmes-resume-360",
+      "accepted_png_sha256": "4f491a803e17ea4e9eadeaf4bf782bb5a44f708121b0ced9e25f8e993e207ee2",
+      "pixels": "360x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-programmes-resume-480",
+      "accepted_png_sha256": "95e15613e024adb1695ea2160f63223a768dc6a9bc6f0236b10080d679f89e99",
+      "pixels": "480x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-entry-ready-360",
+      "accepted_png_sha256": "5b24c208d7d0d74732cda545993fe116bd42b2d3817e5bd49135b7373c75192d",
+      "pixels": "360x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-entry-ready-480",
+      "accepted_png_sha256": "217c8306425b4f9a423c7cc5be0cf7e0932779c52072f994f5b6a394e162ce6e",
+      "pixels": "480x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-entry-editing-360",
+      "accepted_png_sha256": "368a6736ddff9f8bd8d4ec6fb3d4b4b1dbe41075531faea807983b939b0ff5d0",
+      "pixels": "360x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-entry-editing-480",
+      "accepted_png_sha256": "f8d9e0fd5c6aa40127152a46218044337c8438e7b00326169aee11f3625978ab",
+      "pixels": "480x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-entry-local-pending-360",
+      "accepted_png_sha256": "b5282bc31e338a9e54f756d97a3057ac2875d152348f6fe0b5ffedfc084b6d01",
+      "pixels": "360x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-entry-ack-unread-360",
+      "accepted_png_sha256": "3c00107182ea27dbc15268c6ed32bab088f93038549176f8e45918c139d5c6c8",
+      "pixels": "360x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-entry-readback-360",
+      "accepted_png_sha256": "56c79b204c621c269ff8b0335c4c91c280463a2a9e262b6becc292d394d08b56",
+      "pixels": "360x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-entry-refused-360",
+      "accepted_png_sha256": "0a5cb75b3a0e4ddd3cd8cdade5d6e30eb3588a140a54c02374df54eff86c150d",
+      "pixels": "360x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-structure-360",
+      "accepted_png_sha256": "dd4145200d36ba880d838a62f81aa7952c7b7363b291de5f15d4fa94b6ddb9a2",
+      "pixels": "360x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-journal-360",
+      "accepted_png_sha256": "64a4880fcd6cace607a057bfd368760b04daf48c2dd1c03966b1016f25de28da",
+      "pixels": "360x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-journal-480",
+      "accepted_png_sha256": "312593d90b2c3d6444459aa99a74e65cae3e3173040945d8fe92fd3dbb6f944d",
+      "pixels": "480x844",
+      "judgment": "ACCEPT_SCOPED"
+    },
+    {
+      "id": "experience-next-360",
+      "accepted_png_sha256": "32fec4ba2a0614408bf448d378240c72c68629ed6751a72b61858f3fa5608df9",
+      "pixels": "360x844",
+      "judgment": "ACCEPT_SCOPED"
+    }
+  ],
+  "rejected_linux_200": [
+    "experience-entry-editing-360-200",
+    "experience-journal-480-200"
+  ],
+  "new_code_path": "tests/test_visual_contract_governance.py",
+  "lease_transfer": {
+    "path": "clients/mobile/visual-contract/visual.spec.ts",
+    "from": "active-set-v2",
+    "to": "product-experience-reset",
+    "V2_source_preserved": "f2b46fb6d59c9c0458bddf0ae35a99be262219a0b5a9722d8b906c28c68cab65",
+    "authority_on_both_registries": "explicit operator section3; same repository, currentUID owners, exact hashes and exact intersection verified"
+  },
+  "native_reservations": "2.143PARTIAL;seriesidentity/focus/readers/physical/comprehensionUNKNOWN",
+  "release": false,
+  "DATA": false,
+  "OPS": false
+}

@@ -1,4 +1,5 @@
 import React,{act} from 'react';
+import {StyleSheet} from 'react-native';
 import {createRoot,type Root} from 'test-renderer';
 import witness from '../../../test/libraryWitness.json';
 import {LibraryScreen,type LibraryScreenProps} from './LibraryScreen';
@@ -45,7 +46,7 @@ test('known owned session has resume priority and all interactive targets are at
  const p=props();p.existingSession={session_id:42,session_profile:'PLAN_V3'};
  await act(async()=>root.render(React.createElement(LibraryScreen,p)));expect(node('library-resume-existing')).toBeDefined();
  const controls=root.container.queryAll((n:any)=>n.props.accessibilityRole==='button'||n.props.accessibilityRole==='radio');
- for(const c of controls)expect(c.props.style.minHeight).toBeGreaterThanOrEqual(48);
+ for(const c of controls)expect(StyleSheet.flatten(c.props.style).minHeight).toBeGreaterThanOrEqual(48);
 });
 test('pending and unknown data do not become an empty catalogue',async()=>{
  const p=props();p.state.index={status:'pending',previous:false};await act(async()=>root.render(React.createElement(LibraryScreen,p)));
@@ -475,4 +476,14 @@ test('review BC-M2: stale selection exposes the existing refresh without permitt
  const refresh=jest.fn();p.onRefresh=refresh;await act(async()=>root.render(React.createElement(LibraryScreen,p)));
  expect(node('library-ask-start').accessibilityState.disabled).toBe(true);await press('library-refresh-refusal');
  expect(refresh).toHaveBeenCalledTimes(1);expect(node('library-ask-start').accessibilityState.disabled).toBe(true);
+});
+
+test('Carnet: confirmed session name identifies the dominant resume independently of unavailable library',async()=>{
+ const p=props();p.state.index={status:'unavailable',previous:false};p.existingSession={session_id:42,session_profile:'PLAN_V3'};
+ (p as any).existingSessionPresentation={ownerId:3,sessionId:42,sessionProfile:'PLAN_V3',name:'Première séance'};
+ const resume=jest.fn();p.onResumeExisting=resume;
+ await act(async()=>root.render(React.createElement(LibraryScreen,p)));
+ expect(allText()).toContain('Première séance');expect(allText()).toContain('Bibliothèque indisponible');
+ expect(node('library-refresh').accessibilityLabel).toBe('Réessayer la bibliothèque');await press('library-resume-existing');expect(resume).toHaveBeenCalledTimes(1);
+ expect(node('library-confirm-start')).toBeUndefined();
 });

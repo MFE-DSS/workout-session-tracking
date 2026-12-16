@@ -1,4 +1,7 @@
 import React from 'react';
+import {useURL,parse} from 'expo-linking';
+import {ExperienceJourneyFixture} from './ExperienceJourneyFixture';
+import {EXPERIENCE_CANDIDATES} from './fixtures';
 import { Text, View } from 'react-native';
 
 import { BodyMapTriptych, SessionBodyMap } from '../bodymap/BodyMapTriptych';
@@ -136,7 +139,10 @@ function CandidateBody({ candidate }: { candidate: CandidateFixture }) {
  */
 export function ContractFixtureScreen() {
   const search = (globalThis as { location?: { search?: string } }).location?.search ?? '';
-  const id = new URLSearchParams(search).get('fixture');
+  const nativeURL=useURL();
+  const nativeFixture=nativeURL?parse(nativeURL).queryParams?.fixture:undefined;
+  const id = new URLSearchParams(search).get('fixture')??(typeof nativeFixture==='string'?nativeFixture:null);
+  if(EXPERIENCE_CANDIDATES.some(candidate=>candidate===id))return <ExperienceJourneyFixture id={id!}/>;
   const f = fixtureById(id);
   const candidate = f ? undefined : candidateById(id);
   if (candidate) {

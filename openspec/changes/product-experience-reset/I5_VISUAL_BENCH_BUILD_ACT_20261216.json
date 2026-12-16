@@ -1,0 +1,15 @@
+{
+  "reference": "CARNET-I5-VISUAL-BENCH-GO-BUILD-20261216",
+  "date": "2026-12-16",
+  "source": "PO DECISION / I5 VISUAL BENCH AMENDMENT in conversation",
+  "base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "source48": "792add3b230fa0c191c01890bef3031510d2f913e94021e345c5ce6fc353132b",
+  "DM01": "94503ff1ccfa8e878c14a64d5a6236c3192e609f92d3906d0fe1114f88ee6391",
+  "only_new_test_path": "clients/mobile/visual-contract/visual.spec.ts",
+  "pixels": "NOT_YET_ACCEPTED",
+  "integration": "HOLD",
+  "baselines_official": false,
+  "product_changes": false,
+  "workflow_changes": false,
+  "publish": false
+}

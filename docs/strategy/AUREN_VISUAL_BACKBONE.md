@@ -505,3 +505,12 @@ Le gate `DA-01` du §8.3 (cinq questions) reste le critère de **chaque** étape
 (`Sb_VNEXT_MOBILE_MISSION_01`) est une lecture de **couverture**, pas une calibration. Elle ne
 porte ni référence ni curseur. Elle sera reprise dans le langage de `DA-02.3` à `DA-02.5`
 (Instrument Frame, Readout) dès qu'il existera, et ne doit jamais imiter le Calibration Rail.
+
+
+## Exception bornée — Carnet de séance R2 (2026-12-15)
+
+Acte CARNET-R2-GO-BUILD-20261215 et change `product-experience-reset`, amendements consolidés A1–A6 admis. Pour les seuls consumers et chemins de son BUILD_SCOPE, la famille `ui/experience` remplace l’obligation esthétique FRAME-C/RECESSED-WINDOW (A1), NUMERIC-READOUT (A2), tokens V1 (A3), consumers Execution/Complete/MISSION (A4), apparence D4 (A5) et compositions locales CP4/G1-A/V2 (A6). Ports, domaines, permissions, temporalité et niveaux de preuve restent souverains.
+
+Remplacements et conditions de retrait : `openspec/changes/product-experience-reset/CONTRACT_RECONCILIATION.md` et `MIGRATION.csv`. Aucun nouveau consumer core des anciennes présentations ; retrait seulement après zéro consumer restant et préservation explicite des témoins historiques. V1, ses 77 baselines et les candidats V2 restent inchangés. BodyMap, CalibrationRail, marque et SCI ne changent pas. Les autres consumers restent régis par leurs contrats existants.
+
+La palette charbon/objet actif clair/bleu pâle est la direction admise de cette famille. Les ratios effectifs et reflow restent à vérifier. Aucun rendu accepté, baseline nouvelle ou acceptation native/physique n’est déduit du GO BUILD. Les gates pixels avant commit UI, renderer épinglé, CI exacte et release/DATA distinctes restent obligatoires.

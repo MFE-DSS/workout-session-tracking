@@ -7,7 +7,7 @@ import {LibraryOpeningController,type LibraryOpeningPorts} from '../../sync/libr
 import type {LibrarySessionIdentity} from '../../storage/libraryPendingOpenings';
 import {LibraryScreen} from './LibraryScreen';
 import {ProgramBuilderHost,type ProgramBuilderPorts} from '../programs/ProgramBuilderHost';
-export function LibraryHost(p:{onOpened?:()=>void;ports:LibraryOpeningPorts;existingSession?:LibrarySessionIdentity|null;onResumeExisting:()=>void;builderPorts?:ProgramBuilderPorts;active?:boolean}){
+export function LibraryHost(p:{onOpened?:()=>void;ports:LibraryOpeningPorts;existingSession?:LibrarySessionIdentity|null;existingSessionPresentation?:Readonly<{ownerId:number;sessionId:number;sessionProfile:'PLAN_V3'|'LEGACY';name:string|null}>|null;onResumeExisting:()=>void;builderPorts?:ProgramBuilderPorts;active?:boolean}){
  const focused=useRef(p.active!==false);focused.current=p.active!==false;
  const alive=useRef(false),query=useRef<LibraryQuery>({section:'all',zone:null});
  const [builder,setBuilder]=useState(false),builderActive=useRef(false);
@@ -45,7 +45,7 @@ export function LibraryHost(p:{onOpened?:()=>void;ports:LibraryOpeningPorts;exis
  if(builder&&p.builderPorts)return <ProgramBuilderHost active={p.active} ports={p.builderPorts} onBack={()=>{builderActive.current=false;setBuilder(false);void refresh();}}/>;
  return <LibraryScreen state={sources.resource.state} opening={hostFailed?{phase:'unavailable'}:sources.opening.state} query={query.current}
   onBuilder={p.builderPorts?()=>{builderActive.current=true;setBuilder(true);}:undefined}
-  existingSession={p.existingSession} onResumeExisting={p.onResumeExisting}
+  existingSession={p.existingSession} existingSessionPresentation={p.existingSessionPresentation&&p.existingSessionPresentation.ownerId===p.ports.pending.ownerId&&p.existingSessionPresentation.sessionId===p.existingSession?.session_id&&p.existingSessionPresentation.sessionProfile===p.existingSession?.session_profile?p.existingSessionPresentation:null} onResumeExisting={p.onResumeExisting}
   onFilter={section=>{query.current={section,zone:null};void refresh();}} onRefresh={()=>{void refresh();}}
   onMore={()=>{void run(()=>sources.resource.next());}} onSelect={ref=>{void run(()=>sources.resource.select(ref));}} onBack={back}
   onAskStart={()=>{sources.resource.confirm();paint(n=>n+1);}}

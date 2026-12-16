@@ -1,0 +1,160 @@
+{
+  "owner": "product-experience-reset",
+  "status": "ACTIVE",
+  "date": "2026-12-15",
+  "branch": "build/carnet-seance-r2-20261215",
+  "worktree": "/Users/martinfeldmann/auren-review/product-experience-reset-20261215",
+  "authorization": "CARNET-R2-GO-BUILD-20261215",
+  "edit_paths": [
+    "clients/mobile/src/ui/experience/tokens.ts",
+    "clients/mobile/src/ui/experience/Action.tsx",
+    "clients/mobile/src/ui/experience/ExperienceScreen.tsx",
+    "clients/mobile/src/ui/experience/ValuePair.tsx",
+    "clients/mobile/src/ui/experience/ReceiptStatus.tsx",
+    "clients/mobile/src/ui/experience/SessionOutline.tsx",
+    "clients/mobile/src/ui/experience/FactRow.tsx",
+    "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+    "clients/mobile/src/ui/TrainingCompleteScreen.tsx",
+    "clients/mobile/src/ui/library/LibraryScreen.tsx",
+    "clients/mobile/src/ui/library/LibraryHost.tsx",
+    "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+    "clients/mobile/src/ui/plan/PlanV3JournalScreen.tsx",
+    "clients/mobile/src/ui/history/TrainingHistoryScreen.tsx",
+    "clients/mobile/src/ui/history/SessionFactsScreen.tsx",
+    "clients/mobile/src/ui/history/HistoricalFactsInstrument.tsx",
+    "clients/mobile/src/ui/mission/MissionCockpitScreen.tsx",
+    "clients/mobile/src/ui/mission/MissionCockpitFrame.tsx",
+    "clients/mobile/src/ui/mission/MissionActionHost.tsx",
+    "clients/mobile/src/routes/_layout.tsx",
+    "clients/mobile/ConnectedApp.tsx",
+    "clients/mobile/src/ui/experience/tokens.test.ts",
+    "clients/mobile/src/ui/experience/Action.test.ts",
+    "clients/mobile/src/ui/experience/ExperienceScreen.test.ts",
+    "clients/mobile/src/ui/experience/ValuePair.test.ts",
+    "clients/mobile/src/ui/experience/ReceiptStatus.test.ts",
+    "clients/mobile/src/ui/experience/SessionOutline.test.ts",
+    "clients/mobile/src/ui/experience/FactRow.test.ts",
+    "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+    "clients/mobile/src/ui/TrainingCompleteScreen.test.ts",
+    "clients/mobile/src/ui/experience/journeyContinuity.test.ts",
+    "clients/mobile/src/ui/library/LibraryScreen.test.ts",
+    "clients/mobile/src/ui/library/LibraryHost.test.ts",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+    "clients/mobile/src/ui/plan/planV3History.test.ts",
+    "clients/mobile/src/ui/history/TrainingHistoryScreen.test.ts",
+    "clients/mobile/src/ui/history/SessionFactsScreen.test.ts",
+    "clients/mobile/src/ui/mission/MissionCockpitScreen.test.ts",
+    "clients/mobile/src/ui/mission/MissionActionHost.test.ts",
+    "clients/mobile/src/native/shellNav.test.ts",
+    "clients/mobile/src/sync/libraryConnectedApp.test.ts",
+    "clients/mobile/src/ui/contract/ExperienceJourneyFixture.tsx",
+    "clients/mobile/src/ui/contract/fixtures.ts",
+    "clients/mobile/src/ui/contract/ContractFixture.tsx",
+    "clients/mobile/src/sync/connectedApp.test.ts",
+    "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+    "clients/mobile/src/ui/plan/planV3RecordTime.test.ts",
+    "clients/mobile/visual-contract/visual.spec.ts",
+    "tests/test_visual_contract_governance.py"
+  ],
+  "transfers": [
+    {
+      "worktree": "/Users/martinfeldmann/auren-review/active-set-v2-build-20261209",
+      "lease": "/Users/martinfeldmann/auren-review/active-set-v2-build-20261209/openspec/changes/visual-experience-reset/FILE_LEASES.json",
+      "owner": "active-set-v2",
+      "status": "ACTIVE",
+      "sha256": "4f50e9a65649cff5d173b4f2c99757b730016dfe789be887b594ca9add9397ec",
+      "overlap": [
+        "clients/mobile/src/ui/contract/ContractFixture.tsx",
+        "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx",
+        "clients/mobile/visual-contract/visual.spec.ts"
+      ],
+      "latest_transfer_act": "CARNET-I5-VISUAL-ACCEPTANCE-20261216"
+    },
+    {
+      "worktree": "/Users/martinfeldmann/auren-review/cp4-programmes-build-20261214",
+      "lease": "/Users/martinfeldmann/auren-review/cp4-programmes-build-20261214/openspec/changes/cp4-programmes-orientation/FILE_LEASES.json",
+      "owner": "cp4-programmes-orientation",
+      "status": "ACTIVE",
+      "sha256": "2d2639dcad186e8383abb87c669185dcce1965da3b2791d7b6a24d7dd1ea2f5f",
+      "overlap": [
+        "clients/mobile/src/ui/library/LibraryHost.test.ts",
+        "clients/mobile/src/ui/library/LibraryScreen.test.ts",
+        "clients/mobile/src/ui/library/LibraryScreen.tsx"
+      ]
+    },
+    {
+      "worktree": "/Users/martinfeldmann/auren-review/ux-comprehension-01-build-20261205",
+      "lease": "/Users/martinfeldmann/auren-review/ux-comprehension-01-build-20261205/openspec/changes/ux-comprehension-01/FILE_LEASES.json",
+      "owner": "ux-comprehension-01-g1a",
+      "status": "ACTIVE",
+      "sha256": "f10a79ff8440e57b7da43f2ed3d421e5c11dc7496fb078e3140c41b96447a2c4",
+      "overlap": [
+        "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+        "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+        "clients/mobile/src/ui/plan/PlanV3JournalScreen.tsx"
+      ]
+    }
+  ],
+  "prior_worktrees": "PRESERVED_READ_ONLY; no previous lease file modified",
+  "no_concurrent_writer_observed": true,
+  "test_scope_amendment": "CARNET-R2-TEST-SCOPE-AMENDMENT-20261215",
+  "direct_manipulation_build_act": "CARNET-DM01-GO-BUILD-FINAL-20261215",
+  "direct_manipulation_exclusive_paths": [
+    "clients/mobile/src/ui/experience/ValuePair.tsx",
+    "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+    "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx",
+    "clients/mobile/src/ui/experience/ValuePair.test.ts",
+    "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+    "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+    "clients/mobile/src/ui/plan/planV3RecordTime.test.ts"
+  ],
+  "direct_manipulation_notice_writer_guard": "single writer; notice patch not applied or authorized by this act",
+  "dm01_transfer": {
+    "path": "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+    "from_owner": "ux-comprehension-01-g1a",
+    "act": "CARNET-DM01-GO-BUILD-FINAL-20261215",
+    "source_lease_sha256": "f10a79ff8440e57b7da43f2ed3d421e5c11dc7496fb078e3140c41b96447a2c4",
+    "old_worktree": "PRESERVED_READ_ONLY",
+    "cwd_observations": []
+  },
+  "notice_closure": {
+    "build_act": "PO DECISION / DM01 NOTICE CLOSURE 20261216",
+    "exclusive_paths": [
+      "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts"
+    ],
+    "single_writer": "current Carnet R2/DM01 worktree",
+    "pins_before": {
+      "clients/mobile/src/ui/contextual/ContextualInstrument.tsx": "89e87354e6128b21c9d70cfef607516e5b1891f50a17dad4de3ea2cdad1d95af",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts": "309f496d5c5b15fbc0df30ed3cae4c26709b537a089b7538b54dc8f084aef68c"
+    },
+    "AX_qualification": "no change",
+    "other_cwd_observations": [],
+    "status": "VERIFIED_LOCAL_LEASE_RETAINED_UNCOMMITTED_CANDIDATE",
+    "pins_after": {
+      "clients/mobile/src/ui/contextual/ContextualInstrument.tsx": "7d4cd75edeb31e73b585b44dc1c4c9b5e5bf7221ec53568a69db3de8d01ffec6",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts": "bd19bb0b56f153b2712c7c37e6b1f738ac7b7e8b11e02669812f80c3923220b6"
+    }
+  },
+  "i5_visual_bench": {
+    "owner": "product-experience-reset",
+    "status": "ACTIVE_TRANSFER_AUTHORIZED",
+    "path": "clients/mobile/visual-contract/visual.spec.ts",
+    "authorization": "CARNET-I5-VISUAL-BENCH-GO-BUILD-20261216",
+    "date": "2026-12-16",
+    "frozen_candidate_path": "clients/mobile/visual-contract/visual.spec.ts",
+    "external_owner": "active-set-v2",
+    "source_preserved_sha256": "f2b46fb6d59c9c0458bddf0ae35a99be262219a0b5a9722d8b906c28c68cab65",
+    "transfer_act": "CARNET-I5-VISUAL-ACCEPTANCE-20261216",
+    "from_registry": "/Users/martinfeldmann/auren-review/active-set-v2-build-20261209/openspec/changes/visual-experience-reset/FILE_LEASES.json"
+  },
+  "i5_backend_guard": {
+    "path": "tests/test_visual_contract_governance.py",
+    "owner": "product-experience-reset",
+    "status": "ACTIVE",
+    "act": "CARNET-I5-VISUAL-ACCEPTANCE-20261216"
+  }
+}

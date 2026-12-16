@@ -1,0 +1,463 @@
+{
+  "proposal_only": false,
+  "build_authorized": true,
+  "product_paths": [
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/tokens.ts"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/Action.tsx"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/ExperienceScreen.tsx"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/ValuePair.tsx"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/ReceiptStatus.tsx"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/SessionOutline.tsx"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/FactRow.tsx"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/TrainingExecutionScreen.tsx"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/TrainingCompleteScreen.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/library/LibraryScreen.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/library/LibraryHost.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/plan/PlanV3JournalScreen.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/history/TrainingHistoryScreen.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/history/SessionFactsScreen.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/history/HistoricalFactsInstrument.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/mission/MissionCockpitScreen.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/mission/MissionCockpitFrame.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/mission/MissionActionHost.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/routes/_layout.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/ConnectedApp.tsx"
+    ]
+  ],
+  "test_paths": [
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/tokens.test.ts"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/Action.test.ts"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/ExperienceScreen.test.ts"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/ValuePair.test.ts"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/ReceiptStatus.test.ts"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/SessionOutline.test.ts"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/FactRow.test.ts"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/TrainingExecutionScreen.test.ts"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/TrainingCompleteScreen.test.ts"
+    ],
+    [
+      "CREATE",
+      "clients/mobile/src/ui/experience/journeyContinuity.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/library/LibraryScreen.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/library/LibraryHost.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/plan/planV3History.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/history/TrainingHistoryScreen.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/history/SessionFactsScreen.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/mission/MissionCockpitScreen.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/mission/MissionActionHost.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/native/shellNav.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/sync/libraryConnectedApp.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/sync/connectedApp.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/contextual/compositionContinuity.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/plan/planV3RecordTime.test.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/visual-contract/visual.spec.ts"
+    ],
+    [
+      "MODIFY",
+      "tests/test_visual_contract_governance.py"
+    ]
+  ],
+  "bench_paths": [
+    [
+      "CREATE",
+      "clients/mobile/src/ui/contract/ExperienceJourneyFixture.tsx"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/contract/fixtures.ts"
+    ],
+    [
+      "MODIFY",
+      "clients/mobile/src/ui/contract/ContractFixture.tsx"
+    ]
+  ],
+  "new_visual_references": [
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-programmes-resume-360.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-programmes-resume-480.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-entry-ready-360.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-entry-ready-480.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-entry-editing-360.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-entry-editing-480.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-entry-local-pending-360.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-entry-ack-unread-360.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-entry-readback-360.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-entry-refused-360.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-structure-360.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-journal-360.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-journal-480.png"
+    ],
+    [
+      "CREATE_AFTER_PO_PIXELS",
+      "clients/mobile/visual-contract/baselines/experience-next-360.png"
+    ]
+  ],
+  "canonical_document_amendments_after_admission": [
+    "docs/strategy/AUREN_VISUAL_CONTRACT.md",
+    "docs/strategy/AUREN_VISUAL_BACKBONE.md",
+    "docs/strategy/AUREN_UI_BLUEPRINT.md",
+    "openspec/config.yaml"
+  ],
+  "no_other_behavior_paths": true,
+  "canonical_base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "revision": "R2_PO_AMENDMENTS_A_E_20261215",
+  "internal_increments": {
+    "I0": {
+      "label": "Admission et preuves de parité initiales",
+      "product": [],
+      "tests": []
+    },
+    "I1": {
+      "label": "Fondation de présentation",
+      "product": [
+        "clients/mobile/src/ui/experience/tokens.ts",
+        "clients/mobile/src/ui/experience/Action.tsx",
+        "clients/mobile/src/ui/experience/ExperienceScreen.tsx",
+        "clients/mobile/src/ui/experience/ValuePair.tsx",
+        "clients/mobile/src/ui/experience/ReceiptStatus.tsx",
+        "clients/mobile/src/ui/experience/SessionOutline.tsx",
+        "clients/mobile/src/ui/experience/FactRow.tsx"
+      ],
+      "tests": [
+        "clients/mobile/src/ui/experience/tokens.test.ts",
+        "clients/mobile/src/ui/experience/Action.test.ts",
+        "clients/mobile/src/ui/experience/ExperienceScreen.test.ts",
+        "clients/mobile/src/ui/experience/ValuePair.test.ts",
+        "clients/mobile/src/ui/experience/ReceiptStatus.test.ts",
+        "clients/mobile/src/ui/experience/SessionOutline.test.ts",
+        "clients/mobile/src/ui/experience/FactRow.test.ts"
+      ]
+    },
+    "I2": {
+      "label": "Retrouver et reprendre",
+      "product": [
+        "clients/mobile/src/ui/library/LibraryScreen.tsx",
+        "clients/mobile/src/ui/library/LibraryHost.tsx",
+        "clients/mobile/src/ui/mission/MissionCockpitScreen.tsx",
+        "clients/mobile/src/ui/mission/MissionCockpitFrame.tsx",
+        "clients/mobile/src/ui/mission/MissionActionHost.tsx",
+        "clients/mobile/src/routes/_layout.tsx",
+        "clients/mobile/ConnectedApp.tsx"
+      ],
+      "tests": [
+        "clients/mobile/src/ui/library/LibraryScreen.test.ts",
+        "clients/mobile/src/ui/library/LibraryHost.test.ts",
+        "clients/mobile/src/ui/mission/MissionCockpitScreen.test.ts",
+        "clients/mobile/src/ui/mission/MissionActionHost.test.ts",
+        "clients/mobile/src/native/shellNav.test.ts",
+        "clients/mobile/src/sync/libraryConnectedApp.test.ts"
+      ]
+    },
+    "I3": {
+      "label": "Série et niveaux de preuve",
+      "product": [
+        "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+        "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx",
+        "clients/mobile/src/ui/contextual/ContextualInstrument.tsx"
+      ],
+      "tests": [
+        "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+        "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts"
+      ]
+    },
+    "I4": {
+      "label": "Même fait dans la mémoire et suite admissible",
+      "product": [
+        "clients/mobile/src/ui/TrainingCompleteScreen.tsx",
+        "clients/mobile/src/ui/plan/PlanV3JournalScreen.tsx",
+        "clients/mobile/src/ui/history/TrainingHistoryScreen.tsx",
+        "clients/mobile/src/ui/history/SessionFactsScreen.tsx",
+        "clients/mobile/src/ui/history/HistoricalFactsInstrument.tsx"
+      ],
+      "tests": [
+        "clients/mobile/src/ui/TrainingCompleteScreen.test.ts",
+        "clients/mobile/src/ui/plan/planV3History.test.ts",
+        "clients/mobile/src/ui/history/TrainingHistoryScreen.test.ts",
+        "clients/mobile/src/ui/history/SessionFactsScreen.test.ts",
+        "clients/mobile/src/ui/experience/journeyContinuity.test.ts",
+        "clients/mobile/src/sync/connectedApp.test.ts"
+      ]
+    },
+    "I5": {
+      "label": "Convergence native et livraison unique",
+      "product": [],
+      "tests": [
+        "clients/mobile/visual-contract/visual.spec.ts",
+        "tests/test_visual_contract_governance.py"
+      ],
+      "bench": [
+        "clients/mobile/src/ui/contract/ExperienceJourneyFixture.tsx",
+        "clients/mobile/src/ui/contract/fixtures.ts",
+        "clients/mobile/src/ui/contract/ContractFixture.tsx"
+      ]
+    }
+  },
+  "direction_status": "DESIGN_DIRECTION_ACCEPTED_WITH_AMENDMENTS",
+  "revision_admission": "R2_ADMITTED",
+  "admission_reference": "PO DECISION / R2 ADMISSION",
+  "allowlist_fingerprint_sha256": "87e0e14d1fea9508fd11dceaed39b12ce6e6fc3a9ae80b61f89ac2a57a8e89d5",
+  "prior_allowlist_fingerprint_sha256": "fee402936883d55a353e3c73e537b968b3e8ae3d99646f98c3702e85bb635d51",
+  "test_scope_amendment": {
+    "reference": "CARNET-R2-TEST-SCOPE-AMENDMENT-20261215",
+    "date": "2026-12-15",
+    "source": "PO DECISION / TEST SCOPE AMENDMENT in conversation",
+    "verdict": "TEST_SCOPE_EXTENSION_AUTHORIZED_INTEGRATION_HOLD",
+    "path": "clients/mobile/src/sync/connectedApp.test.ts",
+    "patch_sha256": "0adfc86fed44548ee2be81ae0e47b92efad0ab9413025d58e6c772d01a850752",
+    "before_sha256": "1e762ec7f89b4482ee7c1556608b6fa05246f70436ff9a1ed295b34ff6988b45",
+    "after_sha256": "cd163c1bb9586fe1f5f8972747dbc307a7ce29d02ec605e85d1bf1655c38c3aa",
+    "only_change": "three mock/requireActual bindings",
+    "assertions_fixtures_product_changes": false,
+    "allowlist_before": "5c0c449a35db6d4236703c9df49655f1b221f3f3c464fe19199ee6749f7bbd59",
+    "allowlist_after": "069195f56bcb14d4c05a769a2c8914afaeaeb6932dc3043d06e4640e604c36d8",
+    "current_counts": {
+      "product": 22,
+      "tests": 21,
+      "bench": 3,
+      "conditional_references": 16
+    }
+  },
+  "direct_manipulation_build_act": {
+    "reference": "CARNET-DM01-GO-BUILD-FINAL-20261215",
+    "date": "2026-12-15",
+    "source": "operator exact GO BUILD in conversation",
+    "proposed_act_sha256": "7c5b5ada4156978ad5cc84c4aad2ec7a82023694a183aa9d507010b86b96dab1",
+    "scope_fingerprint": "4befdd365a2ec1755163385573f6743f3c462b1316587ccfd703523821355a2e",
+    "source9_fingerprint": "b6990cf96c40d9d840d06dad8325d6871bd1378b6ef6d967a338d16d61dcad5a",
+    "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "candidate_commit": null,
+    "build": true,
+    "UI_commit_before_pixels": false,
+    "release": false,
+    "DATA": false
+  },
+  "direct_manipulation_paths": [
+    "clients/mobile/src/ui/experience/ValuePair.tsx",
+    "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+    "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx",
+    "clients/mobile/src/ui/experience/ValuePair.test.ts",
+    "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+    "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+    "clients/mobile/src/ui/plan/planV3RecordTime.test.ts"
+  ],
+  "rejected_visual_references": [
+    [
+      "NOT_ADMITTED_ARCHIVED",
+      "clients/mobile/visual-contract/baselines/experience-entry-editing-360-200.png"
+    ],
+    [
+      "NOT_ADMITTED_ARCHIVED",
+      "clients/mobile/visual-contract/baselines/experience-journal-480-200.png"
+    ]
+  ],
+  "native_large_font_evidence": {
+    "observed_font_scales": [
+      1.786,
+      2.143
+    ],
+    "native_width": 360,
+    "window_width": 390,
+    "physical": false,
+    "not_linux_baselines": true,
+    "native_480": "UNKNOWN",
+    "readers": "UNKNOWN"
+  },
+  "allowlist_hash_encoding": "sha256 of sorted compact JSON of product_paths,test_paths,bench_paths,new_visual_references,rejected_visual_references",
+  "i5_bench_amendment": {
+    "reference": "CARNET-I5-VISUAL-BENCH-GO-BUILD-20261216",
+    "verdict": "GO_BUILD_BOUNDED_PIXELS_PENDING_INTEGRATION_HOLD",
+    "only_added_path": "clients/mobile/visual-contract/visual.spec.ts",
+    "current_counts": {
+      "product": 22,
+      "tests": 24,
+      "bench": 3,
+      "conditional_linux_references": 14,
+      "rejected_linux_200": 2
+    },
+    "baseline_creation_authorized": false,
+    "CI_candidate_authorized": false
+  },
+  "i5_visual_acceptance": {
+    "act": "CARNET-I5-VISUAL-ACCEPTANCE-20261216",
+    "pixels": "ACCEPT_SCOPED_NORMAL14",
+    "new_test_path": "tests/test_visual_contract_governance.py",
+    "lease_transfer": "AUTHORIZED_AND_VERIFIED",
+    "physical_readers": "UNKNOWN",
+    "release": false
+  }
+}

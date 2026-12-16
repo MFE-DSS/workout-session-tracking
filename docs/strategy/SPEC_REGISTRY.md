@@ -1172,3 +1172,7 @@ FENETRE-QA-ATTEST-01 : codePR476 HEAD694e4260326c5d627b84b0acc6e875bac08b2de5, m
 ### GOV-TRACE-01 — traçabilité optionnelle du pilote
 
 GO BUILD1décembre2026 enregistré dans [l’acte du change](../../openspec/changes/archive/2026-12-01-gov-trace-01/BUILD_AUTHORIZATION.json). [Scope](../governance/gov-trace-01/BUILD_SCOPE.md). État courant du seul pilote [dérivé par le renderer](../../openspec/specs/mobile/feature-migration-map/inventory.md#documented-muscle-exposure), sans copie de statut ici. Validation structurelle seulement ; aucune admission OPS/DATA/release.
+
+### PRODUCT-EXPERIENCE-RESET — conception15décembre2026
+
+[Proposition](../../openspec/changes/product-experience-reset/proposal.md), [direction](../../openspec/changes/product-experience-reset/design.md), [migration](../../openspec/changes/product-experience-reset/MIGRATION.csv), [scope admis](../../openspec/changes/product-experience-reset/BUILD_SCOPE.md). ACCEPT_SCOPED I5 normal14 enregistré le16décembre2026 ; famille Carnet etA1–A6 bornés aux consumers admis, O01–O16/autorités inchangés.14références Linux régénérées dans le renderer épinglé, parité desSHA acceptés ;76PNG historiques inchangés, deuxfaux200 rejetés.400tests mobiles/43suites,TypeScript et83contrôles backend ciblésPASS ; revue/CI exacte puis intégration gouvernée à vérifier. Transfert nominatif devisual.spec.ts effectué après vérification des deuxregistres, sourceV2f2b46 conservée. Physique/lecteurs/compréhensionUNKNOWN ; native2,143PARTIAL. AucunDATA/OPS/APK/OTA/release.

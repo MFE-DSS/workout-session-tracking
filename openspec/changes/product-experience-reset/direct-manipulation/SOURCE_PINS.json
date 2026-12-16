@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-15",
+  "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "candidate_commit": null,
+  "candidate_product_bench_fingerprint": "ea18d524a71a45b22cde04ba43fc856ae6d8ed89c2c3b9d7c66d994780b355ea",
+  "before_46_file_hashes": [
+    {
+      "path": "clients/mobile/src/ui/experience/tokens.ts",
+      "sha256": "2291323caa502cb0443a324b236f7e233876ed2432cb9899879aa0b1fd1cab8f"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/Action.tsx",
+      "sha256": "8e0cafe12f539c98000328ca5ccb81a7647e0158b371665c12ab3fd196eb4aae"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ExperienceScreen.tsx",
+      "sha256": "6001946172985bb2c1d216aeff1e32180ff749ab6f30ebeb7dffba569f743128"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ValuePair.tsx",
+      "sha256": "5c2edb6bf6029a8158c2adc7b61c79ffa8473cef70c30af51ab27ade8074a79f"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ReceiptStatus.tsx",
+      "sha256": "1141e78ea099e49a73d9bfa8ee5fff501c7c1d96ea8a3a86b7829df1c03944c8"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/SessionOutline.tsx",
+      "sha256": "647b1e0caebe7ec2415e6136d24fc145c6e42a6497dee0e16bd1160aaa8e1858"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/FactRow.tsx",
+      "sha256": "7c5ed68964dbf9062d3a3635a8e89658953648dff604e5ad1f2c0db12114710b"
+    },
+    {
+      "path": "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+      "sha256": "04e2e802533cee0ba37204530e439611c9bbe606d9a5c263890559e02f28f191"
+    },
+    {
+      "path": "clients/mobile/src/ui/TrainingCompleteScreen.tsx",
+      "sha256": "ae83beca8375816f7c4a1e0386c3218c9fdfee0da5f8029ac0507a21a4cc9b2b"
+    },
+    {
+      "path": "clients/mobile/src/ui/library/LibraryScreen.tsx",
+      "sha256": "6591fcb9bfac25a1188374b144fbfab960621fff5e184b92dd4c21bc9320767c"
+    },
+    {
+      "path": "clients/mobile/src/ui/library/LibraryHost.tsx",
+      "sha256": "2c26fe3faf8ec84eaac6207b2b161a1150a8ea8637603fe68126eddf01834053"
+    },
+    {
+      "path": "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx",
+      "sha256": "3baa8ceec4b930058cb32fa9efd30ee1e9f72cfa5ceedd61b0d2769089b48117"
+    },
+    {
+      "path": "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+      "sha256": "f07b29b4ef0029a924549b27ed3a4f62e21892e3bf54de411eba25e65c1cd1b1"
+    },
+    {
+      "path": "clients/mobile/src/ui/plan/PlanV3JournalScreen.tsx",
+      "sha256": "c9692e6fbb73ca0ec2df11313bf7bda377a264de01df1fd7dea46cba005b00f0"
+    },
+    {
+      "path": "clients/mobile/src/ui/history/TrainingHistoryScreen.tsx",
+      "sha256": "b51c1078f9da5479be951d89521c85068dc00d268322b0a6743f41b721c29e52"
+    },
+    {
+      "path": "clients/mobile/src/ui/history/SessionFactsScreen.tsx",
+      "sha256": "5fcc0f7c602c0138b1bbe6d4e47f4f23bb80da932d2d9eefbc06b86fd842b083"
+    },
+    {
+      "path": "clients/mobile/src/ui/history/HistoricalFactsInstrument.tsx",
+      "sha256": "e50f44103c8d95b0adf405d079604dbd7541e5c8e022d002eccccb7bfe1a91ac"
+    },
+    {
+      "path": "clients/mobile/src/ui/mission/MissionCockpitScreen.tsx",
+      "sha256": "67cf02a5e12588a34aaef89722f313a07f2037925c6ccf7475f980c77491cc88"
+    },
+    {
+      "path": "clients/mobile/src/ui/mission/MissionCockpitFrame.tsx",
+      "sha256": "9869be5ee6b7be06c069c287f9dedd18801e7aa7905a82a262bf6c06c3638a44"
+    },
+    {
+      "path": "clients/mobile/src/ui/mission/MissionActionHost.tsx",
+      "sha256": "774c0b14e73f603ffb8dc01275fc9c69019e71f96f978e26a8410a8dbd9fc4f1"
+    },
+    {
+      "path": "clients/mobile/src/routes/_layout.tsx",
+      "sha256": "58bcdebcb58238f63f3da50ffe348660385a6f85fe901d5c3f5d2e0924d2fdf3"
+    },
+    {
+      "path": "clients/mobile/ConnectedApp.tsx",
+      "sha256": "366931407e54a31ca161d6b365f74267f82eaffc52d09793813f4ad2756338bc"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/tokens.test.ts",
+      "sha256": "9bdd33b92d3e551303085634c0fd464ad397be1f9d67e1702df716b3be78affd"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/Action.test.ts",
+      "sha256": "eb713b3283401386d2209c002fbf1d1af1764f1d3e268d1257c333315ded86c4"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ExperienceScreen.test.ts",
+      "sha256": "6ca65432a484c34d0825101fbfbc171cb3f620cc9c97cf91d366369b6bad25bb"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ValuePair.test.ts",
+      "sha256": "e838c504a63e5df4c9d09dacd0d221ec21cfb9883f584847c905b1c952f5a202"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ReceiptStatus.test.ts",
+      "sha256": "d7259ef1ebd724f7bdf7275dc5a174856d9e796b90b31757f17e395dde086afe"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/SessionOutline.test.ts",
+      "sha256": "6c2e44f9bd338d75f3e6c3c42bbfd5fa77c9adeead9f029d889d7b115cad124b"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/FactRow.test.ts",
+      "sha256": "46c26ccc796b9d4b3af6f5dac7e41f1ddb1edf3b0de050be68e97df2c95827d6"
+    },
+    {
+      "path": "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+      "sha256": "a5ccf388d7d053f64e9a7ab92675330da2e787ad9aaade54a9b995852604b46a"
+    },
+    {
+      "path": "clients/mobile/src/ui/TrainingCompleteScreen.test.ts",
+      "sha256": "717e18786b25772ef1cacf9eb17971e1d514f3e0ff7bf604ece1deb38cbf9751"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/journeyContinuity.test.ts",
+      "sha256": "05ce0ed4add957a620bde023dbc46517ffbb90dcbf9f1be155ea5a1796661fc1"
+    },
+    {
+      "path": "clients/mobile/src/ui/library/LibraryScreen.test.ts",
+      "sha256": "5425ceb9622e22d49e698986cabc1c3d86d93dc811fb69ff924d509f13b949e3"
+    },
+    {
+      "path": "clients/mobile/src/ui/library/LibraryHost.test.ts",
+      "sha256": "e9d043e1beb8ed72134f9dbd843e931a2f1bcecad3de55f467665a60b86355b8"
+    },
+    {
+      "path": "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+      "sha256": "1e93cac1a3f86025a8e2c8a627d6f07b63a4da0aa5ff928eb46be297a1455fc5"
+    },
+    {
+      "path": "clients/mobile/src/ui/plan/planV3History.test.ts",
+      "sha256": "27f266c91392f8b3e52a9722e5b7fe2b5bc03d3a4d32c45cd3ffbc366f3547cf"
+    },
+    {
+      "path": "clients/mobile/src/ui/history/TrainingHistoryScreen.test.ts",
+      "sha256": "6c339cff9f99fea96b84c90e5fcbb6315c3129703877d85d41e8f7c55067968c"
+    },
+    {
+      "path": "clients/mobile/src/ui/history/SessionFactsScreen.test.ts",
+      "sha256": "391b3ad4780d490935a67bc005e38a57fc0968d4a63b1eddfb2703f6c6345e26"
+    },
+    {
+      "path": "clients/mobile/src/ui/mission/MissionCockpitScreen.test.ts",
+      "sha256": "9a2a7e3c58e77a2f0adbed64bd8d1a2f1ea39a72d1874fd7b28590533cac4c67"
+    },
+    {
+      "path": "clients/mobile/src/ui/mission/MissionActionHost.test.ts",
+      "sha256": "936a27366be14338c6396c8656147c5ba8ac4850aed1ca0568955f0d38b648ac"
+    },
+    {
+      "path": "clients/mobile/src/native/shellNav.test.ts",
+      "sha256": "c8e8fd36d111cc08fedbc7d490e04e397582e3d45a7818cdd9e99f81f95e9c78"
+    },
+    {
+      "path": "clients/mobile/src/sync/libraryConnectedApp.test.ts",
+      "sha256": "fdb3c65e2b32cab74abe4f0e008f14f1344120075a4caab8912174e6f42925f5"
+    },
+    {
+      "path": "clients/mobile/src/sync/connectedApp.test.ts",
+      "sha256": "cd163c1bb9586fe1f5f8972747dbc307a7ce29d02ec605e85d1bf1655c38c3aa"
+    },
+    {
+      "path": "clients/mobile/src/ui/contract/ExperienceJourneyFixture.tsx",
+      "sha256": "d290805f0191b85801911e1d85c04a7028a912c03a1601c564aeadfd104a7f2e"
+    },
+    {
+      "path": "clients/mobile/src/ui/contract/fixtures.ts",
+      "sha256": "92cea78cdf88f29f34d0df23eb54fc5ad410b6962e46a90b515fe9568e42abd9"
+    },
+    {
+      "path": "clients/mobile/src/ui/contract/ContractFixture.tsx",
+      "sha256": "c29b162b4f54fbca9d7ba62d407b0ad6e05b953ac5190279a5ccaf5244c1302f"
+    }
+  ],
+  "proposed_paths_and_readonly_interfaces": [
+    {
+      "path": "clients/mobile/src/ui/experience/ValuePair.tsx",
+      "sha256": "5c2edb6bf6029a8158c2adc7b61c79ffa8473cef70c30af51ab27ade8074a79f",
+      "role": "proposed-write"
+    },
+    {
+      "path": "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+      "sha256": "04e2e802533cee0ba37204530e439611c9bbe606d9a5c263890559e02f28f191",
+      "role": "proposed-write"
+    },
+    {
+      "path": "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+      "sha256": "f07b29b4ef0029a924549b27ed3a4f62e21892e3bf54de411eba25e65c1cd1b1",
+      "role": "proposed-write"
+    },
+    {
+      "path": "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx",
+      "sha256": "3baa8ceec4b930058cb32fa9efd30ee1e9f72cfa5ceedd61b0d2769089b48117",
+      "role": "proposed-write"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ValuePair.test.ts",
+      "sha256": "e838c504a63e5df4c9d09dacd0d221ec21cfb9883f584847c905b1c952f5a202",
+      "role": "proposed-write"
+    },
+    {
+      "path": "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+      "sha256": "a5ccf388d7d053f64e9a7ab92675330da2e787ad9aaade54a9b995852604b46a",
+      "role": "proposed-write"
+    },
+    {
+      "path": "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+      "sha256": "1e93cac1a3f86025a8e2c8a627d6f07b63a4da0aa5ff928eb46be297a1455fc5",
+      "role": "proposed-write"
+    },
+    {
+      "path": "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+      "sha256": "03fdc594d5de9731fe13ba7bd0ed2b17b63fa980f74ab4d5fb171d46bc5553e3",
+      "role": "proposed-write"
+    },
+    {
+      "path": "clients/mobile/src/ui/plan/planV3RecordTime.test.ts",
+      "sha256": "40f8fb80b9176f1c272672398ef05f4177abb2dfc4ec2d64c2e53ed15c24756c",
+      "role": "proposed-write"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ExperienceScreen.tsx",
+      "sha256": "6001946172985bb2c1d216aeff1e32180ff749ab6f30ebeb7dffba569f743128",
+      "role": "read-only"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/Action.tsx",
+      "sha256": "8e0cafe12f539c98000328ca5ccb81a7647e0158b371665c12ab3fd196eb4aae",
+      "role": "read-only"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ReceiptStatus.tsx",
+      "sha256": "1141e78ea099e49a73d9bfa8ee5fff501c7c1d96ea8a3a86b7829df1c03944c8",
+      "role": "read-only"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/tokens.ts",
+      "sha256": "2291323caa502cb0443a324b236f7e233876ed2432cb9899879aa0b1fd1cab8f",
+      "role": "read-only"
+    },
+    {
+      "path": "clients/mobile/src/ui/contract/ExperienceJourneyFixture.tsx",
+      "sha256": "d290805f0191b85801911e1d85c04a7028a912c03a1601c564aeadfd104a7f2e",
+      "role": "read-only"
+    },
+    {
+      "path": "clients/mobile/src/ui/contract/fixtures.ts",
+      "sha256": "92cea78cdf88f29f34d0df23eb54fc5ad410b6962e46a90b515fe9568e42abd9",
+      "role": "read-only"
+    },
+    {
+      "path": "clients/mobile/src/api/firstUseV3.ts",
+      "sha256": "dcd80e0fddcdb700f2522f0b8320016c73ddc800553384810f0e9580d8e640c4",
+      "role": "read-only"
+    },
+    {
+      "path": "clients/mobile/src/storage/planV3Journal.ts",
+      "sha256": "dff2aee1aa224f45c1143f98d60e46c75bd26b2a19f268bd7732cfd8b4e1b48b",
+      "role": "read-only"
+    },
+    {
+      "path": "clients/mobile/src/domain/workout.ts",
+      "sha256": "e5d0d33bf35363be77fa0c550c6f9eee7e8cb4c07f92528e77b08f382462dfd6",
+      "role": "read-only"
+    },
+    {
+      "path": "clients/mobile/src/domain/planV3Workout.ts",
+      "sha256": "d0979fddc7451bd17321839a7c35b41b4a96279d0352696457ecd2e1ac1413bd",
+      "role": "read-only"
+    },
+    {
+      "path": "clients/mobile/src/sync/connectedApp.test.ts",
+      "sha256": "cd163c1bb9586fe1f5f8972747dbc307a7ce29d02ec605e85d1bf1655c38c3aa",
+      "role": "read-only"
+    }
+  ],
+  "native_evidence_reference": "AUREN_CARNET_R2_NATIVE_INTEGRATION_2026-12-15: no mutation",
+  "existing_Important_proposal": {
+    "status": "PROPOSED_NOT_APPLIED_NOT_TESTED",
+    "behavior_paths": [
+      "clients/mobile/src/ui/contextual/ContextualInstrument.tsx"
+    ],
+    "test_paths": [
+      "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts"
+    ],
+    "sha256": "06d84dad85159df70be612525e3ef88ffdfc8038e155d60ea37c96f3c48b3bf4",
+    "current_source_sha256": "f07b29b4ef0029a924549b27ed3a4f62e21892e3bf54de411eba25e65c1cd1b1",
+    "current_test_sha256": "1e93cac1a3f86025a8e2c8a627d6f07b63a4da0aa5ff928eb46be297a1455fc5",
+    "existing_assertions_changed": false,
+    "minor_carrier_assertion": "DEFERRED_NOT_INCLUDED"
+  },
+  "build_authorized": true,
+  "admission": {
+    "reference": "CARNET-DM01-ADMISSION-20261215",
+    "date": "2026-12-15",
+    "source": "PO DECISION / DIRECT_MANIPULATION_SCOPE_REVIEW, operator message in conversation",
+    "verdict": "DESIGN_ADMITTED_DM01_SCOPE_ADMITTED_BUILD_NOT_AUTHORIZED",
+    "product_paths": [
+      "clients/mobile/src/ui/experience/ValuePair.tsx",
+      "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+      "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx"
+    ],
+    "test_paths": [
+      "clients/mobile/src/ui/experience/ValuePair.test.ts",
+      "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+      "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+      "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+      "clients/mobile/src/ui/plan/planV3RecordTime.test.ts"
+    ],
+    "visual_amendment": "DM-01_ADMITTED_LOCAL_NOT_APPLIED",
+    "legacy_cycle": "closure -> commitEdit -> canonical echo -> explicit recording; recording unavailable during commit transaction; no queued submit",
+    "source_fingerprint": "ea18d524a71a45b22cde04ba43fc856ae6d8ed89c2c3b9d7c66d994780b355ea",
+    "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "build": false,
+    "commit_PR_merge_release_DATA": false,
+    "next_gate": "GO_BUILD_DIRECT_MANIPULATION"
+  },
+  "fresh_admission_check": {
+    "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "candidate_product_bench_fingerprint": "ea18d524a71a45b22cde04ba43fc856ae6d8ed89c2c3b9d7c66d994780b355ea",
+    "source_46_unchanged": true,
+    "proposed9_and_readonly_pins_unchanged": true,
+    "worktrees_scanned": 52,
+    "new_admitted_test_lease_handoff": [
+      {
+        "path": "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+        "from_owner": "ux-comprehension-01-g1a",
+        "lease": "/Users/martinfeldmann/auren-review/ux-comprehension-01-build-20261205/openspec/changes/ux-comprehension-01/FILE_LEASES.json",
+        "lease_sha256": "f10a79ff8440e57b7da43f2ed3d421e5c11dc7496fb078e3140c41b96447a2c4"
+      }
+    ],
+    "lease_mutations": false,
+    "ownership_claim": "read-only reconciliation; no new exclusive lease acquired; fresh recheck mandatory before futureapply",
+    "verdict": "SOURCE_PINS_CONFORM_LEASE_HANDOFF_REQUIRED_AT_FUTURE_APPLY"
+  },
+  "build_act": {
+    "reference": "CARNET-DM01-GO-BUILD-FINAL-20261215",
+    "date": "2026-12-15",
+    "source": "operator exact GO BUILD in conversation",
+    "proposed_act_sha256": "7c5b5ada4156978ad5cc84c4aad2ec7a82023694a183aa9d507010b86b96dab1",
+    "scope_fingerprint": "4befdd365a2ec1755163385573f6743f3c462b1316587ccfd703523821355a2e",
+    "source9_fingerprint": "b6990cf96c40d9d840d06dad8325d6871bd1378b6ef6d967a338d16d61dcad5a",
+    "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "candidate_commit": null,
+    "build": true,
+    "UI_commit_before_pixels": false,
+    "release": false,
+    "DATA": false
+  }
+}

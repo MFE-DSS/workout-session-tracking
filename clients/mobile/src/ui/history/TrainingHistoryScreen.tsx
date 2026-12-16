@@ -2,8 +2,14 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import type { HistoryPeriod, HistoryEntry, HistoryOccurrence } from '../../api/trainingHistory';
 import type { TrainingHistoryState, WeightWindowState } from '../../api/trainingHistoryResource';
-import { CalibrationChoices, CalibrationLink } from '../plan/calibrationControls';
-import { color, type } from '../theme';
+import {CalibrationChoices} from '../plan/calibrationControls';
+import {Action,type ActionProps} from '../experience/Action';
+import {palette,typography} from '../experience/tokens';
+const color={field:palette.canvas,plate:palette.surface,ink:palette.ink,ink2:palette.muted,ink3:palette.muted,line:palette.edge,signal:palette.action,system:palette.action};
+const type={body:typography.body,bodyStrong:{...typography.body,fontWeight:'600' as const},small:typography.label,eyebrow:typography.label,title:typography.title,tabular:{fontVariant:['tabular-nums'] as ('tabular-nums')[]}};
+const space={gutter:20};
+function CalibrationLink(p:Omit<ActionProps,'kind'>){return <Action {...p} kind={p.expanded===undefined?'navigation':'disclosure'}/>;}
+
 import { dateLabel, memoryDateLabel, periodLabel, sessionStatus } from './historyView';
 import { HistoricalEntryRow, HistoricalFactsFrame } from './HistoricalFactsInstrument';
 import { WeightTrend } from './WeightTrend';

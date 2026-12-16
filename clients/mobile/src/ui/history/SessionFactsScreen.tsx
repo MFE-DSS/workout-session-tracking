@@ -2,8 +2,14 @@ import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import type { HistoricalDetail, HistoryExerciseLink } from '../../api/trainingHistory';
 import type { SetFactV3 } from '../../domain/planV3Types';
-import { CalibrationLink } from '../plan/calibrationControls';
-import { type } from '../theme';
+
+import {Action,type ActionProps} from '../experience/Action';
+import {palette,typography} from '../experience/tokens';
+const color={field:palette.canvas,plate:palette.surface,ink:palette.ink,ink2:palette.muted,ink3:palette.muted,line:palette.edge,signal:palette.action,system:palette.action};
+const type={body:typography.body,bodyStrong:{...typography.body,fontWeight:'600' as const},small:typography.label,eyebrow:typography.label,title:typography.title,tabular:{fontVariant:['tabular-nums'] as ('tabular-nums')[]}};
+const space={gutter:20};
+function CalibrationLink(p:Omit<ActionProps,'kind'>){return <Action {...p} kind={p.expanded===undefined?'navigation':'disclosure'}/>;}
+
 import { dateLabel, sessionStatus } from './historyView';
 import { HistoricalExerciseInstrument, HistoricalFactsFrame } from './HistoricalFactsInstrument';
 

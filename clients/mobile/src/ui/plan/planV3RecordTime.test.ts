@@ -9,12 +9,13 @@ test.each([false,true])('TIME01 actual acquisition uses action-time provenance r
   state:{phase:'ACTIVE',local_facts:{},source:{},execution:{session_id:5,status:'in_progress',applicability:{state:'CURRENT'},observation_only:false,allowed_actions:['NEXT_WORK_SET'],
    exercises:[{se_id:3,canonical_exercise_id:'leg',prescription:{context:{load_semantics:'MACHINE_DISPLAY_KG'},setting:{value:17.5},dose:{min_reps:8,max_reps:12,rir_target:2}},sets:[{set_id:13,set_index:1,completed:false}]}]}}};
  const root=createRoot();
- const label=(text:string)=>root.container.queryAll(n=>n.props.accessibilityLabel===text)[0];
+ const by=(id:string)=>root.container.queryAll(n=>n.props.testID===id)[0];
  const press=async(node:any)=>act(async()=>node.props.onClick(event));
- const input=async(text:string,value:string)=>act(async()=>label(text).props.onChangeText(value));
+ const input=async(text:string,value:string)=>act(async()=>by(text).props.onChangeText(value));
  await act(async()=>root.render(React.createElement(PlanV3ExecutionScreen,{controller:c,serverNowMs:Date.parse('2026-11-22T12:00:00Z'),onSync:async()=>{},onExit(){}})));
- await press(label('Appareil — kg'));await input('Réglage fait · kg affichés par l’appareil','17.5');await press(label('Garder cette saisie'));
- await press(label('Reps —'));await input('Reps faites','9');await press(label('Garder cette saisie'));
+ await press(by('context-edit-load'));await input('context-load','17.5');await press(by('dm-end-editing'));
+ await press(by('context-edit-reps'));await input('context-reps','9');await press(by('dm-end-editing'));
+ expect(c.recordFact).not.toHaveBeenCalled();
  const record=root.container.queryAll(n=>n.props.testID==='plan-v3-record-set')[0];expect(record).toBeDefined();await press(record);
  expect(c.recordFact).toHaveBeenCalledWith(13,17.5,9,new Date(expected).toISOString(),estimated);
  await act(async()=>root.unmount());

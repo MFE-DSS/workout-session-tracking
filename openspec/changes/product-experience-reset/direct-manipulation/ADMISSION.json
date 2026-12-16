@@ -1,0 +1,26 @@
+{
+  "reference": "CARNET-DM01-ADMISSION-20261215",
+  "date": "2026-12-15",
+  "source": "PO DECISION / DIRECT_MANIPULATION_SCOPE_REVIEW, operator message in conversation",
+  "verdict": "DESIGN_ADMITTED_DM01_SCOPE_ADMITTED_BUILD_NOT_AUTHORIZED",
+  "product_paths": [
+    "clients/mobile/src/ui/experience/ValuePair.tsx",
+    "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+    "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx"
+  ],
+  "test_paths": [
+    "clients/mobile/src/ui/experience/ValuePair.test.ts",
+    "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+    "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+    "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+    "clients/mobile/src/ui/plan/planV3RecordTime.test.ts"
+  ],
+  "visual_amendment": "DM-01_ADMITTED_LOCAL_NOT_APPLIED",
+  "legacy_cycle": "closure -> commitEdit -> canonical echo -> explicit recording; recording unavailable during commit transaction; no queued submit",
+  "source_fingerprint": "ea18d524a71a45b22cde04ba43fc856ae6d8ed89c2c3b9d7c66d994780b355ea",
+  "canonical": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "build": false,
+  "commit_PR_merge_release_DATA": false,
+  "next_gate": "GO_BUILD_DIRECT_MANIPULATION"
+}
