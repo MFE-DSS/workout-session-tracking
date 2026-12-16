@@ -11,8 +11,10 @@
 - [x] Inscription officielle14PNG/manifeste/contrat ;76PNG et entrées historiques inchangés.
 - [x] Campagne Linux exacte :99PASS, dont77historiques (76comparaisons +routeinconnue).
 - [x] Revue indépendante du diff :0Critical/0Important ; réserves et Minor documentaires consignés.
-- [ ] Commit/PR et CI protégée du véritable HEAD.
-- [ ] GOV-MERGE-01, CI canonique, archive/closeout et nettoyage borné après readiness.
+- [x] Commit/PR484 et CI protégée49821182375 du HEADf3813db ; rouge initial49814563660 conservé.
+- [x] Merge GOV-MERGE-01 observé42a0da84235557535c563b4734ef844999d96ea6 ; arbre et51pins exacts.
+- [x] CI canonique49826274178 SUCCESS,11jobs ; SonarERROR consultatif consigné.
+- [ ] Livraison de cette archive et nettoyage borné : PENDING.
 
 **Réserves distinctes conservées :** fonte native2,143PARTIAL, identité de série simultanée et focus lecteur d'écran inconnus ; native480/Android/physique/VoiceOver/TalkBack/compréhension autonome non qualifiés. Aucun résultat de simulateur ou de Jest ne vaut recette physique.
 

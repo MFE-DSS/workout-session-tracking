@@ -1,6 +1,6 @@
 {
   "owner": "product-experience-reset",
-  "status": "ACTIVE",
+  "status": "RELEASED_AFTER_CODE_MERGE",
   "date": "2026-12-15",
   "branch": "build/carnet-seance-r2-20261215",
   "worktree": "/Users/martinfeldmann/auren-review/product-experience-reset-20261215",
@@ -142,7 +142,7 @@
   },
   "i5_visual_bench": {
     "owner": "product-experience-reset",
-    "status": "ACTIVE_TRANSFER_AUTHORIZED",
+    "status": "RELEASED_AFTER_CODE_MERGE",
     "path": "clients/mobile/visual-contract/visual.spec.ts",
     "authorization": "CARNET-I5-VISUAL-BENCH-GO-BUILD-20261216",
     "date": "2026-12-16",
@@ -155,14 +155,23 @@
   "i5_backend_guard": {
     "path": "tests/test_visual_contract_governance.py",
     "owner": "product-experience-reset",
-    "status": "ACTIVE",
+    "status": "RELEASED_AFTER_CODE_MERGE",
     "act": "CARNET-I5-VISUAL-ACCEPTANCE-20261216"
   },
   "rel03_test_scope_amendment": {
     "act": "CARNET-R2-REL03-TEST-SCOPE-GO-20261216",
     "path": "tests/test_qa_delivery_pipeline.py",
     "owner": "product-experience-reset",
-    "status": "ACTIVE",
+    "status": "RELEASED_AFTER_CODE_MERGE",
     "other_exact_holders_observed": 0
+  },
+  "release": {
+    "date": "2026-12-16",
+    "code_merge": "42a0da84235557535c563b4734ef844999d96ea6",
+    "canonical_CI": 49826274178,
+    "canonical_CI_conclusion": "success",
+    "only_this_owner_paths_released": true,
+    "other_worktrees": "PRESERVED",
+    "worktree_cleanup": "PENDING"
   }
 }

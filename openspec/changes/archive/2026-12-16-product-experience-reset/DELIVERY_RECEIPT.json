@@ -1,0 +1,249 @@
+{
+  "PR": 484,
+  "head": "f3813dbd85e7e97153e221d7c72fff88e6fed960",
+  "merge": "42a0da84235557535c563b4734ef844999d96ea6",
+  "method": "merge",
+  "base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+  "source51_matches": 51,
+  "tree_equals_tested_HEAD": true,
+  "PR_CI": 49821182375,
+  "required_checks": "ALL_SUCCESS",
+  "review_threads": 0,
+  "Sonar_gate": "ERROR",
+  "Sonar_PR_issues": {
+    "total": 6,
+    "S9073": 5,
+    "S5778": 1,
+    "status": "OPEN/MAJOR/CODE_SMELL",
+    "bugs": 0,
+    "vulnerabilities": 0,
+    "coverage": 92.1
+  },
+  "canonical_CI": {
+    "run": 49826274178,
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": 11
+  },
+  "source_files": [
+    {
+      "path": "clients/mobile/src/ui/experience/tokens.ts",
+      "sha256": "2291323caa502cb0443a324b236f7e233876ed2432cb9899879aa0b1fd1cab8f"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/Action.tsx",
+      "sha256": "8e0cafe12f539c98000328ca5ccb81a7647e0158b371665c12ab3fd196eb4aae"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ExperienceScreen.tsx",
+      "sha256": "6001946172985bb2c1d216aeff1e32180ff749ab6f30ebeb7dffba569f743128"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ValuePair.tsx",
+      "sha256": "f6f1e028194c89dda76b3e7d69e18fdd84adb79b60d35b9dd082b4872e13f47c"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ReceiptStatus.tsx",
+      "sha256": "1141e78ea099e49a73d9bfa8ee5fff501c7c1d96ea8a3a86b7829df1c03944c8"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/SessionOutline.tsx",
+      "sha256": "647b1e0caebe7ec2415e6136d24fc145c6e42a6497dee0e16bd1160aaa8e1858"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/FactRow.tsx",
+      "sha256": "7c5ed68964dbf9062d3a3635a8e89658953648dff604e5ad1f2c0db12114710b"
+    },
+    {
+      "path": "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+      "sha256": "1c4325c00f5a57e4c635d4c390bd276f05dca62f20050d5d47030ac3558bd50a"
+    },
+    {
+      "path": "clients/mobile/src/ui/TrainingCompleteScreen.tsx",
+      "sha256": "ae83beca8375816f7c4a1e0386c3218c9fdfee0da5f8029ac0507a21a4cc9b2b"
+    },
+    {
+      "path": "clients/mobile/src/ui/library/LibraryScreen.tsx",
+      "sha256": "6591fcb9bfac25a1188374b144fbfab960621fff5e184b92dd4c21bc9320767c"
+    },
+    {
+      "path": "clients/mobile/src/ui/library/LibraryHost.tsx",
+      "sha256": "2c26fe3faf8ec84eaac6207b2b161a1150a8ea8637603fe68126eddf01834053"
+    },
+    {
+      "path": "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx",
+      "sha256": "506aa88b7671f4e62cd30fe16448207b47aa3ac619817e01b8ee7c6cd2d96c39"
+    },
+    {
+      "path": "clients/mobile/src/ui/contextual/ContextualInstrument.tsx",
+      "sha256": "7d4cd75edeb31e73b585b44dc1c4c9b5e5bf7221ec53568a69db3de8d01ffec6"
+    },
+    {
+      "path": "clients/mobile/src/ui/plan/PlanV3JournalScreen.tsx",
+      "sha256": "1b9d30e8794c42c33492933087cf55f87a302968dc501ac1f0549a5423634ca4"
+    },
+    {
+      "path": "clients/mobile/src/ui/history/TrainingHistoryScreen.tsx",
+      "sha256": "b51c1078f9da5479be951d89521c85068dc00d268322b0a6743f41b721c29e52"
+    },
+    {
+      "path": "clients/mobile/src/ui/history/SessionFactsScreen.tsx",
+      "sha256": "5fcc0f7c602c0138b1bbe6d4e47f4f23bb80da932d2d9eefbc06b86fd842b083"
+    },
+    {
+      "path": "clients/mobile/src/ui/history/HistoricalFactsInstrument.tsx",
+      "sha256": "e50f44103c8d95b0adf405d079604dbd7541e5c8e022d002eccccb7bfe1a91ac"
+    },
+    {
+      "path": "clients/mobile/src/ui/mission/MissionCockpitScreen.tsx",
+      "sha256": "67cf02a5e12588a34aaef89722f313a07f2037925c6ccf7475f980c77491cc88"
+    },
+    {
+      "path": "clients/mobile/src/ui/mission/MissionCockpitFrame.tsx",
+      "sha256": "9869be5ee6b7be06c069c287f9dedd18801e7aa7905a82a262bf6c06c3638a44"
+    },
+    {
+      "path": "clients/mobile/src/ui/mission/MissionActionHost.tsx",
+      "sha256": "774c0b14e73f603ffb8dc01275fc9c69019e71f96f978e26a8410a8dbd9fc4f1"
+    },
+    {
+      "path": "clients/mobile/src/routes/_layout.tsx",
+      "sha256": "58bcdebcb58238f63f3da50ffe348660385a6f85fe901d5c3f5d2e0924d2fdf3"
+    },
+    {
+      "path": "clients/mobile/ConnectedApp.tsx",
+      "sha256": "366931407e54a31ca161d6b365f74267f82eaffc52d09793813f4ad2756338bc"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/tokens.test.ts",
+      "sha256": "9bdd33b92d3e551303085634c0fd464ad397be1f9d67e1702df716b3be78affd"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/Action.test.ts",
+      "sha256": "eb713b3283401386d2209c002fbf1d1af1764f1d3e268d1257c333315ded86c4"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ExperienceScreen.test.ts",
+      "sha256": "6ca65432a484c34d0825101fbfbc171cb3f620cc9c97cf91d366369b6bad25bb"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ValuePair.test.ts",
+      "sha256": "7c3e3f2b9120b427799018ddb417716c2160495fba490e3b7376942cbff489fd"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/ReceiptStatus.test.ts",
+      "sha256": "d7259ef1ebd724f7bdf7275dc5a174856d9e796b90b31757f17e395dde086afe"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/SessionOutline.test.ts",
+      "sha256": "6c2e44f9bd338d75f3e6c3c42bbfd5fa77c9adeead9f029d889d7b115cad124b"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/FactRow.test.ts",
+      "sha256": "46c26ccc796b9d4b3af6f5dac7e41f1ddb1edf3b0de050be68e97df2c95827d6"
+    },
+    {
+      "path": "clients/mobile/src/ui/TrainingExecutionScreen.test.ts",
+      "sha256": "63bab7ac75ebede20a89c59d11115164648583ee59da5dd7a40de33b821aaa9b"
+    },
+    {
+      "path": "clients/mobile/src/ui/TrainingCompleteScreen.test.ts",
+      "sha256": "717e18786b25772ef1cacf9eb17971e1d514f3e0ff7bf604ece1deb38cbf9751"
+    },
+    {
+      "path": "clients/mobile/src/ui/experience/journeyContinuity.test.ts",
+      "sha256": "05ce0ed4add957a620bde023dbc46517ffbb90dcbf9f1be155ea5a1796661fc1"
+    },
+    {
+      "path": "clients/mobile/src/ui/library/LibraryScreen.test.ts",
+      "sha256": "5425ceb9622e22d49e698986cabc1c3d86d93dc811fb69ff924d509f13b949e3"
+    },
+    {
+      "path": "clients/mobile/src/ui/library/LibraryHost.test.ts",
+      "sha256": "e9d043e1beb8ed72134f9dbd843e931a2f1bcecad3de55f467665a60b86355b8"
+    },
+    {
+      "path": "clients/mobile/src/ui/contextual/ContextualInstrument.test.ts",
+      "sha256": "bd19bb0b56f153b2712c7c37e6b1f738ac7b7e8b11e02669812f80c3923220b6"
+    },
+    {
+      "path": "clients/mobile/src/ui/plan/planV3History.test.ts",
+      "sha256": "b19449ba14e95b201ac1fd12ba6b865be3e056c8a33a3e92302e5a7c55d46c22"
+    },
+    {
+      "path": "clients/mobile/src/ui/history/TrainingHistoryScreen.test.ts",
+      "sha256": "6c339cff9f99fea96b84c90e5fcbb6315c3129703877d85d41e8f7c55067968c"
+    },
+    {
+      "path": "clients/mobile/src/ui/history/SessionFactsScreen.test.ts",
+      "sha256": "391b3ad4780d490935a67bc005e38a57fc0968d4a63b1eddfb2703f6c6345e26"
+    },
+    {
+      "path": "clients/mobile/src/ui/mission/MissionCockpitScreen.test.ts",
+      "sha256": "9a2a7e3c58e77a2f0adbed64bd8d1a2f1ea39a72d1874fd7b28590533cac4c67"
+    },
+    {
+      "path": "clients/mobile/src/ui/mission/MissionActionHost.test.ts",
+      "sha256": "936a27366be14338c6396c8656147c5ba8ac4850aed1ca0568955f0d38b648ac"
+    },
+    {
+      "path": "clients/mobile/src/native/shellNav.test.ts",
+      "sha256": "c8e8fd36d111cc08fedbc7d490e04e397582e3d45a7818cdd9e99f81f95e9c78"
+    },
+    {
+      "path": "clients/mobile/src/sync/libraryConnectedApp.test.ts",
+      "sha256": "fdb3c65e2b32cab74abe4f0e008f14f1344120075a4caab8912174e6f42925f5"
+    },
+    {
+      "path": "clients/mobile/src/sync/connectedApp.test.ts",
+      "sha256": "cd163c1bb9586fe1f5f8972747dbc307a7ce29d02ec605e85d1bf1655c38c3aa"
+    },
+    {
+      "path": "clients/mobile/src/ui/contract/ExperienceJourneyFixture.tsx",
+      "sha256": "d290805f0191b85801911e1d85c04a7028a912c03a1601c564aeadfd104a7f2e"
+    },
+    {
+      "path": "clients/mobile/src/ui/contract/fixtures.ts",
+      "sha256": "92cea78cdf88f29f34d0df23eb54fc5ad410b6962e46a90b515fe9568e42abd9"
+    },
+    {
+      "path": "clients/mobile/src/ui/contract/ContractFixture.tsx",
+      "sha256": "c29b162b4f54fbca9d7ba62d407b0ad6e05b953ac5190279a5ccaf5244c1302f"
+    },
+    {
+      "path": "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
+      "sha256": "5d3835f7d168a6ab6089f8e54c0acf5511be67e1caf2409cbbb5182a6ac7aeb6"
+    },
+    {
+      "path": "clients/mobile/src/ui/plan/planV3RecordTime.test.ts",
+      "sha256": "8ccf579b39a9f3be08830183d2340143aacde07b7e494f2c940c913297e7b398"
+    },
+    {
+      "path": "clients/mobile/visual-contract/visual.spec.ts",
+      "sha256": "96cf519606ef452a9d136da31c138db5f036594715d188dd5f5d994048a88063"
+    },
+    {
+      "path": "tests/test_visual_contract_governance.py",
+      "sha256": "e3ea61bfa68a69fb53a793c9120115694bbaeabfd23fbf19ee98f279bfbf153b"
+    },
+    {
+      "path": "tests/test_qa_delivery_pipeline.py",
+      "sha256": "26ec53aa0c5168afd8a6bf869b313c91dab71bec24d0a986defa523009399f7a"
+    }
+  ],
+  "closeout_delivery": "PENDING_EXACT_HEAD_CI_AND_GOV_MERGE",
+  "cleanup": "PENDING_UNIQUE_EVIDENCE_PRESERVATION",
+  "physical_readers_comprehension": "UNKNOWN",
+  "native_font_2_143": "PARTIAL",
+  "release_DATA_OPS": false,
+  "Sonar_canonical": {
+    "analysis": "16657a61-6214-4a55-ba3c-76d9fea7daea",
+    "revision": "42a0da84235557535c563b4734ef844999d96ea6",
+    "gate": "ERROR",
+    "coverage": 92.1,
+    "bugs": 9,
+    "vulnerabilities": 9,
+    "code_smells": 806,
+    "issues_not_reclassified": true
+  }
+}

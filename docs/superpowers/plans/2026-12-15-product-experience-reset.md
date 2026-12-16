@@ -8,7 +8,7 @@
 
 **Tech Stack:** React Native0.88.0, React19.3.0, Expo58.0.17, TypeScript6.0.3, Jest30.5.2 épinglés. Pas d’ajout de dépendance, runtime ou workflow.
 
-**Spec:** openspec/changes/product-experience-reset/design.md, BUILD_SCOPE.md/json, CONTRACT_RECONCILIATION.md et specs/mobile/training-experience/spec.md, révisionR2. Direction acceptée avec amendements ; R2 admise ; BUILD_NOT_AUTHORIZED.
+**Spec:** openspec/changes/archive/2026-12-16-product-experience-reset/design.md, BUILD_SCOPE.md/json, CONTRACT_RECONCILIATION.md et specs/mobile/training-experience/spec.md, révisionR2. Direction acceptée avec amendements ; R2 admise ; BUILD_NOT_AUTHORIZED.
 
 ## Global Constraints
 
