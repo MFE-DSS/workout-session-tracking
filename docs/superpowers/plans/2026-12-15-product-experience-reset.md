@@ -188,3 +188,7 @@ Les étapes de référence/commit/PR/CI deI5 restent conditionnelles au jugement
 
 ## I5 — admission visuelle et raccordement final autorisés
 Acte CARNET-I5-VISUAL-ACCEPTANCE-20261216 :14pixelsnormaux ACCEPT_SCOPED ; refus200 etréserves natives conservés. Nouveaucode limité à tests/test_visual_contract_governance.py. Après transfert exactdevisual.spec entre V2/R2, RED/GREEN desgardes de famille/égalité/metadata/IDs, regeneration14 danspin etparité auxSHAacceptés, inscriptionofficielle14+manifeste+contrat, contrôlesetrevuefinale, PR/CIduHEADréel etmerge gouverné si prêt. Les réserves physiques ne deviennent pasPASS et aucune release ne découle del'intégration.
+
+## I5 — amendement REL-03 autorisé le 16 décembre 2026
+
+Préflight source50/base/leases → conserver RED CI49814563660 et reproduire localement le seul test → appliquer le patch exact976f7080 dans `tests/test_qa_delivery_pipeline.py` → GREEN suite ciblée et broad release → contrôles scope/protocole/OpenSpec/sécurité → revue indépendante du delta avec contexte de la revue complète → nouveau HEAD/CI puis GOV-MERGE-01 si readiness. Aucun produit, manifeste ni assertion supplémentaire à modifier.

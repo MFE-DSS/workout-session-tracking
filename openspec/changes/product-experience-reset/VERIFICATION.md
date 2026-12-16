@@ -128,3 +128,7 @@ Options/risques/choix : liste fermée de14IDs CARNET-R2 etunion avec76fixtures h
 ## I5 — gates locales après admission visuelle
 
 ActePO16décembre2026 appliqué : transfertvisual.spec exclusifV2->R2 vérifié (deuxregistres, sourceV2f2préservée),28testsbackend aprèsRED3/25 et83broadPASS ;400mobiles/43suites+TypeScriptPASS.14références officielles régénérées aprèsacte danspin,14/14SHA acceptés,76imageshistoriques etleursmétadonnéesintactes ;99comparaisons/gardesLinuxPASS. Revueindépendante0Critical0Important ; réservesnative/physique intactes, MinorM2documentaireetassertion20historiquedifférés. AucuneCIcandidate oumergeencoredéclaré. Étapes suivantes couvertes : commit/PR/CIHEADréel/GOV-MERGE-01si readiness. PasdeGOAPK/OTA/DATA/OPS/release.
+
+## Alignement REL-03 autorisé — 16 décembre 2026
+
+Rouge CI49814563660 conservé ; patch exact de la seule attente SHA, RED1→GREEN168 et broad358PASS. Source51ff2b332149491db9493f733c7df9d0129817bfb13164ff4f674ac3a9a861a87d ;50pins antérieurs identiques. Voir REL03_TEST_ALIGNMENT_RECEIPT_20261216.md. Nouvelle revue et CIHEAD obligatoires, aucune relance automatique.

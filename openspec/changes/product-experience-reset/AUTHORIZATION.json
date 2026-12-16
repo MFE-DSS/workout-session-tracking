@@ -418,5 +418,28 @@
     "standing_merge": "GOV-MERGE-01 only after all required gates",
     "physical_readers": "UNKNOWN",
     "release": false
+  },
+  "rel03_test_scope_amendment": {
+    "reference": "CARNET-R2-REL03-TEST-SCOPE-GO-20261216",
+    "date": "2026-12-16",
+    "source": "operator reply: Oui go path et conitnue sur ton critical path",
+    "verdict": "EXACT_TEST_PATCH_AUTHORIZED",
+    "base": "e86fe29547e9ac9ac7b84c54a1a86bde0ca4d78e",
+    "candidate_before": "7755d2e2fb66ef4a8be3e3601fad1222f6cf7969",
+    "only_added_path": "tests/test_qa_delivery_pipeline.py",
+    "patch_sha256": "976f708011c2e9e82c20235f740ef61a406e65a6759dc8fc175dce4df3ce210d",
+    "before_sha256": "4392788d0cba994bbde43ba679cc2b93a987aca7b7c9e57a6b5de8f7b2f95304",
+    "after_sha256": "26ec53aa0c5168afd8a6bf869b313c91dab71bec24d0a986defa523009399f7a",
+    "only_change": "strict expected source SHA updated to already-admitted canonical target; no assertion removed or relaxed",
+    "historical_red": {
+      "run": 49814563660,
+      "job": 153480392694,
+      "test": "tests/test_qa_delivery_pipeline.py:78",
+      "expected": "4abe0c1c25536b0557e6933d70488f4f2935821c",
+      "actual": "0d3f9fdc41c31e3071309b448108d106d777892a"
+    },
+    "product_manifest_changes": false,
+    "retry_red_run": false,
+    "release_DATA_OPS": false
   }
 }

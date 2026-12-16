@@ -55,7 +55,8 @@
     "clients/mobile/src/ui/contextual/compositionContinuity.test.ts",
     "clients/mobile/src/ui/plan/planV3RecordTime.test.ts",
     "clients/mobile/visual-contract/visual.spec.ts",
-    "tests/test_visual_contract_governance.py"
+    "tests/test_visual_contract_governance.py",
+    "tests/test_qa_delivery_pipeline.py"
   ],
   "transfers": [
     {
@@ -156,5 +157,12 @@
     "owner": "product-experience-reset",
     "status": "ACTIVE",
     "act": "CARNET-I5-VISUAL-ACCEPTANCE-20261216"
+  },
+  "rel03_test_scope_amendment": {
+    "act": "CARNET-R2-REL03-TEST-SCOPE-GO-20261216",
+    "path": "tests/test_qa_delivery_pipeline.py",
+    "owner": "product-experience-reset",
+    "status": "ACTIVE",
+    "other_exact_holders_observed": 0
   }
 }
