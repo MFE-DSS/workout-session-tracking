@@ -4,7 +4,7 @@
 Copie du profil laboratoire rejetée; fusion de stores et raccordement BODY→V3 rejetés sans contrat. Choix : résumé connecté des autorités existantes, préparation réelle et preuve jusqu’au même fait. Risques : génération propriétaire, double commande, fausse personnalisation et preuve visuelle sans consumer.
 
 ## Statut
-BUILD_VERIFIED_LOCAL / FUNCTIONAL_PIXELS_ACCEPTED_SCOPED / DELIVERY_PENDING — défaut de relecture corrigé sous acte du20; les preuves ci-dessous distinguent historique et état courant. Pas de recette physique ni admission artistique générale.
+CODE_MERGED / FUNCTIONAL_PIXELS_ACCEPTED_SCOPED / PHYSICAL_PENDING — défaut de relecture corrigé sous acte du20; les preuves ci-dessous distinguent historique et état courant. Pas de recette physique ni admission artistique générale.
 
 ## Réserves PO
 Wireframe fonctionnel seulement; pixels et composition à juger. Deux séances/semaine et sept contextes, aucune généralisation SCI. Nouveau paquet iPhone à préparer sous acte séparé.
@@ -78,3 +78,7 @@ PR486, HEAD99211be13186574ccf7c6e06168f444c107703ec, run50613979757 : stepJest m
 Revue indépendante du delta corrigé et de sa continuité :0Critical/0Important/0Minor établi. Manifest17 courant `8895da45bf8275e054e29ced13bf6ec8a287c320c499e3229dfb8b0858b0adb6` (JSON compact trié de la liste path/SHA). En retirant le seul testID, les octets du composant reviennent exactement à ceux de la revue/pixels source17 admis. Action transmet cet identifiant sans modification visuelle, label, callback ou permission. Les captures natives demeurent celles du source17 précédent cet identifiant; aucune nouvelle recette native/physique n’est déduite. La CI corrigée et la qualification du futur binaire iPhone restent à constater.
 
 Correction du Retour : broad affecté243/243 (15suites), TypeScriptPASS,47gardesPASS; bundle web corrigé8/8 sources exactes,16/16 comparaisons L1PASS sans modification de référence. La CI corrigée doit encore être observée. Le contrôle rouge initial est conservé comme échec historique, pas comme un retry réussi.
+
+
+## Closeout documentaire conditionnel
+Code livré par PR486/merge d5189fa45a85c8d969d362474c6358d362154b93; arbre identique au HEAD16290c4 vérifié. CI code50614549069 protégéePASS; SonarERROR consultatif consigné. Archive et synchronisation des cinq exigences après merge, sans changement produit. La préparation parallèle du closeout ne vaut ni résultat canonique anticipé ni clôture opérationnelle; ses gates et réserves sont conservées dans CLOSEOUT.md.

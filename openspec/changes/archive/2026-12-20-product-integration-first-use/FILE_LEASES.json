@@ -1,6 +1,6 @@
 {
   "owner": "product-integration-first-use",
-  "status": "ACTIVE",
+  "status": "RELEASED_AFTER_CODE_MERGE",
   "branch": "feat/product-integration-first-use-20261219",
   "base": "81450c0007b2fa3d8e3b75e31e726785f71953cd",
   "act": "PRODUCT-INTEGRATION-FIRST-USE-GO-BUILD-20261219",
@@ -84,5 +84,11 @@
     },
     "old_g1a": "canonical Carnet archive preserves prior worktrees READ_ONLY; registry and source preserved without modification",
     "lease_proof_sha256": "79018cccee1f1e31075356f65a4e5738819283d7f45c143eaba96c8232a588e2"
+  },
+  "release": {
+    "code_pr": 486,
+    "merge_sha": "d5189fa45a85c8d969d362474c6358d362154b93",
+    "scope": "own L1 code and conditional references only; closeout documents remain in the same authorized delivery",
+    "foreign_leases_changed": false
   }
 }
