@@ -83,7 +83,7 @@ export function PlanV3FirstUseScreen(p:{controller:FirstUseV3Controller;onExit:(
   {calibrationSurface?<>{step!=='entry'&&step!=='pilot'?<CalibrationLink testID="calibration-entry-details" label="Détails" expanded={entryDetails} onPress={()=>setEntryDetails(!entryDetails)}/>:null}{step!=='pilot'&&entryDetails?management:null}</>:s?.source.pending?<>{secondary('Mes préférences',p.onPreferences)}{secondary('Voir Aujourd’hui',p.onExit)}</>:management}
   {calibrationSurface&&step!=='pilot'&&!pendingCalibration&&c.capabilities?.controlled_test_available&&!['submitted','unknown'].includes(s?.intent?.state??'')?<CalibrationHelp controller={c} candidate={step==='entry'?null:candidate} stage="identify" scopeKey={step}/>:null}</>;
  const frame=(title:string,children:React.ReactNode)=>['entry','facts','proposal','ack'].includes(step)
-  ?<ExperienceScreen key={step} title={title} leading={<Action kind="navigation" label="Retour" onPress={()=>{if(!onBack())p.onExit();}}/>} footer={footer}>{children}</ExperienceScreen>
+  ?<ExperienceScreen key={step} title={title} leading={<Action kind="navigation" testID="account-back" label="Retour" onPress={()=>{if(!onBack())p.onExit();}}/>} footer={footer}>{children}</ExperienceScreen>
   :<AccountFrame key={`${step}:${pilotStage}:${observationSection??''}`} title={title} onBack={()=>{if(!onBack())p.onExit();}} footer={footer}>{children}</AccountFrame>;
  if(s?.intent&&['submitted','unknown'].includes(s.intent.state))return frame('Démarrage à vérifier',<>
   <AccountMessage text="La création de ta séance n’a pas encore été confirmée."/>

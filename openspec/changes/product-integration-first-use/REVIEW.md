@@ -50,3 +50,9 @@ Agent indépendant `l1_po_final_corrected_source17`, sur les17 fichiers effectif
 
 ## Admission des références et disposition finale locale
 Aucun octet des17 sources n’a changé depuis la revue indépendante corrigée. Les16 PNG effectivement enregistrés correspondent aux SHA des candidats fonctionnels admis; la génération initiale avec bruit de bordure reste archivée, la tolérance canonique inchangée.120 comparaisons complètes,47 gardes et219 tests mobiles PASS. Les métadonnées n’accordent ni une autorité scientifique, ni une acceptation physique. Aucun finding bloquant restant connu localement.
+
+
+## CI réelle initiale rouge et correction de compatibilité du retour
+PR486, HEAD99211be13186574ccf7c6e06168f444c107703ec, run50613979757 : stepJest mobile1FAIL/1806PASS (158suites), TypeScriptPASS; `calibrationLayout.test.ts` échoue avant son assertion sur le contrôle absent `account-back`. Rouge reproduit localement1FAIL/23PASS. La composition ExperienceScreen avait conservé le bouton et son callback Retour mais omis cet identifiant canonique. Correction minimale dans PlanV3FirstUseScreen.tsx déjà allowlist : restauration du seul testID. Aucun test/assertion, contrôle de réponse tardive, style, autorité ou commande modifié.116/116 ciblés (calibration+firstUse+Root), TypeScriptPASS. Aucun rerun automatique du rouge.
+
+Revue indépendante du delta corrigé et de sa continuité :0Critical/0Important/0Minor établi. Manifest17 courant `8895da45bf8275e054e29ced13bf6ec8a287c320c499e3229dfb8b0858b0adb6` (JSON compact trié de la liste path/SHA). En retirant le seul testID, les octets du composant reviennent exactement à ceux de la revue/pixels source17 admis. Action transmet cet identifiant sans modification visuelle, label, callback ou permission. Les captures natives demeurent celles du source17 précédent cet identifiant; aucune nouvelle recette native/physique n’est déduite. La CI corrigée et la qualification du futur binaire iPhone restent à constater.
