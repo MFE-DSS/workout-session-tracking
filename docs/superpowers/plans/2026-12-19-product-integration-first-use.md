@@ -8,7 +8,7 @@
 
 **Tech Stack:** React 19.3.0, React Native 0.88.0, Expo 58.0.17, TypeScript 6.0.3, Jest 30.5.2, Playwright 1.63.0; dépendances et lock inchangés.
 
-**Spec:** openspec/changes/product-integration-first-use/specs/mobile/connected-first-use/spec.md, miroir préparatoire; contenu normatif proposé : 02_SCOPE_ET_PLAN.md du dossier.
+**Spec:** openspec/changes/archive/2026-12-20-product-integration-first-use/specs/mobile/connected-first-use/spec.md, miroir préparatoire; contenu normatif proposé : 02_SCOPE_ET_PLAN.md du dossier.
 
 ## Global Constraints
 
@@ -123,3 +123,7 @@ Le suivi terminal inclut l’identité du futur paquet iPhone, les preuves à pr
 - I5 HOLD : revue indépendante avec défaut de relecture ouvert; aucune gate de commit/CI/merge satisfaite par substitution. Préparation iPhone seulement.
 
 La méthode de comparaison Linux emploie la liste réellement collectée des IDs et un filtre non ancré sur le titre complet Playwright. L’essai initial avec filtre ancré a exécuté aussi les seize comparaisons non admises : leurs refus sont conservés comme preuve, pas reclassés en succès. Toute future génération officielle attend l’autorité PO explicite.
+
+
+## Disposition après exécution
+Code livré par PR486/merge d5189fa45a85c8d969d362474c6358d362154b93. Plan exécuté et amendement Journal borné résolu; archive et synchronisation des cinq exigences après merge. Le closeout conserve les résultats exacts, les gates de livraison et PHYSICAL_PENDING; aucune publication ou installation dérivée du plan.
