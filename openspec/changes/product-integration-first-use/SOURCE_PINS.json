@@ -1,0 +1,668 @@
+[
+  {
+    "path": ".github/workflows/qa-release.yml",
+    "present": true,
+    "sha256": "8c679b63f0321c38e5992989dc0bf2bf2391ab7c55cd9436921b2ac97301d74c",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "CLAUDE.md",
+    "present": true,
+    "sha256": "0a355d0624fb7579cb9c733f5a973daed09a8415fa5015d1841090fa0b290df6",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/routers/mobile_library.py",
+    "present": true,
+    "sha256": "6634a1fa5024669bd47836c9e6da8c488b403b2f545633f9336df40a54f243f3",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/routers/mobile_mission.py",
+    "present": true,
+    "sha256": "bddd369e3a96c002951767fa18678b4740ae2f978432633f61491d9af2f2bead",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/routers/mobile_nutrition.py",
+    "present": true,
+    "sha256": "fefa648ce16ade199b83817da29d3433972fe093bd5dc4cbe87aaf5445b1f3ca",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/body_intelligence.py",
+    "present": true,
+    "sha256": "8312d59d8808011984a9bf0365c45457724b6aa9255dd3c69c578e3d8f65fa3a",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/body_intelligence_inputs.py",
+    "present": true,
+    "sha256": "23f86c8cef3701778d259ae50e3319d6cc1dd68fc4aaae9cf6f1d1ebbb048589",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/body_measurement_commands.py",
+    "present": true,
+    "sha256": "9392031c89e50a59867fe2aa403d4141ed6770c33d50014a5aef39d8bf0e1f00",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/body_measurement_reads.py",
+    "present": true,
+    "sha256": "801f0ce615d818c233d7056b82f3be6eda8e96d35aa2f814d3825209265d5483",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/body_profile.py",
+    "present": true,
+    "sha256": "72d475dbb9d4110d4edeac17fe09f1305f80285cfc61808437abfed0c10a3425",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/coach_report.py",
+    "present": true,
+    "sha256": "668b43b881ebebde11a1721e6275bb0847fff8924effd6a2732d2da5a8e645f7",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/feedback.py",
+    "present": true,
+    "sha256": "2a27ae7f1221764008839624a30b3013186a1163a5a599b1bc35dc2f6908b6c5",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/mobile_program_builder.py",
+    "present": true,
+    "sha256": "1cb388466726f5ebe33780adabd84a3982356da90211b7a281606bbdf6bb5dc3",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/muscle_observed_load/projection.py",
+    "present": true,
+    "sha256": "62ef8bc91db84ef0a2810da5a169951224aafa4c9a85afbab044bb342de7bace",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/overload_engine.py",
+    "present": true,
+    "sha256": "b20d7a11c5ea49838f0bd7f46b6bdf29989c18fb2751269a6d3ba1e6e92e7a5f",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/overload_explainer.py",
+    "present": true,
+    "sha256": "685d5612f0ddc505fa3ec30a699aa6db1252a2402c1976f280fab0c1e5f0d540",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/plan_adaptation.py",
+    "present": true,
+    "sha256": "fa88a4057aa14c4512bddd97fdab3248e214a287a3d37f5729ab6b741fb85c85",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/plan_v3/calibration.py",
+    "present": true,
+    "sha256": "2bc4dbca376712efeb07c974f7e4763aaece460960492342d3bd3f8593f29cb2",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/plan_v3/evaluations.py",
+    "present": true,
+    "sha256": "c4c7c9e5c476f2350643f59d77b26a940fdde98c0e280db4e90c5a1e8664a19c",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/plan_v3/snapshots.py",
+    "present": true,
+    "sha256": "9d768323ffb5b5cc51024475a87aabbe6f47b8272c1e5d5cb3af68515ac7f482",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/radar.py",
+    "present": true,
+    "sha256": "d3a26a108a96ebb5b8c854902ddc6747da2246af1761c6bbac96d769f44b7e0b",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/readiness.py",
+    "present": true,
+    "sha256": "fc0b5dacd5988b711195f22828e8535973e0e20edb82ab274f66afe69e9e18bb",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/substitution.py",
+    "present": true,
+    "sha256": "d16322ca4c1fe9fa05ec147ee356126bf4ee43f0dc37de75aa1e61f8680d53c5",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/training_history_reads.py",
+    "present": true,
+    "sha256": "b883c2b8ccb0cc54d797d79dbd612feed35c46ca376d4bdc36303b574a8912ee",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/training_preferences.py",
+    "present": true,
+    "sha256": "c0c4ffe079552a6cdfdfd90d47b1792e9c26d87dcb979ea3ce83b2a3bf2c8c1c",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "app/services/zone_recovery.py",
+    "present": true,
+    "sha256": "a18c34c2bb1fd8db87cb6de48fde990bafb7683296777c787660a5533717bfa4",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/App.tsx",
+    "present": true,
+    "sha256": "09dd28ab60c916785570324095b0e2ad8f6b6e86cadcffc8fcf2d09257fee5cf",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/ConnectedApp.tsx",
+    "present": true,
+    "sha256": "366931407e54a31ca161d6b365f74267f82eaffc52d09793813f4ad2756338bc",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/eas.json",
+    "present": true,
+    "sha256": "5873008311a157b6b702cf2d467031d8dcc2491b6c40cfeba66fea003c45a70e",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/index.ts",
+    "present": true,
+    "sha256": "7c336682d0b66cf940b714b93d84ef800061d345f44ef799f58f39135f9b97b3",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/package.json",
+    "present": true,
+    "sha256": "0260f60f370de73f006865e647ebf8ba98d3fce0f0e668cb818aecf451ca4729",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/qa-delivery.config.js",
+    "present": true,
+    "sha256": "8164a3668e9e83534a0a9b295a539a7cda28447e1ec4430ecb8c40e057d71121",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/blueprintV3.ts",
+    "present": true,
+    "sha256": "1d54690737f42278cb3a84bdf5dcb2cd599d41f0f0391c8edf67746b1e4e7499",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/bodyMeasurements.ts",
+    "present": true,
+    "sha256": "b1785c668e47afbbd1802cabc0cf489e8a1ebaceb812b356da1594000e9f6bf4",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/firstUseV3.ts",
+    "present": true,
+    "sha256": "dcd80e0fddcdb700f2522f0b8320016c73ddc800553384810f0e9580d8e640c4",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/library.ts",
+    "present": true,
+    "sha256": "ede7784763a77f201174de46f7f34484e9f1eb6722759f32bdeecbbf9ba752c8",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/missionAction.ts",
+    "present": true,
+    "sha256": "d35c79d80cadd154066b77553e8b78e3e4550007735d8675e094d13108e83c06",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/missionActionResource.ts",
+    "present": true,
+    "sha256": "32e58772c43a7f9741daa1cb60935399d3989ce1acee0cef86cb4820fdcab84f",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/missionOpening.ts",
+    "present": true,
+    "sha256": "4913ca9d114270e89fe6f011782478a438c1aaf95534fee8aa1049ddfb26384c",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/muscleObservedLoad.ts",
+    "present": true,
+    "sha256": "77a5bc80960784687cddd86172e4c31ac372643d5bcc5f47be63f5b4147932ae",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/nutrition.ts",
+    "present": true,
+    "sha256": "5fe0158b700a8620ae8e2a67a7c7e8e5eaab8afe3dae0ce96dcb0ec382856598",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/programBuilder.ts",
+    "present": true,
+    "sha256": "b772b4c81b4341b1117a5996dc95395c32a83886e318cf47c683932159d0327a",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/trainingHistory.ts",
+    "present": true,
+    "sha256": "e0f5b7e657d11f55e9081a833220e61cbb8d063bb446810071ce2106dba57fc9",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/api/trainingPreferences.ts",
+    "present": true,
+    "sha256": "0187b1bdf0a47674c85009f314ff54d3749cab37ce4dea3be0b936bbf4b6cbd5",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/domain/planV3Types.ts",
+    "present": true,
+    "sha256": "8474a19c5604902cc8f885026ffdfcf1f3897d906dc9d8ab827a6741f4f043f6",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/lab/profile.ts",
+    "present": true,
+    "sha256": "8d29660107f552ba1bd85dad3c9250dc12797f87548397c54ecb9c15ceb27660",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/storage/outbox.ts",
+    "present": true,
+    "sha256": "14441a3de4bb54439666402c940f7f7f6c138fa183931605e41217eeb722dc12",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/storage/planV3Journal.ts",
+    "present": true,
+    "sha256": "dff2aee1aa224f45c1143f98d60e46c75bd26b2a19f268bd7732cfd8b4e1b48b",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/sync/connectedApp.test.ts",
+    "present": true,
+    "sha256": "cd163c1bb9586fe1f5f8972747dbc307a7ce29d02ec605e85d1bf1655c38c3aa",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/OnboardingFlow.tsx",
+    "present": true,
+    "sha256": "10c56203b451f5a1a26e199579c17ec8d8e692497d10dc24874cccde9db4f8e0",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/TrainingExecutionScreen.tsx",
+    "present": true,
+    "sha256": "1c4325c00f5a57e4c635d4c390bd276f05dca62f20050d5d47030ac3558bd50a",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/account/AccountPages.tsx",
+    "present": true,
+    "sha256": "aaf1240d435056c7b0f5bbf69b85c46cd79371a77dc0125f9207012f5e8700b7",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/account/FirstUseScreen.tsx",
+    "present": true,
+    "sha256": "528b41675dae4c4561278499b79d3e980d063cb6647dd0967e321d5fbcddee08",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/account/TrainingPreferencesScreen.tsx",
+    "present": true,
+    "sha256": "ae7b9a4999ced676d2f7bd3f6985329ce132f901936a55fa98a850bf7b8c1370",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/account/trainingPreferencesScreen.test.ts",
+    "present": true,
+    "sha256": "5fba148a07a64291b830f415e1dfb20790410a92764748f01c64035bb5974dff",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/account/trainingProfileOverview.test.ts",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/bodymap/BodyMapView.tsx",
+    "present": true,
+    "sha256": "64e6d7fc3d0e1bb52b3e004b9bb71f34a083c54e102dde61413fcbdc782db71a",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/contextual/referenceModel.ts",
+    "present": true,
+    "sha256": "1f953de9222179d8d23a66db11b9a06ad5186bc75b5987f850430188bfcf418f",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/contract/ContractFixture.tsx",
+    "present": true,
+    "sha256": "c29b162b4f54fbca9d7ba62d407b0ad6e05b953ac5190279a5ccaf5244c1302f",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/contract/FirstUseJourneyFixture.tsx",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/contract/fixtures.ts",
+    "present": true,
+    "sha256": "92cea78cdf88f29f34d0df23eb54fc5ad410b6962e46a90b515fe9568e42abd9",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/experience/Action.tsx",
+    "present": true,
+    "sha256": "8e0cafe12f539c98000328ca5ccb81a7647e0158b371665c12ab3fd196eb4aae",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/experience/ValuePair.tsx",
+    "present": true,
+    "sha256": "f6f1e028194c89dda76b3e7d69e18fdd84adb79b60d35b9dd082b4872e13f47c",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/experience/tokens.ts",
+    "present": true,
+    "sha256": "2291323caa502cb0443a324b236f7e233876ed2432cb9899879aa0b1fd1cab8f",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/mission/MissionActionHost.test.ts",
+    "present": true,
+    "sha256": "936a27366be14338c6396c8656147c5ba8ac4850aed1ca0568955f0d38b648ac",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/mission/MissionActionHost.tsx",
+    "present": true,
+    "sha256": "774c0b14e73f603ffb8dc01275fc9c69019e71f96f978e26a8410a8dbd9fc4f1",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/muscleWork/MuscleWorkInstrument.tsx",
+    "present": true,
+    "sha256": "6b78d3b1fa05cb60f1f53c6234836c2df186b2c465f064ea24346fe759449246",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/plan/PlanV3ExecutionScreen.tsx",
+    "present": true,
+    "sha256": "506aa88b7671f4e62cd30fe16448207b47aa3ac619817e01b8ee7c6cd2d96c39",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/plan/PlanV3FirstUseScreen.tsx",
+    "present": true,
+    "sha256": "b1ec0e272164a04ffbafc68e514af7c19525e873cfda3d21a79565ba082fc587",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/src/ui/plan/PlanV3Host.tsx",
+    "present": true,
+    "sha256": "9cb469aeca3d486263b2d78f3314796860cd6e1d021e7766894c76834a90609b",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/src/ui/plan/planV3FirstUse.test.ts",
+    "present": true,
+    "sha256": "a73c4a145ce076a70532e0eea98a23dc080663e27908b4737c9bc87de4ec92f8",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "clients/mobile/visual-contract/playwright.config.ts",
+    "present": true,
+    "sha256": "6806e396aa8d9c0d19f3cdd9c0103782da827a9b636b70d5ba5f2fbb2d425ca0",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "clients/mobile/visual-contract/visual.spec.ts",
+    "present": true,
+    "sha256": "96cf519606ef452a9d136da31c138db5f036594715d188dd5f5d994048a88063",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "design/auren/AUREN_VISUAL_ASSET_MANIFEST.md",
+    "present": true,
+    "sha256": "2da030ae9e8ed10e1963f1ae7e78dd78ec7aa9761a7b3f34495bc56a3532d8f7",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "design/auren/source/mannequin/README.md",
+    "present": true,
+    "sha256": "a4a659db9624baa929d59b8752cc90c20d6da71db88c4125adb4cbcb15b8b798",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "docs/assets/asset-consumer-01/ASSET_MATRIX.md",
+    "present": true,
+    "sha256": "0b0cb4f39629aa6ce3ef74a834b26e4db8d1cd53c7f9186aa08803bb8806992b",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "docs/release/da-readiness-release-01/QUALIFICATION.md",
+    "present": true,
+    "sha256": "1c98e465f91bf4aba5b71fa55a717e4f831a50b17cf820032f9d74b10e8ea6b9",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "docs/science/sci-readiness-01/ADMISSION.md",
+    "present": true,
+    "sha256": "4c994d2b7354771395a8296f304b8adb0ae93040a1fef9b1990a28165acf3953",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "docs/strategy/AUREN_MANIFESTO_V1.md",
+    "present": true,
+    "sha256": "dc735ecb97f647d118c920648d4502e30c21275b1fbcbca508e924614a3d37a0",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "docs/strategy/AUREN_PRODUCT_SCIENCE_DEPENDENCIES.md",
+    "present": true,
+    "sha256": "76f42df280d0d68f8330c5659ac73038678991c791f87bb851afb4b625133a40",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "docs/strategy/AUREN_UI_BLUEPRINT.md",
+    "present": true,
+    "sha256": "beefd6668b97318c461f7cd595b09ddf5c95b7b519b90347fadea80361d3e4ab",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "docs/strategy/AUREN_VISUAL_CONTRACT.md",
+    "present": true,
+    "sha256": "c38f66f585fcfef057f764b34b7a6162b5ff27aeded9e0dfadb6a13c3d7adf61",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "docs/strategy/SPEC_REGISTRY.md",
+    "present": true,
+    "sha256": "87c85e973d7b7267e508f739d46439732a9901955f3c836f6016281f60fb33fa",
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "docs/strategy/SPIGNOS_EXERCISE_SYSTEM_ROADMAP.md",
+    "present": true,
+    "sha256": "c69a6dbdb8aa271f2384c22a1b0278d2011e3816127cf45d2c25545bc8218ea8",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "docs/strategy/STANDING_MERGE_AUTHORIZATION.md",
+    "present": true,
+    "sha256": "d94483866c4aba88768579d08dcb63a4bea1434211d33a11a9ed4e521f2e46ee",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "docs/strategy/Sx_27_COACHING_LOOP_AND_PRODUCT_ACTIVATION_SPEC.md",
+    "present": true,
+    "sha256": "683c270255f2b426470fdadc3308eb96416383d7e00e6e885e79ccf3257ebd92",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "docs/superpowers/plans/2026-12-19-product-integration-first-use.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/archive/2026-12-16-product-experience-reset/CLOSEOUT.md",
+    "present": true,
+    "sha256": "a5090b9a27d1b4ab03fb19219c27cae41f6ff72c5976b35a620d8710b80ec4bf",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "openspec/changes/archive/2026-12-16-product-experience-reset/CONTRACT_RECONCILIATION.md",
+    "present": true,
+    "sha256": "2eeb41db7baf4b1821f2b3f04febe4201770bda90a013c45ad98b36d91bda06b",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "openspec/changes/archive/2026-12-16-product-experience-reset/MIGRATION.csv",
+    "present": true,
+    "sha256": "ce005a114c097a216ae6e964154af2df446890fdaea1b618b673fec058900d3c",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "openspec/changes/archive/2026-12-16-product-experience-reset/ONTOLOGY_REFERENCE.csv",
+    "present": true,
+    "sha256": "589e7e01255d6dea2d7dfe67e5a4176abed60c138cf1adb866660521d1d92950",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/AUTHORIZATION.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/BUILD_SCOPE.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/CLOSEOUT.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/FILE_LEASES.json",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/REVIEW.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/SOURCE_PINS.json",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/SPRINT_REPORT.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/design.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/proposal.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/specs/mobile/connected-first-use/spec.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/changes/product-integration-first-use/tasks.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/specs/mobile/connected-first-use/spec.md",
+    "present": false,
+    "sha256": null,
+    "role": "PROPOSED_ALLOWLIST"
+  },
+  {
+    "path": "openspec/specs/mobile/feature-migration-map/inventory.yaml",
+    "present": true,
+    "sha256": "7e84ede0aaf230fff33d4076b7c0ae88a0ff02120967e92866c74635be874769",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "openspec/specs/science/initial-plan-v3-producer/spec.md",
+    "present": true,
+    "sha256": "a792a801b9fc9c35efa234904aba6cec16390c7e9ea75a303abbee46b592a6fd",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "scripts/check_scope.py",
+    "present": true,
+    "sha256": "f2b11681d778bc152ef481eb7d443c9879800c26f226cc994c9853f5eb040929",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "scripts/check_spec_protocol.py",
+    "present": true,
+    "sha256": "d9da0637086b1bbc23c9b95a4595c6f7579269b7232953df765d1b2c8f9fa00a",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "tests/test_first_plan_v3_runtime_http.py",
+    "present": true,
+    "sha256": "17dfa78b807651f463eea66a0bff6d15b938f916cb5de5082ca3b0103277477b",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "tests/test_muscle_observed_load_writer_readback.py",
+    "present": true,
+    "sha256": "bee9a3c6aca58f5cbdb1519b76ce168d608b973d54f78213ce2f7eebf9e2ed49",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "tests/test_plan_cal_01_owned.py",
+    "present": true,
+    "sha256": "3350c87520d7216584fac251df398a4c4d0aff35b360306fde5446e460b3a6a8",
+    "role": "CONTRACT_OR_READ_ONLY_EVIDENCE"
+  },
+  {
+    "path": "tests/test_visual_contract_governance.py",
+    "present": true,
+    "sha256": "e3ea61bfa68a69fb53a793c9120115694bbaeabfd23fbf19ee98f279bfbf153b",
+    "role": "PROPOSED_ALLOWLIST"
+  }
+]

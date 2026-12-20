@@ -38,7 +38,7 @@ function orientation(p:MissionActionHostProps):Orientation {
  if(r.state!=='confirmed')return{title:'À vérifier',fact:r.state==='rejected'&&r.status===401?'Reconnecte ton compte pour continuer.':'Le parcours n’a pas pu être confirmé.',
   label:'Actualiser',detail:'Une réponse manquante ne signifie pas qu’aucune séance existe. Ton journal reste disponible.',action:null};
  const x=r.value;
- if(x.state==='FIRST_USE')return{title:'Première séance',fact:'Retrouve ton parcours de préparation.',label:'Continuer',
+ if(x.state==='FIRST_USE')return{title:'Première séance',fact:'Ton entraînement commence ici.',label:'Préparer mon entraînement',
   detail:'Le parcours existant recueille tes informations et tes observations. Son ouverture ne confirme ni un plan ni une charge.',action:x};
  if(x.state==='RESUME'){
   if(p.offline)return{title:'Reprise à vérifier',fact:'La lecture de ta séance attend une connexion.',label:'Reprendre',detail:'La séance enregistrée reste disponible dans ton compte. Sa position et ses conditions seront relues avant la reprise.',action:x};
@@ -78,7 +78,9 @@ function MissionOrientation(p:MissionActionHostProps){
   <View style={{backgroundColor:palette.paper,borderRadius:20,padding:20,gap:8}}><Text style={{...typography.label,color:palette.subPaper}}>{view.title}</Text>
    <Text accessibilityLiveRegion="polite" accessibilityRole="header" style={{...typography.title,color:palette.onPaper}}>{view.fact}</Text>
   </View>
-  {p.onMuscleWork?<MuscleWorkCommand id="mission-work-open" label="Travail documenté" onPress={p.onMuscleWork} focusVersion={p.muscleWorkFocus}/>:null}
+  {p.onMuscleWork?<MuscleWorkCommand id="mission-work-open" label="Voir mes séries par muscle" onPress={p.onMuscleWork} focusVersion={p.muscleWorkFocus}>
+   <View style={{flexDirection:'row',alignItems:'center',gap:12}}><Text style={[typography.body,{flex:1}]}>Voir mes séries par muscle</Text><Text testID="mission-work-destination" accessibilityElementsHidden importantForAccessibility="no" style={{fontSize:24,color:palette.muted}}>›</Text></View>
+  </MuscleWorkCommand>:null}
   <CalibrationLink testID="mission-action-details" label={owned?'Préparer la reprise':'Détails'} expanded={details} onPress={()=>setDetails(!details)}/>
   {details?<View testID="mission-action-detail" style={{gap:12}}>
    {owned?<Text style={type.small}>{`Séance ${owned.session.id}`}</Text>:null}

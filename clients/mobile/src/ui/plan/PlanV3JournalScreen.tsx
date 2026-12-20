@@ -3,6 +3,7 @@ import React,{useState} from 'react';
 import {Text,View} from 'react-native';
 import type {FirstUseV3Controller} from '../../api/firstUseV3';
 import {currentSetFactV3} from '../../domain/planV3Workout';
+import type {ExecutionV3} from '../../domain/planV3Types';
 import {AccountField} from '../account/AccountFrame';
 import {Action,type ActionProps} from '../experience/Action';
 import {ExperienceScreen} from '../experience/ExperienceScreen';
@@ -18,6 +19,33 @@ const AccountMessage=(p:{text:string;alert?:boolean})=><Text selectable accessib
 import {settingDescriptionV3} from './settingV3';
 import {runtimeNoticeV3} from './PlanV3Messages';
 const states:Record<string,string>={unrecorded:'Aucun fait enregistré',server:'Fait serveur conservé',acked:'Reçu par le serveur · lecture à vérifier',saved_local:'Conservé sur cet appareil · envoi à vérifier',pending:'En attente',inflight:'Résultat inconnu',failed:'Refusé · résolution nécessaire',resolved:'Refus conservé · version serveur retenue'};
+type JournalExercise=ExecutionV3['exercises'][number];
+/** Presentation only: keep the execution helper and immutable ACK history intact. */
+function journalFact(c:FirstUseV3Controller,exercise:JournalExercise,set:JournalExercise['sets'][number]){
+ const state=c.state!,execution=state.execution!,base=currentSetFactV3(state,set);
+ const local=state.local_facts[String(set.set_id)];
+ if(local?.sync!=='acked')return base;
+ // A later server revision must pass the same checks as the expected next one.
+ // The shared execution projection must not pre-authorize this Journal view.
+ const actual={completed:local.fact.completed,reps:local.fact.reps,observation:local.fact,completed_at:local.fact.performed_at,sync:'acked' as const};
+ const rows=(c.localOperations??[]).filter(row=>row.op_id===local.op_id);
+ const op=rows[0],fact=set.observation,setting=fact?.setting,context=fact?.context,prescribed=exercise.prescription.context;
+ const positive=(n:number)=>Number.isSafeInteger(n)&&n>0;
+ if(!local||rows.length!==1||!op||op.state!=='acked'||op.owner_id!==state.owner_id||op.session_id!==execution.session_id||op.se_id!==exercise.se_id||op.set_id!==set.set_id
+  ||!positive(state.owner_id)||!positive(execution.session_id)||!positive(exercise.se_id)||!positive(set.set_id)
+  ||op.local_revision!==local.local_revision||op.expected_server_revision!==local.expected_server_revision
+  ||!Number.isSafeInteger(local.expected_server_revision)||local.expected_server_revision<0||!Number.isSafeInteger(set.revision)||set.revision<local.expected_server_revision+1
+  ||execution.exercises.filter(e=>e.se_id===exercise.se_id).length!==1||execution.exercises.flatMap(e=>e.sets).filter(s=>s.set_id===set.set_id).length!==1
+  ||!fact||!context||exercise.canonical_exercise_id!==context.canonical_exercise_id||context.side!=='BILATERAL'
+  ||!['TOTAL_EXTERNAL','PER_IMPLEMENT','MACHINE_DISPLAY_KG'].includes(context.load_semantics)
+  ||!(['canonical_exercise_id','context_ref','equipment_ref','realization_ref','side','load_semantics'] as const).every(k=>typeof context[k]==='string'&&Boolean(context[k]?.trim())&&context[k]===prescribed[k])
+  ||!setting||setting.kind!=='MASS_KG'||setting.unit!=='kg'||typeof setting.value!=='number'||!Number.isFinite(setting.value)||setting.value<0
+  ||typeof fact.completed!=='boolean'||fact.completed!==set.completed||fact.reps!==set.reps
+  ||(fact.reps===null?fact.completed:!Number.isSafeInteger(fact.reps)||fact.reps<0)
+  ||typeof fact.performed_at!=='string'||!Number.isFinite(Date.parse(fact.performed_at))
+  ||fact.completed&&(!set.completed_at||!Number.isFinite(Date.parse(set.completed_at))))return actual;
+ return {completed:set.completed,reps:set.reps,observation:fact,completed_at:set.completed_at,sync:'server' as const};
+}
 export function PlanV3JournalScreen(p:{controller:FirstUseV3Controller;onBack:()=>void;onSync:()=>Promise<void>}){
  const [sources,setSources]=useState<Set<number>>(()=>new Set());
  const c=p.controller,[editing,setEditing]=useState<number|null>(null),[load,setLoad]=useState(''),[reps,setReps]=useState(''),[completed,setCompleted]=useState(true),[notice,setNotice]=useState<string|null>(null);
@@ -31,7 +59,7 @@ export function PlanV3JournalScreen(p:{controller:FirstUseV3Controller;onBack:()
   {ex.exercises.map(exercise=><View key={exercise.se_id} style={{gap:12}}>
    <Text style={type.bodyStrong}>{c.capabilities?.supported_realizations?.find(x=>x.candidate_id===exercise.canonical_exercise_id)?.display_name??exercise.canonical_exercise_id}</Text>
    {exercise.sets.map(set=>{
-    const actual=currentSetFactV3(state,set),fact=actual.observation;
+    const actual=journalFact(c,exercise,set),fact=actual.observation;
     const receipt=actual.sync==='server'&&!fact?'unrecorded':actual.sync;
     const operations=(c.localOperations??[]).filter(row=>row.set_id===set.set_id),refused=operations.some(row=>row.state==='failed');
     return <View key={set.set_id} style={{gap:6,paddingVertical:8}}>

@@ -24,7 +24,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ApiFailure, createTransport } from './src/api/http';
 import {RuntimeV3Client,FirstPlanV3Client,createV3Transport} from './src/api/firstPlanV3';
-import {BlueprintV3Client} from './src/api/blueprintV3';
+import {BlueprintV3Client,type DeclarationsV3} from './src/api/blueprintV3';
 import {CalibrationV1Client} from './src/api/calibrationV1';
 import {FirstSessionV3Client} from './src/api/firstSessionV3';
 import {FirstUseV3Controller} from './src/api/firstUseV3';
@@ -96,7 +96,7 @@ import { TrainingExecutionScreen as ExecutionScreen } from './src/ui/TrainingExe
 import { LabSheet } from './src/ui/LabSheet';
 import { LoginScreen } from './src/ui/LoginScreen';
 import { SignupScreen, PasswordScreen } from './src/ui/account/AccountForms';
-import { AccountResultScreen, AccountSettingsScreen, JournalOwnershipScreen } from './src/ui/account/AccountPages';
+import { AccountResultScreen, AccountSettingsScreen, JournalOwnershipScreen,TrainingPreparationOverview } from './src/ui/account/AccountPages';
 import { TrainingPreferencesScreen } from './src/ui/account/TrainingPreferencesScreen';
 import { MissionCockpitScreen } from './src/ui/mission/MissionCockpitScreen';
 import { QuietScreen } from './src/ui/QuietScreen';
@@ -159,6 +159,7 @@ export default function ConnectedApp() {
   const [planV3Open,setPlanV3Open] = useState(false);
   const planV3Ref=useRef<FirstUseV3Controller|null>(null);
   planV3Ref.current=planV3;
+  const preparationSourceRef=useRef<{client:BlueprintV3Client;ownerId:number;controller:FirstUseV3Controller}|null>(null);
   const legacyStartUnknownRef=useRef(false),closePendingRef=useRef(false);
   const [,paintMission]=useState(0);
   const libraryBlocked=useRef(false),libraryAttachment=useRef<object|null>(null);
@@ -194,7 +195,9 @@ export default function ConnectedApp() {
   const [account, setAccount] = useState<string | null>(null);
   const [loginError, setLoginError] = useState<'invalid' | 'network' | null>(null);
   const [busy, setBusy] = useState(false);
-  const [accountView, setAccountView] = useState<'signup' | 'password' | 'created' | 'password-done' | 'preferences' | 'first-use' | 'first-use-preferences' | 'body' | 'nutrition' | null>(null);
+  const [accountView, setAccountView] = useState<'signup' | 'password' | 'created' | 'password-done' | 'preferences' | 'first-use' | 'first-use-preferences' | 'preparation' | 'preparation-preferences' | 'body' | 'nutrition' | null>(null);
+  const preparationFlight=useRef<{revision:number;journal:Journal|null}|null>(null);
+  const [preparationRead,setPreparationRead]=useState<{revision:number;journal:Journal|null;controller:FirstUseV3Controller|null;declarations:DeclarationsV3|null;loading:boolean;notice:string|null}|null>(null);
   const preferencesExit = useRef<(() => void) | null>(null);
   const registerPreferencesExit = useCallback((handler: (() => void) | null) => { preferencesExit.current = handler; }, []);
   const [accountOutcome, setAccountOutcome] = useState<AccountOutcome | null>(null);
@@ -234,6 +237,9 @@ export default function ConnectedApp() {
   );
   const preferencesClient = useMemo(() => new TrainingPreferencesClient(auth, transport), [auth]);
   const firstUse = useMemo(() => new FirstUseController(auth, transport, preferencesClient, new FirstPlanClient(auth, transport)), [auth, preferencesClient]);
+  useEffect(()=>{
+    if(accountView!=='preparation'){preparationFlight.current=null;setPreparationRead(null);}
+  },[accountView,auth.revision]);
 
   const missionResource=useMemo(()=>new MissionActionResource(auth,new MissionActionClient(auth,transport,createMissionActionTransport(API_URL))),[auth]);
   const muscleWorkClient=useMemo(()=>new MuscleObservedLoadClient(auth,transport,createMuscleObservedLoadTransport(API_URL)),[auth]);
@@ -440,12 +446,14 @@ export default function ConnectedApp() {
     const v3Runtime = new RuntimeV3Client(auth,transport,createV3Transport(API_URL,fetch,{calibrationInventory:"plan-calibration-inventory/2.0.0"}));
     const v3Sessions = new FirstSessionV3Client(v3Runtime);
     if(PLAN_V3_CONTROLLED_TEST && j.planV3){
+      const blueprint=new BlueprintV3Client(v3Runtime);
       const controller = new FirstUseV3Controller({ownerId:owned.userId,journal:j.planV3,sessions:v3Sessions,
-        plan:new FirstPlanV3Client(v3Runtime),blueprint:new BlueprintV3Client(v3Runtime),calibration:new CalibrationV1Client(v3Runtime),
+        plan:new FirstPlanV3Client(v3Runtime),blueprint,calibration:new CalibrationV1Client(v3Runtime),
         newId:()=>Crypto.randomUUID(),current:active},()=>{if(active())setPlanV3Revision(value=>value+1);});
       await restoreExistingV3(controller,j.planV3);if(!active())return false;
+      preparationSourceRef.current={client:blueprint,ownerId:owned.userId,controller};
       planV3Ref.current=controller;setPlanV3(controller);setPlanV3Open(false);if(controller.state)void controller.load().catch(()=>undefined);
-    }else {planV3Ref.current=null;setPlanV3(null);}
+    }else {preparationSourceRef.current=null;planV3Ref.current=null;setPlanV3(null);}
     if(libraryTransport&&j.library){
       const client=new LibraryClient(auth,libraryTransport),raw=j.library;
       const changed=async()=>{if(!active())throw Error('stale_identity');try{const pending=await raw.unresolved(active);if(active()){libraryBlocked.current=Boolean(pending);paintMission(n=>n+1);}}catch(e){if(active()){libraryBlocked.current=true;paintMission(n=>n+1);}throw e;}};
@@ -954,7 +962,7 @@ export default function ConnectedApp() {
       if(accountView==='body'&&bodyExit.current){bodyExit.current();return true;}
       if(accountView==='nutrition'&&nutritionExit.current){nutritionExit.current();return true;}
       if (accountView&&accountView!=='body'&&accountView!=='nutrition') {
-        if (accountView === 'preferences' || accountView === 'first-use-preferences') { preferencesExit.current?.(); return true; }
+        if (accountView === 'preferences' || accountView === 'first-use-preferences' || accountView === 'preparation-preferences') { preferencesExit.current?.(); return true; }
         if (!accountFlight.current) { setAccountView(null); setAccountOutcome(null); }
         return true;
       }
@@ -1099,6 +1107,29 @@ export default function ConnectedApp() {
   const openWeb = (path: string) => { if (API_URL) void Linking.openURL(`${API_URL.replace(/\/+$/, '')}${path}`); };
   const privacy = PRIVACY_URL?.startsWith('https://') ? () => { void Linking.openURL(PRIVACY_URL); } : undefined;
   const leaveAccountView = () => { if (!accountFlight.current) { setAccountView(null); setAccountOutcome(null); } };
+  const readTrainingPreparation=async()=>{
+    const revision=auth.revision,target=journalRef.current,controller=planV3Ref.current,source=preparationSourceRef.current;
+    if(!auth.signedIn||!appAlive.current)return;
+    if(preparationFlight.current?.revision===revision&&preparationFlight.current.journal===target)return;
+    const ticket={revision,journal:target};preparationFlight.current=ticket;
+    const current=()=>appAlive.current&&auth.signedIn&&revision===auth.revision&&target===journalRef.current&&controller===planV3Ref.current&&preparationFlight.current===ticket&&(!controller||controller.active);
+    const empty={revision,journal:target,controller,declarations:null,loading:false,notice:'Tes informations ne peuvent pas être relues pour le moment.'};
+    setPreparationRead({...empty,loading:true,notice:null});
+    try{
+      if(!source||source.controller!==controller){if(current())setPreparationRead(empty);return;}
+      // Reuse the controller's owned Blueprint port. Only its explicit confirmed
+      // response is a re-read; journal persistence never proves remote freshness.
+      const read=await source.client.read(current);if(!current())return;
+      if(read.state==='confirmed'&&read.value.owner_id===source.ownerId){
+        setPreparationRead({...empty,declarations:read.value,notice:null});
+      }else setPreparationRead(empty);
+    }catch{if(current())setPreparationRead(empty);}
+    finally{if(preparationFlight.current===ticket)preparationFlight.current=null;}
+  };
+  const openTrainingPreparation=()=>{
+    if(accountFlight.current||bodyExit.current||nutritionExit.current)return;
+    setAccountView('preparation');void readTrainingPreparation();
+  };
   const reconnectAccount = () => {
     if (accountFlight.current) return;
     // Keep owned pending workout facts in their partition during reauthentication.
@@ -1107,6 +1138,7 @@ export default function ConnectedApp() {
     setAccountView(null); setAccountOutcome(null); setScreen('LOGIN');
   };
   const accountSettings = <AccountSettingsScreen username={account} onPassword={() => { setAccountOutcome(null); setAccountView('password'); }}
+    onPreparation={openTrainingPreparation}
     onBody={bodyRuntime?()=>{setBodyOrigin('profile');setAccountView('body');}:undefined}
     onPreferences={() => setAccountView('preferences')}
     onExport={API_URL ? () => openWeb('/export') : undefined} onPrivacy={privacy}
@@ -1119,12 +1151,25 @@ export default function ConnectedApp() {
   const nutritionInShell=screen==='APP'&&accountView==='nutrition';
   const nutritionSurface=nutritionRuntime?<BodyTabConsumer><NutritionSurface key={`nutrition-${auth.revision}`} auth={auth} client={nutritionRuntime.client} pending={journal?.nutritionPending} current={nutritionRuntime.current} newId={()=>Crypto.randomUUID()} onClose={leaveAccountView} registerExit={registerNutritionExit}/></BodyTabConsumer>:null;
   const bodySurface=bodyRuntime?<BodyTabConsumer><BodyMeasurementsSurface inTab key={`body-${auth.revision}`} auth={auth} client={bodyRuntime.client} pending={journal?.bodyPending} current={bodyRuntime.current} newId={()=>Crypto.randomUUID()} onClose={leaveAccountView} registerExit={registerBodyExit}/></BodyTabConsumer>:null;
+  const preparationCurrent=preparationRead&&preparationRead.revision===auth.revision&&preparationRead.journal===journalRef.current&&preparationRead.controller===planV3Ref.current&&auth.signedIn?preparationRead:null;
+  const preparationMission=missionResource.state.state==='confirmed'&&missionActionCurrent(missionResource.state.value,missionResource.state,currentOpening())?missionResource.state.value:null;
+  const preparationBlocked=Boolean(planV3?.state?.source.pending||['submitted','unknown'].includes(planV3?.state?.intent?.state??''));
+  const preparationNavigate=(action:MissionAction)=>{
+    const revision=auth.revision;
+    setAccountView(null);
+    void openMissionAction(action).catch(()=>{if(appAlive.current&&auth.signedIn&&auth.revision===revision)setMissionRefusal('Le parcours reste à vérifier. Aucune nouvelle commande n’est envoyée par cette navigation.');});
+  };
   // BODY/NUT remain tab-owned selections; adopting a workout never promotes
   // an unfocused tab into an overlay or discards a later account-form draft.
-  const accountOverlay = screen !== 'APP' ? null : accountView === 'first-use'
+  const accountOverlay = screen !== 'APP' ? null : accountView==='preparation'
+    ? <TrainingPreparationOverview key={`preparation-${auth.revision}`} declarations={preparationCurrent?.declarations??null} loading={Boolean(preparationCurrent?.loading||planV3?.loading)} notice={preparationCurrent?.notice??null}
+      onReload={()=>void readTrainingPreparation()} onPreferences={()=>setAccountView('preparation-preferences')} onBack={leaveAccountView}
+      onPreparation={!preparationBlocked&&preparationMission?.state==='FIRST_USE'?()=>preparationNavigate(preparationMission):undefined}
+      onResume={!preparationBlocked&&preparationMission?.state==='RESUME'?()=>preparationNavigate(preparationMission):undefined}/>
+    : accountView === 'first-use'
     ? planV3?.active ? <PlanV3Host controller={planV3} contextual={{reader:contextualHistory,revision:auth.revision,current:()=>appAlive.current&&auth.signedIn&&planV3.active}} onExit={()=>{setPlanV3Open(false);leaveAccountView();}} onPreferences={()=>setAccountView('first-use-preferences')} onSync={async()=>{await engineRef.current?.kick();}}/> : <FirstUseScreen key={auth.revision} controller={firstUse} onPreferences={() => setAccountView('first-use-preferences')} onToday={leaveAccountView} onBack={leaveAccountView} />
-    : accountView === 'preferences' || accountView === 'first-use-preferences'
-    ? <TrainingPreferencesScreen key={auth.revision} client={preferencesClient} onClose={accountView === 'first-use-preferences' ? () => setAccountView('first-use') : leaveAccountView}
+    : accountView === 'preferences' || accountView === 'first-use-preferences' || accountView === 'preparation-preferences'
+    ? <TrainingPreferencesScreen key={auth.revision} client={preferencesClient} onClose={accountView === 'first-use-preferences' ? () => setAccountView('first-use') : accountView==='preparation-preferences'?openTrainingPreparation:leaveAccountView}
       onReconnect={reconnectAccount} registerExit={registerPreferencesExit} onWebProfile={API_URL ? () => openWeb('/profile') : undefined} />
     : accountView === 'password'
       ? <PasswordScreen busy={busy} outcome={accountOutcome} onSubmit={(input) => void changePassword(input)} onBack={leaveAccountView} onLogin={reconnectAccount} />

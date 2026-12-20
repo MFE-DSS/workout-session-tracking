@@ -71,3 +71,13 @@ test('the existing full web profile remains available even when native preferenc
   await act(async () => root.render(React.createElement(TrainingPreferencesScreen, { client, onClose() {}, onReconnect() {}, onWebProfile: open })));
   await click('preferences-web-profile'); expect(open).toHaveBeenCalledTimes(1);
 });
+
+test('preference changes keep the wider V1 declaration distinct from the bounded scientific first plan',async()=>{
+ const saved:any[]=[],close=jest.fn();
+ const client={read:async()=>({state:'confirmed' as const,value:snapshot}),save:async(d:any)=>{saved.push(d);return {state:'confirmed' as const,value:{...snapshot,declarations:d}};}};
+ await act(async()=>root.render(React.createElement(TrainingPreferencesScreen,{client,onClose:close,onReconnect(){}})));
+ const scope=root.container.queryAll(n=>n.props.testID==='preferences-science-scope')[0];expect(scope).toBeDefined();expect(scope.props.onClick).toBeUndefined();
+ await click('preferences-frequency-4');await click('preferences-next');await click('preferences-save');
+ expect(saved).toHaveLength(1);expect(saved[0].sessions_per_week).toBe(4);expect(close).not.toHaveBeenCalled();
+ await click('preferences-done');expect(close).toHaveBeenCalledTimes(1);expect(saved).toHaveLength(1);
+});

@@ -1,0 +1,88 @@
+{
+  "owner": "product-integration-first-use",
+  "status": "ACTIVE",
+  "branch": "feat/product-integration-first-use-20261219",
+  "base": "81450c0007b2fa3d8e3b75e31e726785f71953cd",
+  "act": "PRODUCT-INTEGRATION-FIRST-USE-GO-BUILD-20261219",
+  "scope_sha256": "6f7d24b52e714fde7780eac807568c3231c2507236ab8cd6aa91681e14908d9b",
+  "paths": [
+    "clients/mobile/ConnectedApp.tsx",
+    "clients/mobile/src/ui/mission/MissionActionHost.tsx",
+    "clients/mobile/src/ui/account/AccountPages.tsx",
+    "clients/mobile/src/ui/account/TrainingPreferencesScreen.tsx",
+    "clients/mobile/src/ui/plan/PlanV3FirstUseScreen.tsx",
+    "clients/mobile/src/sync/connectedApp.test.ts",
+    "clients/mobile/src/ui/mission/MissionActionHost.test.ts",
+    "clients/mobile/src/ui/account/trainingProfileOverview.test.ts",
+    "clients/mobile/src/ui/account/trainingPreferencesScreen.test.ts",
+    "clients/mobile/src/ui/plan/planV3FirstUse.test.ts",
+    "clients/mobile/src/ui/contract/FirstUseJourneyFixture.tsx",
+    "clients/mobile/src/ui/contract/fixtures.ts",
+    "clients/mobile/src/ui/contract/ContractFixture.tsx",
+    "clients/mobile/visual-contract/visual.spec.ts",
+    "tests/test_visual_contract_governance.py",
+    "clients/mobile/src/ui/plan/PlanV3JournalScreen.tsx",
+    "clients/mobile/src/ui/plan/planV3History.test.ts"
+  ],
+  "conditional_paths": [
+    "clients/mobile/visual-contract/baselines/manifest.json",
+    "clients/mobile/visual-contract/baselines/first-use-mission-first-use-360.png",
+    "clients/mobile/visual-contract/baselines/first-use-mission-first-use-480.png",
+    "clients/mobile/visual-contract/baselines/first-use-profile-readback-360.png",
+    "clients/mobile/visual-contract/baselines/first-use-profile-readback-480.png",
+    "clients/mobile/visual-contract/baselines/first-use-profile-insufficient-360.png",
+    "clients/mobile/visual-contract/baselines/first-use-profile-insufficient-480.png",
+    "clients/mobile/visual-contract/baselines/first-use-preparation-editing-360.png",
+    "clients/mobile/visual-contract/baselines/first-use-preparation-editing-480.png",
+    "clients/mobile/visual-contract/baselines/first-use-proposal-ready-360.png",
+    "clients/mobile/visual-contract/baselines/first-use-proposal-ready-480.png",
+    "clients/mobile/visual-contract/baselines/first-use-proposal-refused-360.png",
+    "clients/mobile/visual-contract/baselines/first-use-proposal-refused-480.png",
+    "clients/mobile/visual-contract/baselines/first-use-start-unknown-360.png",
+    "clients/mobile/visual-contract/baselines/first-use-start-unknown-480.png",
+    "clients/mobile/visual-contract/baselines/first-use-read-unavailable-360.png",
+    "clients/mobile/visual-contract/baselines/first-use-read-unavailable-480.png"
+  ],
+  "governance_paths": [
+    "openspec/changes/product-integration-first-use/proposal.md",
+    "openspec/changes/product-integration-first-use/design.md",
+    "openspec/changes/product-integration-first-use/tasks.md",
+    "openspec/changes/product-integration-first-use/BUILD_SCOPE.md",
+    "openspec/changes/product-integration-first-use/SOURCE_PINS.json",
+    "openspec/changes/product-integration-first-use/FILE_LEASES.json",
+    "openspec/changes/product-integration-first-use/AUTHORIZATION.md",
+    "openspec/changes/product-integration-first-use/SPRINT_REPORT.md",
+    "openspec/changes/product-integration-first-use/REVIEW.md",
+    "openspec/changes/product-integration-first-use/CLOSEOUT.md",
+    "openspec/changes/product-integration-first-use/specs/mobile/connected-first-use/spec.md",
+    "docs/superpowers/plans/2026-12-19-product-integration-first-use.md",
+    "docs/strategy/SPEC_REGISTRY.md",
+    "docs/strategy/AUREN_VISUAL_CONTRACT.md",
+    "openspec/specs/mobile/connected-first-use/spec.md"
+  ],
+  "read_only": [
+    "clients/mobile/src/api/firstUseV3.ts",
+    "clients/mobile/src/storage/planV3Journal.ts",
+    "clients/mobile/src/ui/plan/PlanV3Host.tsx"
+  ],
+  "shared_bench_transfer": {
+    "status": "NOMINATIVE_TRANSFER_RECORDED",
+    "path": "clients/mobile/src/ui/contract/ContractFixture.tsx",
+    "from": "active-set-v2",
+    "preserved_source_sha256": "2f05b042095487364175b852f8863d42b10dd64671b1c67e953282e0ee02929c",
+    "source_record_before": "4f50e9a65649cff5d173b4f2c99757b730016dfe789be887b594ca9add9397ec",
+    "source_record_after": "edd66b3fb3e242ecc72a64872db9f0fc11c270b58ef23c629a35aaf87157e968",
+    "authority": "PRODUCT-INTEGRATION-FIRST-USE-GO-BUILD-20261219"
+  },
+  "journal_readback_amendment": {
+    "act": "L1-JOURNAL-READBACK-GO-BUILD-20261220",
+    "operator_reply": "GO BUILD",
+    "scope": "two additional paths only",
+    "pins_before": {
+      "clients/mobile/src/ui/plan/PlanV3JournalScreen.tsx": "1b9d30e8794c42c33492933087cf55f87a302968dc501ac1f0549a5423634ca4",
+      "clients/mobile/src/ui/plan/planV3History.test.ts": "b19449ba14e95b201ac1fd12ba6b865be3e056c8a33a3e92302e5a7c55d46c22"
+    },
+    "old_g1a": "canonical Carnet archive preserves prior worktrees READ_ONLY; registry and source preserved without modification",
+    "lease_proof_sha256": "79018cccee1f1e31075356f65a4e5738819283d7f45c143eaba96c8232a588e2"
+  }
+}

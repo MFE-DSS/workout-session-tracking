@@ -584,3 +584,35 @@ Les76imageshistoriques restent byte-identiques ; lecontrôle de routeinconnue re
 | `experience-journal-360` | 360x844 | `64a4880fcd6cace607a057bfd368760b04daf48c2dd1c03966b1016f25de28da` |
 | `experience-journal-480` | 480x844 | `312593d90b2c3d6444459aa99a74e65cae3e3173040945d8fe92fd3dbb6f944d` |
 | `experience-next-360` | 360x844 | `32fec4ba2a0614408bf448d378240c72c68629ed6751a72b61858f3fa5608df9` |
+
+
+## CONNECTED-FIRST-USE-L1 - admission fonctionnelle scoped du20 décembre2026
+
+Les16 rendus normaux proposés le19 puis exposés sur le candidat corrigé du20 sont admis par l’opérateur après la formule explicite d’admission et sa réponse « ok go ». Acte `L1-FUNCTIONAL-PIXEL-ACCEPTANCE-20261220`, consigné dans AUTHORIZATION du change `product-integration-first-use`. Source17 `4e717f7d560b965461e689c01cbaf917e4476cd2d7b6954f450c4e1e8d1ed8b9`. Cette admission ne vaut pas approbation artistique générale AUREN/Carnet, personnalisation SCI générale, ni recette physique. Deux séances et sept contextes restent le périmètre L1.
+
+Génération officielle après l’acte dans l’image Playwright1.63.0-noble épinglée, linux/amd64; pixels360/480CSS ×844. Seuls16 nouveaux PNG et leurs métadonnées sont enregistrés;76V1+14Carnet byte-identiques, contrôle route inconnue conservé. Aucun Linux200 ni supplément Journal transformé en nouvelle référence. Le validateur ne crée aucune autorité.
+
+Parité de la première génération avec les candidats admis :15PNG byte-identiques; la bordure du second champ Editing480 varie sur16pixels, au plus1niveau RGB, aucun changement de géométrie/texte/valeur. Les16 comparaisons passent la tolérance couleur déjà en vigueur (threshold0.1,maxDiffPixels0); aucun seuil changé. Les empreintes ci-dessous attestent les octets effectivement générés, pas une identité binaire inventée avec le candidat.
+
+La génération officielle ciblée du contrat (16/16) a ensuite reproduit les16 octets PNG des candidats admis; les SHA du tableau correspondent à cette sortie finale. Le bruit initial reste archivé.
+
+Réserves : catégorie native large observée seulement; reflow/focus exhaustifs, VoiceOver/TalkBack, appareils physiques et compréhension sans assistance UNKNOWN. L’acceptation fonctionnelle ne vaut pas BUILD signé, installation, DATA, OPS, APK, OTA ou release.
+
+| ID | Pixels CSS | SHA-256 |
+|---|---|---|
+| `first-use-mission-first-use-360` | 360x844 | `af2c3b363e51b1a029e7e7cd2f1df62f00f3706a628f54f8a3bf4a7d2a10d7a0` |
+| `first-use-mission-first-use-480` | 480x844 | `b120fa73e6f0fe3c2d544aa337f2bd0d3c6159df7fa018c666519b13babd0089` |
+| `first-use-profile-readback-360` | 360x844 | `162f5d8c867ea260e598674902e7f92b6a730b34805545f720d8ffb1a4c84765` |
+| `first-use-profile-readback-480` | 480x844 | `03c5b9457c16a1da78942f3040ecf6563b0f093a468a74af623b720c56a7c3b3` |
+| `first-use-profile-insufficient-360` | 360x844 | `aceb431256c65c42ad337ea68c35bae17d96473a808d2a726ce050dd00bc41bc` |
+| `first-use-profile-insufficient-480` | 480x844 | `98d3f1330274a0d628377c1c704d247c6a3b2f4ca6e164d0cd21c544fad14752` |
+| `first-use-preparation-editing-360` | 360x844 | `450d17b96687165fcf716ae5c6c19cbb9dabadedbd34676941e16e259d7f9942` |
+| `first-use-preparation-editing-480` | 480x844 | `dbdf222f01bf624b205535934ca126a1d433ee0b33d639d95a1b81b2ebfb511c` |
+| `first-use-proposal-ready-360` | 360x844 | `014d6e9735d2b1ee96919f43b0cf5b75cfce602bcee2a744f411b13fd8ec8e28` |
+| `first-use-proposal-ready-480` | 480x844 | `c6cefe1e3e8495bbe1c903b6ec0be65522e3f28c9b87fc324bdb82c2f6863cb3` |
+| `first-use-proposal-refused-360` | 360x844 | `d7739ef9caed9db4aba193171fb04c6014ff894c31c7985e85e172deedb8d4fa` |
+| `first-use-proposal-refused-480` | 480x844 | `00e35eef774a37cb029a114206954c8de3ac2b3d7e8f3246cd36773dbf1b32c4` |
+| `first-use-start-unknown-360` | 360x844 | `8460da4f99f34667f2bc7712d1cfa8053530d8c1d64b8667666a3b84ee86d088` |
+| `first-use-start-unknown-480` | 480x844 | `143b2baebc8aedad929e656710530805b9cb478f084343b4a59cbdd0b9d4821f` |
+| `first-use-read-unavailable-360` | 360x844 | `e847169792a533612c288f89a10604e7de1626a86a2670b9fe4acb0b7e341248` |
+| `first-use-read-unavailable-480` | 480x844 | `73d55fc29238d924f31517ab6c648202042afb0232896bcfae75daea02a843bb` |
