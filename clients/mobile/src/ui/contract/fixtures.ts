@@ -894,3 +894,23 @@ export const EXPERIENCE_CANDIDATES = [
   'experience-entry-editing-360-200',
   'experience-journal-480-200',
 ] as const;
+
+/** L1 candidates: no approval or baseline is created by declaring an ID. */
+export const FIRST_USE_CANDIDATES = [
+  'first-use-mission-first-use-360',
+  'first-use-mission-first-use-480',
+  'first-use-profile-readback-360',
+  'first-use-profile-readback-480',
+  'first-use-profile-insufficient-360',
+  'first-use-profile-insufficient-480',
+  'first-use-preparation-editing-360',
+  'first-use-preparation-editing-480',
+  'first-use-proposal-ready-360',
+  'first-use-proposal-ready-480',
+  'first-use-proposal-refused-360',
+  'first-use-proposal-refused-480',
+  'first-use-start-unknown-360',
+  'first-use-start-unknown-480',
+  'first-use-read-unavailable-360',
+  'first-use-read-unavailable-480',
+] as const;

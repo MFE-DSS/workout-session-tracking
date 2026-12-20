@@ -1,14 +1,17 @@
 /** G1 approved first-use composition. All actions pass through the owned controller. */
-import React,{useState,useEffect,useRef} from 'react';
+import React,{useState,useEffect,useRef,useContext} from 'react';
 import {AccessibilityInfo,BackHandler,Keyboard,Text,View} from 'react-native';
 import type {FirstUseV3Controller} from '../../api/firstUseV3';
 import type {EvaluationV3,ContextV3} from '../../domain/planV3Types';
-import {AccountFrame,AccountField,AccountLink,AccountMessage} from '../account/AccountFrame';
-import {PrimaryAction} from '../components';
+import {AccountFrame,AccountField,AccountMessage} from '../account/AccountFrame';
 import {settingDescriptionV3} from './settingV3';
 import {runtimeNoticeV3} from './PlanV3Messages';
 import {PlanV3ObservedScreen} from './PlanV3ObservedScreen';
 import {type} from '../theme';
+import {declaredFact,type DeclarationsV3} from '../../api/blueprintV3';
+import {Action} from '../experience/Action';
+import {ExperienceScreen,FieldVisibilityContext} from '../experience/ExperienceScreen';
+import {palette,typography} from '../experience/tokens';
 import {CalibrationInstrument} from './calibrationInstrument';
 import {CalibrationEncounterInstrument} from './calibrationEncounterInstrument';
 import {CalibrationAction,CalibrationChoices,CalibrationLink} from './calibrationControls';
@@ -17,13 +20,23 @@ import {calibrationStage,calibrationObservationSection,resumableCalibrationDraft
 type Step='choose'|'entry'|'minimum'|'facts'|'context'|'pilot'|'proposal'|'ack'|'observed';
 const requiredLabels:Record<string,string>={objective:'Objectif',population_scope:'Cadre déclaré',sessions_per_week:'Séances par semaine',session_budgets_minutes:'Temps disponible',limitations:'Limitations déclarées'};
 const stageTitles:Record<string,string>={preparation:'Ta préparation',setting:'Ton réglage',familiar:'Ta familiarisation',trial:'Ton essai',decision:'Examiner l’essai'};
+function BudgetField(p:{index:1|2;value:string;onChange:(value:string)=>void;disabled:boolean}){
+ const field=useRef<React.ComponentRef<typeof View>>(null),register=useContext(FieldVisibilityContext);
+ return <View ref={field}><AccountField editable={!p.disabled} secureTextEntry={false} textContentType="none" autoComplete="off"
+  label={`Séance ${p.index} · minutes disponibles`} keyboardType="number-pad" value={p.value} onChangeText={p.onChange}
+  onFocus={()=>register(field.current)} onBlur={()=>register(null)} style={{backgroundColor:palette.paper,color:palette.onPaper,borderColor:palette.edge}}/></View>;
+}
 export function PlanV3FirstUseScreen(p:{controller:FirstUseV3Controller;onExit:()=>void;onPreferences:()=>void}){
+ const blueprint=(p.controller.state?.source.declarations as {blueprint?:Record<string,unknown>}|undefined)?.blueprint??{};
+ const budget=declaredFact(blueprint,'session_budgets_minutes');
+ const initialBudgets=budget?.state==='KNOWN'&&Array.isArray(budget.value)?budget.value:[];
  const c=p.controller,s=c.state,draft=s?.source.calibration_draft as CalibrationDraft|undefined,[draftRef,setDraftRef]=useState(()=>draft?.draft_ref??c.newCalibrationDraftRef()),[candidate,setCandidate]=useState<string|null>(draft?.candidate??null),[available,setAvailable]=useState<'AVAILABLE'|'UNAVAILABLE'|'UNKNOWN'>('UNKNOWN'),[concern,setConcern]=useState<'CLEAR'|'REPORTED'|'UNKNOWN'>('UNKNOWN'),[stopReason,setStopReason]=useState<string|null>(draft?.stopReason??null),[step,setCurrentStep]=useState<Step>('entry'),[pilotStage,setPilotStage]=useState<'preparation'|'setting'|'familiar'|'trial'|'observation'|'decision'>('preparation'),[adult,setAdult]=useState(false),[noLimit,setNoLimit]=useState(false),
- [budget1,setBudget1]=useState(''),[budget2,setBudget2]=useState(''),[place,setPlace]=useState(draft?.place??''),[device,setDevice]=useState(draft?.device??''),
+ [budget1,setBudget1]=useState(()=>typeof initialBudgets[0]==='number'?String(initialBudgets[0]):''),[budget2,setBudget2]=useState(()=>typeof initialBudgets[1]==='number'?String(initialBudgets[1]):''),[place,setPlace]=useState(draft?.place??''),[device,setDevice]=useState(draft?.device??''),
  [instruction,setInstruction]=useState(draft?.instruction??''),[setup,setSetup]=useState(draft?.setup??''),[load,setLoad]=useState(draft?.load??''),[observedLoad,setObservedLoad]=useState(draft?.observedLoad??''),[reps,setReps]=useState(draft?.reps??''),
  [expandedSlot,setExpandedSlot]=useState<string|null>(null),[notice,setNotice]=useState<string|null>(null),[trialAt,setTrialAt]=useState(draft?.trialAt??''),[trialDate,setTrialDate]=useState(draft?.trialDate??''),[trialTime,setTrialTime]=useState(draft?.trialTime??''),
  [entryDetails,setEntryDetails]=useState(false),[observationSection,setObservationSection]=useState<CalibrationDraft['observationSection']>(draft?.observationSection),[successful,setSuccessful]=useState<boolean|null|undefined>(draft?.successful==='UNSET'?undefined:draft?.successful),[completed,setCompleted]=useState<boolean|null>(draft?.completed??null),[quality,setQuality]=useState<string|null>(draft?.quality??null),[discomfort,setDiscomfort]=useState<string|null>(draft?.discomfort??null);
  const interaction=useRef(0);
+ const [reviewedEvaluation,setReviewedEvaluation]=useState<{ref:string;capabilities:FirstUseV3Controller['capabilities'];owner:number|undefined;sourceRevision:number|undefined}|null>(null);
  const setStep=(next:Step)=>{interaction.current+=1;setCurrentStep(next);};
  const captureInteraction=()=>({token:interaction.current,owner:c.state?.owner_id});
  const currentInteraction=(ticket:ReturnType<typeof captureInteraction>)=>c.active!==false&&interaction.current===ticket.token&&c.state?.owner_id===ticket.owner;
@@ -33,8 +46,19 @@ export function PlanV3FirstUseScreen(p:{controller:FirstUseV3Controller;onExit:(
   if(step==='pilot'&&pilotStage==='observation'&&confirmed?.draft_ref===draftRef&&confirmed?.committed_event_ref)setPilotStage('decision');
  },[s?.source.calibration_drafts,draftRef,pilotStage,step,c]);
  const run=(task:()=>Promise<unknown>)=>{setNotice(null);void task().catch(()=>setNotice('La réponse reste à vérifier. Tes faits sont conservés.'));};
- const action=(label:string,task:()=>Promise<unknown>,id?:string)=> <PrimaryAction label={label} busy={c.loading} testID={id} onPress={()=>run(task)}/>;
- const secondary=(label:string,fn:()=>void,id?:string)=> <AccountLink key={id??label} label={label} testID={id} disabled={c.loading} onPress={fn}/>;
+ const action=(label:string,task:()=>Promise<unknown>,id?:string)=> <Action kind="primary" label={label} busy={c.loading} testID={id} onPress={()=>run(task)}/>;
+ const secondary=(label:string,fn:()=>void,id?:string)=> <Action kind="navigation" key={id??label} label={label} testID={id} disabled={c.loading} onPress={fn}/>;
+ const reviewResult=async(task:()=>Promise<void>)=>{
+  const ticket=captureInteraction(),before=(c.state?.source.evaluation as EvaluationV3|undefined)?.evaluation_ref;
+  setReviewedEvaluation(null);await task();if(!currentInteraction(ticket))return false;
+  const result=c.state?.source.evaluation as EvaluationV3|undefined;
+  // Persisting other source fields is not a successful evaluation. Only a new
+  // semantic result identity observed through the existing handler is current
+  // here; unchanged/recovered results remain readable without a start affordance.
+  if(result?.evaluation_ref&&result.evaluation_ref!==before&&!c.notice&&!c.state?.source.pending)setReviewedEvaluation({ref:result.evaluation_ref,capabilities:c.capabilities,owner:c.state?.owner_id,sourceRevision:(c.state?.source.declarations as DeclarationsV3|undefined)?.source_revision});
+  return true;
+ };
+ const reviewProposal=async()=>{if(await reviewResult(()=>c.evaluate()))setStep('proposal');};
  const calibrationSurface=['entry','choose','minimum','context','pilot'].includes(step);
  const pendingCalibration=calibrationSurface&&Boolean(s?.source.pending);
  const compactAction=(label:string,task:()=>Promise<unknown>,id?:string,reason?:string)=><CalibrationAction label={label} busy={c.loading} disabled={Boolean(reason)} reason={reason} testID={id} onPress={()=>run(task)}/>;
@@ -58,7 +82,9 @@ export function PlanV3FirstUseScreen(p:{controller:FirstUseV3Controller;onExit:(
   {c.notice||notice?<><AccountMessage text={runtimeNoticeV3(notice??c.notice)!} alert/>{!s?.source.pending?localSecondary('Relire mes informations',()=>run(()=>c.load()),'plan-v3-read-sources'):null}</>:null}
   {calibrationSurface?<>{step!=='entry'&&step!=='pilot'?<CalibrationLink testID="calibration-entry-details" label="Détails" expanded={entryDetails} onPress={()=>setEntryDetails(!entryDetails)}/>:null}{step!=='pilot'&&entryDetails?management:null}</>:s?.source.pending?<>{secondary('Mes préférences',p.onPreferences)}{secondary('Voir Aujourd’hui',p.onExit)}</>:management}
   {calibrationSurface&&step!=='pilot'&&!pendingCalibration&&c.capabilities?.controlled_test_available&&!['submitted','unknown'].includes(s?.intent?.state??'')?<CalibrationHelp controller={c} candidate={step==='entry'?null:candidate} stage="identify" scopeKey={step}/>:null}</>;
- const frame=(title:string,children:React.ReactNode)=><AccountFrame key={`${step}:${pilotStage}:${observationSection??''}`} title={title} onBack={()=>{if(!onBack())p.onExit();}} footer={footer}>{children}</AccountFrame>;
+ const frame=(title:string,children:React.ReactNode)=>['entry','facts','proposal','ack'].includes(step)
+  ?<ExperienceScreen key={step} title={title} leading={<Action kind="navigation" label="Retour" onPress={()=>{if(!onBack())p.onExit();}}/>} footer={footer}>{children}</ExperienceScreen>
+  :<AccountFrame key={`${step}:${pilotStage}:${observationSection??''}`} title={title} onBack={()=>{if(!onBack())p.onExit();}} footer={footer}>{children}</AccountFrame>;
  if(s?.intent&&['submitted','unknown'].includes(s.intent.state))return frame('Démarrage à vérifier',<>
   <AccountMessage text="La création de ta séance n’a pas encore été confirmée."/>
   {action('Vérifier la même demande',()=>c.reconcileStart(),'plan-v3-reconcile')}
@@ -133,12 +159,12 @@ export function PlanV3FirstUseScreen(p:{controller:FirstUseV3Controller;onExit:(
  </CalibrationInstrument>);
  if(step==='facts')return frame('Ton temps disponible',<>
   <AccountMessage text="Ce premier périmètre propose deux séances par semaine pour l’hypertrophie. Tu peux modifier tes préférences plus tard."/>
-  <AccountField editable={!c.loading} secureTextEntry={false} textContentType="none" autoComplete="off" label="Séance 1 · minutes disponibles" keyboardType="number-pad" value={budget1} onChangeText={setBudget1}/>
-  <AccountField editable={!c.loading} secureTextEntry={false} textContentType="none" autoComplete="off" label="Séance 2 · minutes disponibles" keyboardType="number-pad" value={budget2} onChangeText={setBudget2}/>
+  <BudgetField index={1} value={budget1} onChange={setBudget1} disabled={c.loading}/>
+  <BudgetField index={2} value={budget2} onChange={setBudget2} disabled={c.loading}/>
   {Number.isSafeInteger(Number(budget1))&&Number(budget1)>0&&Number.isSafeInteger(Number(budget2))&&Number(budget2)>0?action('Confirmer cet objectif et ces disponibilités',async()=>{
    const saved=await c.saveDeclarations({objective:{state:'KNOWN',value:'HYPERTROPHY'},sessions_per_week:{state:'KNOWN',value:2},session_budgets_minutes:{state:'KNOWN',value:[Number(budget1),Number(budget2)]}});
-   if(saved){await c.evaluate();setStep('proposal');}
-  }):null}
+   if(saved)await reviewProposal();
+  },'plan-v3-confirm-facts'):null}
  </>);
  if(step==='pilot'){
   const form:CalibrationDraft={draft_ref:draftRef,encounter_ref:typeof s?.source.encounter_ref==='string'?s.source.encounter_ref:null,stage:pilotStage,candidate,place,device,instruction,setup,load,observedLoad,reps,completed,successful:successful===undefined?'UNSET':successful,quality,discomfort,stopReason,trialAt,trialDate,trialTime,observationSection};
@@ -153,15 +179,19 @@ export function PlanV3FirstUseScreen(p:{controller:FirstUseV3Controller;onExit:(
    }} management={management} onPreparation={async()=>{const ticket=captureInteraction();await c.load();if(currentInteraction(ticket))setStep('choose');}} onPause={async()=>{const ticket=captureInteraction();await c.pause();if(currentInteraction(ticket))setStep('entry');}} onNotice={setNotice}/>);
  }
  const evaluation=s?.source.evaluation as EvaluationV3|undefined,r=evaluation?.recommendation;
+ const currentProposal=Boolean(reviewedEvaluation&&evaluation?.evaluation_ref===reviewedEvaluation.ref&&c.capabilities===reviewedEvaluation.capabilities&&s?.owner_id===reviewedEvaluation.owner&&(s?.source.declarations as DeclarationsV3|undefined)?.source_revision===reviewedEvaluation.sourceRevision&&!s?.source.pending&&!c.notice);
  if(step==='proposal'||step==='ack'){
   return frame(step==='ack'?'Ton temps, ton choix':'Ton premier plan',<>
+   {r&&!currentProposal?<Text testID="plan-v3-stale-proposal" style={typography.body}>Proposition conservée · son état actuel reste à vérifier. Aucun démarrage depuis cette lecture précédente.</Text>:null}
    {!r?<AccountMessage text="La proposition reste à vérifier."/>:r.scientific_readiness!=='SCIENTIFICALLY_READY'?<>
     <AccountMessage text="Ton premier plan n’est pas encore disponible dans ce périmètre."/>
     {r.assessment.missing_fields.map(field=><Text key={field} style={type.body}>{requiredLabels[field]??'Information à vérifier'}</Text>)}
     <AccountMessage text="Le plan demande sept réalisations actuellement qualifiées. Chaque rencontre conserve ses propres conditions ; aucune observation manquante n’est inventée."/>
     {secondary('Compléter les informations',()=>setStep('facts'))}
+    {secondary('Préparer les mouvements',()=>setStep('choose'))}
    </>:<>
     <AccountMessage text="La durée totale n’est pas établie. Ton temps disponible n’est pas une estimation de la séance."/>
+    <Text style={typography.label}>Le programme prévoit deux séances. Ce parcours présente la première ; il ne démarre pas la suivante.</Text>
     {step==='proposal'?r.candidate_plan?.sessions.slice(0,1).map((session,index)=><View key={session.session_id} style={{gap:8}}>
      <Text style={type.bodyStrong}>Séance {index+1} · {session.duration.budget_minutes} min disponibles</Text>
      {session.slots.map(slot=>{if(slot.prescription.mode!=='OBSERVED_SETTING')return <AccountMessage key={slot.slot_id} text="Cette prescription demande un consommateur distinct. Aucun démarrage depuis ce détail."/>;const key=session.session_id+':'+slot.slot_id,prescription=slot.prescription,dose=prescription.dose,context=prescription.context;
@@ -174,23 +204,25 @@ export function PlanV3FirstUseScreen(p:{controller:FirstUseV3Controller;onExit:(
       </View>;
      })}
     </View>):<AccountMessage text="La séance peut dépasser mon temps disponible. Je peux m’arrêter ; je ne compresse pas les repos pour la terminer."/>}
-    {r.start_permission==='REQUIRES_TIME_ACK'?(step==='ack'?action('Je reconnais cette incertitude pour ce plan',()=>c.acknowledgeTime(),'plan-v3-time-ack'):secondary('Lire et reconnaître l’incertitude',()=>setStep('ack'))):null}
-    {r.start_permission==='ELIGIBLE'?action(s?.intent?.state==='denied'||s?.intent?.state==='cancelled'?'Faire une nouvelle demande':'Commencer',()=>c.start(),'plan-v3-start'):null}
+    {currentProposal&&r.start_permission==='REQUIRES_TIME_ACK'?(step==='ack'?action('Je reconnais cette incertitude pour ce plan',()=>reviewResult(()=>c.acknowledgeTime()),'plan-v3-time-ack'):secondary('Lire et reconnaître l’incertitude',()=>setStep('ack'))):null}
+    {currentProposal&&r.start_permission==='ELIGIBLE'?action(s?.intent?.state==='denied'||s?.intent?.state==='cancelled'?'Faire une nouvelle demande':'Commencer',()=>c.start(),'plan-v3-start'):null}
    </>}
-   {secondary('Vérifier la proposition',()=>run(()=>c.evaluate()))}
+   {secondary('Vérifier la proposition',()=>run(reviewProposal),'plan-v3-review-proposal')}
   </>);
  }
- return frame('Ton calibrage',<>
-  <AccountMessage text="Une rencontre à la fois."/>
+ return frame('Préparer ton entraînement',<>
+  <Text testID="plan-v3-scope" style={typography.body}>Deux séances par semaine, sept contextes de mouvement. Chaque réglage doit être qualifié ; ce n’est pas une personnalisation générale.</Text>
+  <Action kind="navigation" label="Mes informations et mon temps disponible" testID="plan-v3-prepare-facts" disabled={c.loading} onPress={()=>setStep('facts')}/>
   {s?.source.encounter_ref?<>
    <Text style={type.bodyStrong}>{currentName}</Text>
    <Text style={type.small}>{(c.encounter?.progress.observed_attempt_count??0)>0||c.encounter?.progress.observation_refs?.length?'Observations conservées':'Rencontre conservée'}</Text>
    {compactAction('Reprendre',resumeCalibration,'plan-v3-resume-calibration')}
    {compactSecondary('Choisir un mouvement',()=>setStep('choose'),'plan-v3-first-calibration')}
   </>:compactAction('Commencer le calibrage',async()=>setStep('choose'),'plan-v3-first-calibration')}
+  <Action kind="navigation" testID="plan-v3-review-proposal" label="Voir ma proposition ou ce qui manque" disabled={c.loading} onPress={()=>run(reviewProposal)}/>
   <CalibrationLink testID="calibration-entry-details" label="Détails" expanded={entryDetails} onPress={()=>setEntryDetails(!entryDetails)}/>
   {entryDetails?<>
-   {compactSecondary('Vérifier les réglages qualifiés · voir mon plan',()=>run(async()=>{await c.evaluate();setStep('proposal');}),'plan-v3-open-proposal')}
+   {compactSecondary('Vérifier les réglages qualifiés · voir mon plan',()=>run(reviewProposal),'plan-v3-open-proposal')}
    {compactSecondary('Ajouter un réglage déjà observé',()=>setStep('observed'))}
    {compactSecondary('Compléter mes disponibilités',()=>setStep('facts'))}
   </>:null}

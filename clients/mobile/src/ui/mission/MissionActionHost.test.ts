@@ -81,3 +81,20 @@ test('rapid verification presses share the existing single flight',async()=>{
 });
 
 test('muscle exploration opens independently without a start or verification',async()=>{const open=jest.fn(),action=jest.fn(),verify=jest.fn();await act(async()=>root.render(React.createElement(MissionActionHost,{...props(confirmed(firstUse())),onMuscleWork:open,onAction:action,onVerify:verify} as any)));await press('mission-work-open');expect(open).toHaveBeenCalledTimes(1);expect(action).not.toHaveBeenCalled();expect(verify).not.toHaveBeenCalled();});
+
+test('first preparation names its explicit action while the title cannot start anything',async()=>{
+ const p=props(confirmed(firstUse()));p.onAction=jest.fn();
+ await act(async()=>root.render(React.createElement(MissionActionHost,p)));
+ expect(byId('mission-action-primary').accessibilityLabel).toBe('Préparer mon entraînement');
+ expect(root.container.queryAll((n:any)=>n.props.children==='Première séance'&&typeof n.props.onClick==='function')).toHaveLength(0);
+ expect(p.onAction).not.toHaveBeenCalled();
+ await press('mission-action-primary');expect(p.onAction).toHaveBeenCalledTimes(1);expect(p.onAction).toHaveBeenCalledWith(firstUse());
+});
+
+test('muscle memory explains its destination and retains its own focus return target',async()=>{
+ const open=jest.fn(),p={...props(confirmed(firstUse())),onMuscleWork:open};
+ await act(async()=>root.render(React.createElement(MissionActionHost,p)));
+ expect(byId('mission-work-open').accessibilityLabel).toBe('Voir mes séries par muscle');
+ expect(root.container.queryAll((n:any)=>n.props.testID==='mission-work-destination')).toHaveLength(1);
+ await press('mission-work-open');expect(open).toHaveBeenCalledTimes(1);
+});

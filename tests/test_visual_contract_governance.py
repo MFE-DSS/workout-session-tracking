@@ -109,17 +109,20 @@ def test_every_baseline_png_is_in_the_manifest_with_its_exact_hash():
 def test_every_baseline_records_its_approval():
     _manifest_ids()
     carnet = _admitted_carnet_ids()
+    first_use = _admitted_first_use_ids()
     for b in MANIFEST["baselines"]:
         assert b["approved_by"].startswith("operator"), b["id"]
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", b["approved_on"]), b["id"]
         if b["id"] in carnet:
             assert b["visual_id"] == "CARNET-R2", b["id"]
+        elif b['id'] in first_use:
+            assert b['visual_id'] == 'CONNECTED-FIRST-USE-L1', b['id']
         else:
             assert b["visual_id"] in LOCKED_IDS, b["id"]
 
 
 def test_fixtures_and_baselines_are_the_same_set():
-    ids = _fixture_ids() | _admitted_carnet_ids()
+    ids = _fixture_ids() | _admitted_carnet_ids() | _admitted_first_use_ids()
     assert ids, "no fixture parsed from fixtures.ts"
     assert ids == _manifest_ids()
     assert all(b["file"] == f"{b['id']}.png" for b in MANIFEST["baselines"])
@@ -296,3 +299,189 @@ def test_carnet_cannot_be_admitted_with_incomplete_or_divergent_metadata(monkeyp
     with pytest.raises(AssertionError):
         test_every_baseline_records_its_approval()
         test_fixtures_and_baselines_are_the_same_set()
+
+# L1: this validates receipt consistency, never the PO decision itself.
+def _first_use_test_manifest():
+    value = json.loads(json.dumps(MANIFEST))
+    value["baselines"] = [r for r in value["baselines"] if not r["id"].startswith("first-use-")]
+    for state in (
+        "mission-first-use",
+        "profile-readback",
+        "profile-insufficient",
+        "preparation-editing",
+        "proposal-ready",
+        "proposal-refused",
+        "start-unknown",
+        "read-unavailable",
+    ):
+        for width in (360, 480):
+            identity = f"first-use-{state}-{width}"
+            value["baselines"].append(
+                {
+                    "id": identity,
+                    "file": identity + ".png",
+                    "visual_id": "CONNECTED-FIRST-USE-L1",
+                    "width": width,
+                    "height": 844,
+                    "pixels": f"{width}x844",
+                    "sha256": "a" * 64,
+                    "approved_by": "operator synthetic test only",
+                    "approved_on": "2026-12-19",
+                    "authority": "COUNTERFACTUAL_TEST_NOT_A_PO_DECISION",
+                }
+            )
+    return value
+
+
+def test_first_use_closed_family_is_structurally_admitted_only_as_a_complete_lot(monkeypatch):
+    monkeypatch.setitem(globals(), "MANIFEST", _first_use_test_manifest())
+    assert len(_admitted_first_use_ids()) == 16
+    test_fixtures_and_baselines_are_the_same_set()
+    test_every_baseline_records_its_approval()
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "missing",
+        "duplicate",
+        "unknown",
+        "linux200",
+        "authority",
+        "approver",
+        "date",
+        "digest",
+        "dimensions",
+        "renderer",
+    ],
+)
+def test_first_use_refuses_incomplete_or_unapproved_reference_metadata(monkeypatch, bad):
+    value = _first_use_test_manifest()
+    row = value["baselines"][-1]
+    if bad == "missing":
+        value["baselines"].pop()
+    elif bad == "duplicate":
+        value["baselines"].append(dict(row))
+    elif bad == "unknown":
+        row["id"] = "first-use-foreign-480"
+    elif bad == "linux200":
+        row["id"] = "first-use-preparation-editing-480-200"
+    elif bad == "authority":
+        row["authority"] = ""
+    elif bad == "approver":
+        row["approved_by"] = "automatic validator"
+    elif bad == "date":
+        row["approved_on"] = "2026-02-30"
+    elif bad == "digest":
+        row["sha256"] = "not-a-digest"
+    elif bad == "dimensions":
+        row["height"] = 1688
+    elif bad == "renderer":
+        value["renderer"]["image"] = "unattested:latest"
+    monkeypatch.setitem(globals(), "MANIFEST", value)
+    with pytest.raises(AssertionError):
+        _admitted_first_use_ids()
+
+
+def test_first_use_without_real_approval_does_not_create_any_baseline(monkeypatch):
+    before = set(BASELINES.glob("first-use-*.png"))
+    value = json.loads(json.dumps(MANIFEST))
+    value["baselines"] = [r for r in value["baselines"] if not r["id"].startswith("first-use-")]
+    monkeypatch.setitem(globals(), "MANIFEST", value)
+    assert _admitted_first_use_ids() == set()
+    assert set(BASELINES.glob("first-use-*.png")) == before
+
+
+def test_first_use_fixture_data_matches_the_pinned_canonical_producer_examples():
+    fixture = (MOBILE / "src/ui/contract/FirstUseJourneyFixture.tsx").read_text()
+    block = re.search(r"export const FIRST_USE_DATA = (\{.*?\}) as const;", fixture, re.S)
+    assert block, "First-use data must be auditable independently of the view"
+    actual = json.loads(block.group(1))
+    source = ROOT / "docs/science/sci-p02-initial-policy/stage2-v3/producer-fixtures.v3.json"
+    rows = json.loads(source.read_text())
+    assert actual == {
+        "blueprint": rows[0]["request"]["blueprint"],
+        "insufficient_blueprint": rows[2]["request"]["blueprint"],
+        "ready": rows[0]["response"],
+        "refused": rows[2]["response"],
+    }
+    assert hashlib.sha256(source.read_bytes()).hexdigest() in fixture
+
+
+FIRST_USE_NORMAL_IDS = frozenset(
+    {
+        "first-use-mission-first-use-360",
+        "first-use-mission-first-use-480",
+        "first-use-profile-readback-360",
+        "first-use-profile-readback-480",
+        "first-use-profile-insufficient-360",
+        "first-use-profile-insufficient-480",
+        "first-use-preparation-editing-360",
+        "first-use-preparation-editing-480",
+        "first-use-proposal-ready-360",
+        "first-use-proposal-ready-480",
+        "first-use-proposal-refused-360",
+        "first-use-proposal-refused-480",
+        "first-use-start-unknown-360",
+        "first-use-start-unknown-480",
+        "first-use-read-unavailable-360",
+        "first-use-read-unavailable-480",
+    }
+)
+
+
+def _declared_first_use_ids(source: str, name: str) -> set[str]:
+    block = re.search(rf"\b{name}\s*=\s*\[(.*?)\]\s+as const", source, re.S)
+    assert block, f"{name} missing"
+    values = re.findall(r"['\"](first-use-[a-z0-9-]+)['\"]", block.group(1))
+    assert len(values) == len(set(values)) == 16, "first-use identity duplicated or uncovered"
+    return set(values)
+
+
+def _admitted_first_use_ids() -> set[str]:
+    """Receipt shape only; explicit PO authority must still be independently recorded."""
+    _manifest_ids()
+    assert _declared_first_use_ids(FIXTURES_TS, "FIRST_USE_CANDIDATES") == FIRST_USE_NORMAL_IDS
+    assert (
+        _declared_first_use_ids((GATE / "visual.spec.ts").read_text(), "FIRST_USE_IDS")
+        == FIRST_USE_NORMAL_IDS
+    )
+    rows = [
+        r
+        for r in MANIFEST["baselines"]
+        if r["id"].startswith("first-use-") or r.get("visual_id") == "CONNECTED-FIRST-USE-L1"
+    ]
+    if not rows:
+        return set()
+    assert {r["id"] for r in rows} == FIRST_USE_NORMAL_IDS, (
+        "first-use admission requires the exact complete normal lot"
+    )
+    assert (
+        MANIFEST["renderer"]["image"] == IMAGE and MANIFEST["renderer"]["platform"] == "linux/amd64"
+    )
+    assert (
+        MANIFEST["renderer"]["playwright"] == "1.63.0"
+        and MANIFEST["renderer"]["screenshot_scale"] == "css"
+    )
+    for row in rows:
+        identity = row["id"]
+        width = int(identity[-3:])
+        assert row.get("visual_id") == "CONNECTED-FIRST-USE-L1"
+        assert row.get("file") == identity + ".png"
+        assert type(row.get("width")) is int and row["width"] == width
+        assert (
+            type(row.get("height")) is int
+            and row["height"] == 844
+            and row.get("pixels") == f"{width}x844"
+        )
+        assert isinstance(row.get("authority"), str) and row["authority"].strip()
+        assert isinstance(row.get("approved_by"), str) and re.match(
+            r"^operator(?:\s|$)", row["approved_by"]
+        )
+        assert isinstance(row.get("approved_on"), str)
+        try:
+            assert date.fromisoformat(row["approved_on"]).isoformat() == row["approved_on"]
+        except ValueError as error:
+            raise AssertionError("invalid first-use approval date") from error
+        assert isinstance(row.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
+    return FIRST_USE_NORMAL_IDS

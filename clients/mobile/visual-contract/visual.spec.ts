@@ -30,7 +30,7 @@ import type { Page } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { EXPERIENCE_CANDIDATES } from '../src/ui/contract/fixtures';
+import { EXPERIENCE_CANDIDATES,FIRST_USE_CANDIDATES } from '../src/ui/contract/fixtures';
 
 const CARNET_IDS = [
   'experience-programmes-resume-360', 'experience-programmes-resume-480',
@@ -186,3 +186,108 @@ for (const id of CARNET_IDS) {
     await expect(fixture).toHaveScreenshot(`${id}.png`, { scale: 'css' });
   });
 }
+
+// L1 closed family. Declaration does not mean PO admission.
+const FIRST_USE_IDS = [
+  'first-use-mission-first-use-360',
+  'first-use-mission-first-use-480',
+  'first-use-profile-readback-360',
+  'first-use-profile-readback-480',
+  'first-use-profile-insufficient-360',
+  'first-use-profile-insufficient-480',
+  'first-use-preparation-editing-360',
+  'first-use-preparation-editing-480',
+  'first-use-proposal-ready-360',
+  'first-use-proposal-ready-480',
+  'first-use-proposal-refused-360',
+  'first-use-proposal-refused-480',
+  'first-use-start-unknown-360',
+  'first-use-start-unknown-480',
+  'first-use-read-unavailable-360',
+  'first-use-read-unavailable-480',
+] as const;
+
+function requireFirstUseCoverage(actual:readonly string[]):void{
+ if(new Set(actual).size!==actual.length||actual.length!==FIRST_USE_IDS.length||actual.some(id=>!FIRST_USE_IDS.includes(id as typeof FIRST_USE_IDS[number])))throw Error('FIRST_USE_COVERAGE');
+}
+function requireFirstUseBaseline(id:string,manifest:any,directory:string):void{
+ requireFirstUseCoverage(FIRST_USE_CANDIDATES);
+ if(!FIRST_USE_IDS.includes(id as typeof FIRST_USE_IDS[number]))throw Error('FIRST_USE_UNKNOWN_REFERENCE');
+ const rows=manifest?.baselines?.filter((r:any)=>r.id===id)??[],row=rows[0];
+ const normal=manifest?.baselines?.filter((r:any)=>r.id?.startsWith('first-use-')||r.visual_id==='CONNECTED-FIRST-USE-L1')??[];
+ if(normal.length!==16||new Set(normal.map((r:any)=>r.id)).size!==16||normal.some((r:any)=>!FIRST_USE_IDS.includes(r.id)))throw Error('FIRST_USE_NOT_ACCEPTED');
+ const date=typeof row?.approved_on==='string'?new Date(row.approved_on+'T00:00:00Z'):null;
+ if(rows.length!==1||typeof row.approved_by!=='string'||!/^operator(?:\s|$)/.test(row.approved_by)||typeof row.authority!=='string'||!row.authority.trim()||!date||!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==row.approved_on)throw Error('FIRST_USE_NOT_ACCEPTED');
+ if(manifest.renderer?.image!==CARNET_RENDERER||manifest.renderer.platform!=='linux/amd64'||manifest.renderer.playwright!=='1.63.0'||manifest.renderer.screenshot_scale!=='css')throw Error('FIRST_USE_RENDERER_NOT_ATTESTED');
+ const width=Number(id.slice(-3));
+ if(row.file!==id+'.png'||row.visual_id!=='CONNECTED-FIRST-USE-L1'||row.width!==width||row.height!==844||row.pixels!==`${width}x844`)throw Error('FIRST_USE_IDENTITY_MISMATCH');
+ const file=path.join(directory,id+'.png');if(!fs.existsSync(file))throw Error('FIRST_USE_BASELINE_MISSING');
+ const bytes=fs.readFileSync(file);
+ if(!/^[a-f0-9]{64}$/.test(row.sha256)||createHash('sha256').update(bytes).digest('hex')!==row.sha256)throw Error('FIRST_USE_DIGEST_MISMATCH');
+ if(bytes.length<24||bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||bytes.toString('ascii',12,16)!=='IHDR'||bytes.readUInt32BE(16)!==width||bytes.readUInt32BE(20)!==844)throw Error('FIRST_USE_DIMENSIONS_MISMATCH');
+}
+async function prepareFirstUse(page:Page,id:string):Promise<void>{
+ if(id.includes('profile-readback'))await page.getByTestId('settings-preparation').click();
+ else if(id.includes('preparation-editing')){
+  await page.getByTestId('plan-v3-prepare-facts').click();
+  const first=page.getByLabel('Séance 1 · minutes disponibles',{exact:true}),second=page.getByLabel('Séance 2 · minutes disponibles',{exact:true});
+  await first.fill('60');await second.fill('45');await first.focus();
+  if(await first.inputValue()!=='60'||await second.inputValue()!=='45'||!await first.evaluate(e=>e===document.activeElement))throw Error('FIRST_USE_EDITING_NOT_PREPARED');
+ }else if(id.includes('proposal-ready')||id.includes('proposal-refused'))await page.getByTestId('plan-v3-review-proposal').click();
+}
+test('L1 guard rejects an uncovered or duplicate consumer',()=>{
+ expect(()=>requireFirstUseCoverage([...FIRST_USE_CANDIDATES,'first-use-uncovered-360'])).toThrow(/FIRST_USE_COVERAGE/);
+ expect(()=>requireFirstUseCoverage([...FIRST_USE_CANDIDATES.slice(1),FIRST_USE_CANDIDATES[1]])).toThrow(/FIRST_USE_COVERAGE/);
+});
+test('L1 guard rejects an absent admission and a fabricated Linux200 identity',()=>{
+ expect(()=>requireFirstUseBaseline(FIRST_USE_IDS[0],{baselines:[]},BASELINES)).toThrow(/FIRST_USE_NOT_ACCEPTED/);
+ expect(()=>requireFirstUseBaseline('first-use-preparation-editing-360-200',{},BASELINES)).toThrow(/FIRST_USE_UNKNOWN_REFERENCE/);
+});
+test('L1 guard rejects an unprepared editing scenario',async({page})=>{
+ await page.goto('/?fixture=first-use-preparation-editing-360');
+ await expect(page.getByTestId('first-use-fixture')).toBeVisible();
+ await expect(page.getByLabel('Séance 1 · minutes disponibles',{exact:true})).toHaveCount(0);
+});
+for(const id of FIRST_USE_IDS){
+ test(`CONNECTED-FIRST-USE-L1: ${id}`,async({page})=>{
+  requireFirstUseBaseline(id,JSON.parse(fs.readFileSync(path.join(BASELINES,'manifest.json'),'utf8')),BASELINES);
+  await page.setViewportSize({width:Number(id.slice(-3)),height:844});
+  await page.goto('/?fixture='+id);await expect(page.getByTestId('first-use-fixture')).toBeVisible();await page.evaluate(()=>document.fonts.ready);
+  await prepareFirstUse(page,id);
+  await expect(page.getByTestId('first-use-fixture')).toHaveScreenshot(id+'.png');
+ });
+}
+
+test('L1 real preferences form is reachable and distinguishes confirmed from unknown save',async({page})=>{
+ for(const state of ['profile-readback','profile-insufficient']){
+  await page.goto('/?fixture=first-use-'+state+'-360');
+  if(state==='profile-readback')await page.getByTestId('settings-preparation').click();
+  await page.getByTestId('preparation-preferences').click();
+  await expect(page.getByTestId('preferences-frequency-3')).toBeVisible();
+  await page.getByTestId('preferences-frequency-3').click();
+  await page.getByTestId('preferences-next').click();
+  await expect(page.getByTestId('preferences-save')).toBeVisible();
+  await page.getByTestId('preferences-save').click();
+  if(state==='profile-readback'){
+   await expect(page.getByTestId('preferences-done')).toBeVisible();
+   await page.getByTestId('preferences-done').click();
+   await expect(page.getByTestId('preparation-field-objective')).toBeVisible();
+  }else{
+   await expect(page.getByTestId('preferences-reload')).toBeVisible();
+   await expect(page.getByText('Enregistrement à vérifier. Relis les valeurs actuelles sur AUREN avant une nouvelle tentative.')).toBeVisible();
+   await expect(page.getByTestId('preferences-save')).toHaveCount(0);
+  }
+ }
+});
+
+test('L1 Journal supplementary control separates ACK from actual readback without a new baseline',async({page})=>{
+ await page.goto('/?fixture=first-use-profile-readback-360&journal-proof=acked');
+ await expect(page.getByTestId('first-use-fixture')).toBeVisible();
+ await expect(page.getByTestId('experience-receipt-acked')).toHaveCount(1);
+ await expect(page.getByTestId('experience-receipt-server')).toHaveCount(0);
+ await page.getByLabel('Synchroniser et relire',{exact:true}).click();
+ await expect(page.getByTestId('experience-receipt-server')).toHaveCount(1);
+ await expect(page.getByText('Réalisation serveur confirmée',{exact:true})).toBeVisible();
+ await page.getByTestId('experience-fact-sources').first().click();
+ await expect(page.getByText(/visual-journal-one-op-not-executed/)).toBeVisible();
+});

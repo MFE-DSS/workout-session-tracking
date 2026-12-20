@@ -100,3 +100,88 @@ test('an actual attempt requires an actual setting; a selected value is never si
  expect(reported[0].event.setting.value).toBe(18);
  await act(async()=>root.unmount());
 });
+
+function l1PreparationController(){
+ const rows=JSON.parse(readFileSync(resolve(__dirname,'../../../../../docs/science/sci-p02-initial-policy/stage2-v3/producer-fixtures.v3.json'),'utf8'));
+ return {saveCalibrationDraft:async()=>{},calibrationDraft:()=>null,newCalibrationDraftRef:()=> 'draft-l1',loading:false,notice:null,
+  state:{owner_id:7,source:{declarations:{source_revision:3,blueprint:structuredClone(rows[0].request.blueprint)}},intent:null},
+  capabilities:{controlled_test_available:true,supported_realizations:[]},saveDeclarations:jest.fn(async()=>true),evaluate:jest.fn(async()=>{}),load:jest.fn(async()=>{})} as any;
+}
+const l1Press=async(root:ReturnType<typeof createRoot>,id:string)=>{const n=root.container.queryAll(n=>n.props.testID===id)[0];expect(n).toBeDefined();await act(async()=>n.props.onClick({nativeEvent:{},stopPropagation(){}}));};
+
+test('L1 preparation exposes declarations and explicit scope before calibrating or evaluating',async()=>{
+ const root=createRoot(),c=l1PreparationController();
+ await act(async()=>root.render(React.createElement(PlanV3FirstUseScreen,{controller:c,onExit(){},onPreferences(){}})));
+ expect(root.container.queryAll(n=>n.props.testID==='plan-v3-prepare-facts')).toHaveLength(1);
+ expect(root.container.queryAll(n=>n.props.testID==='plan-v3-scope')).toHaveLength(1);
+ expect(c.saveDeclarations).not.toHaveBeenCalled();expect(c.evaluate).not.toHaveBeenCalled();
+ await l1Press(root,'plan-v3-prepare-facts');
+ const fields=root.container.queryAll(n=>typeof n.props.onChangeText==='function');expect(fields).toHaveLength(2);
+ expect(fields[0].props.value).toBe(String(c.state.source.declarations.blueprint.session_budgets_minutes.value[0]));
+ expect(fields[1].props.value).toBe(String(c.state.source.declarations.blueprint.session_budgets_minutes.value[1]));
+ await act(async()=>root.unmount());
+});
+
+test('L1 explicit budget confirmation keeps the canonical declaration patch and does not start a session',async()=>{
+ const root=createRoot(),c=l1PreparationController();c.start=jest.fn();
+ await act(async()=>root.render(React.createElement(PlanV3FirstUseScreen,{controller:c,onExit(){},onPreferences(){}})));
+ await l1Press(root,'plan-v3-prepare-facts');
+ const fields=root.container.queryAll(n=>typeof n.props.onChangeText==='function');
+ await act(async()=>fields[0].props.onChangeText('60'));await act(async()=>fields[1].props.onChangeText('45'));
+ const after=root.container.queryAll(n=>typeof n.props.onChangeText==='function');expect(after[0]).toBe(fields[0]);
+ await l1Press(root,'plan-v3-confirm-facts');
+ expect(c.saveDeclarations).toHaveBeenCalledWith({objective:{state:'KNOWN',value:'HYPERTROPHY'},sessions_per_week:{state:'KNOWN',value:2},session_budgets_minutes:{state:'KNOWN',value:[60,45]}});
+ expect(c.evaluate).toHaveBeenCalledTimes(1);expect(c.start).not.toHaveBeenCalled();
+ await act(async()=>root.unmount());
+});
+
+test('L1 unavailable evaluation cannot reuse a previous eligible proposal as its current view',async()=>{
+ const root=createRoot(),c=l1PreparationController();
+ const rows=JSON.parse(readFileSync(resolve(__dirname,'../../../../../docs/science/sci-p02-initial-policy/stage2-v3/producer-fixtures.v3.json'),'utf8'));
+ c.state.source.evaluation={recommendation:rows.find((r:any)=>r.response.scientific_readiness==='SCIENTIFICALLY_READY').response};
+ c.evaluate=jest.fn(async()=>{c.notice='Lecture de la proposition indisponible';});
+ await act(async()=>root.render(React.createElement(PlanV3FirstUseScreen,{controller:c,onExit(){},onPreferences(){}})));
+ await l1Press(root,'plan-v3-review-proposal');
+ expect(root.container.queryAll(n=>n.props.testID==='plan-v3-start')).toHaveLength(0);
+ expect(root.container.queryAll(n=>n.props.testID==='plan-v3-stale-proposal')).toHaveLength(1);
+ await act(async()=>root.unmount());
+});
+
+test('L1 a newly returned eligible result keeps START explicit and never starts from selection',async()=>{
+ const root=createRoot(),c=l1PreparationController();
+ const rows=JSON.parse(readFileSync(resolve(__dirname,'../../../../../docs/science/sci-p02-initial-policy/stage2-v3/producer-fixtures.v3.json'),'utf8'));
+ c.evaluate=async()=>{c.state.source.evaluation={evaluation_ref:'fresh-owned-evaluation',recommendation:rows.find((r:any)=>r.response.start_permission==='ELIGIBLE').response};};c.start=jest.fn(async()=>{});
+ await act(async()=>root.render(React.createElement(PlanV3FirstUseScreen,{controller:c,onExit(){},onPreferences(){}})));
+ await l1Press(root,'plan-v3-review-proposal');expect(c.start).not.toHaveBeenCalled();
+ expect(root.container.queryAll(n=>n.props.testID==='plan-v3-start')).toHaveLength(1);
+ await l1Press(root,'plan-v3-start');expect(c.start).toHaveBeenCalledTimes(1);
+ await act(async()=>root.unmount());
+});
+
+test('L1 time acknowledgement remains an explicit separate step on the same returned proposal',async()=>{
+ const root=createRoot(),c=l1PreparationController();
+ const rows=JSON.parse(readFileSync(resolve(__dirname,'../../../../../docs/science/sci-p02-initial-policy/stage2-v3/producer-fixtures.v3.json'),'utf8'));
+ c.evaluate=async()=>{c.state.source.evaluation={evaluation_ref:'time-uncertain',recommendation:rows.find((r:any)=>r.response.start_permission==='REQUIRES_TIME_ACK').response};};
+ c.acknowledgeTime=jest.fn(async()=>{c.state.source.evaluation={evaluation_ref:'time-ack-result',recommendation:rows.find((r:any)=>r.response.start_permission==='ELIGIBLE').response};});
+ await act(async()=>root.render(React.createElement(PlanV3FirstUseScreen,{controller:c,onExit(){},onPreferences(){}})));
+ await l1Press(root,'plan-v3-review-proposal');expect(root.container.queryAll(n=>n.props.testID==='plan-v3-start')).toHaveLength(0);
+ const consent=root.container.queryAll(n=>n.props.accessibilityLabel==='Lire et reconnaître l’incertitude')[0];expect(consent).toBeDefined();
+ await act(async()=>consent.props.onClick({nativeEvent:{},stopPropagation(){}}));expect(c.acknowledgeTime).not.toHaveBeenCalled();
+ await l1Press(root,'plan-v3-time-ack');expect(c.acknowledgeTime).toHaveBeenCalledTimes(1);
+ expect(root.container.queryAll(n=>n.props.testID==='plan-v3-start')).toHaveLength(1);
+ await act(async()=>root.unmount());
+});
+
+test('L1 reloading authority removes a previous start affordance until a new evaluation is returned',async()=>{
+ const root=createRoot(),c=l1PreparationController();
+ const rows=JSON.parse(readFileSync(resolve(__dirname,'../../../../../docs/science/sci-p02-initial-policy/stage2-v3/producer-fixtures.v3.json'),'utf8'));
+ c.evaluate=async()=>{c.state.source.evaluation={evaluation_ref:'before-authority-reload',recommendation:rows.find((r:any)=>r.response.start_permission==='ELIGIBLE').response};};
+ c.load=async()=>{c.capabilities={...c.capabilities};};
+ await act(async()=>root.render(React.createElement(PlanV3FirstUseScreen,{controller:c,onExit(){},onPreferences(){}})));
+ await l1Press(root,'plan-v3-review-proposal');expect(root.container.queryAll(n=>n.props.testID==='plan-v3-start')).toHaveLength(1);
+ await l1Press(root,'plan-v3-read-sources');
+ await act(async()=>root.render(React.createElement(PlanV3FirstUseScreen,{controller:c,onExit(){},onPreferences(){}})));
+ expect(root.container.queryAll(n=>n.props.testID==='plan-v3-start')).toHaveLength(0);
+ expect(root.container.queryAll(n=>n.props.testID==='plan-v3-stale-proposal')).toHaveLength(1);
+ await act(async()=>root.unmount());
+});
